@@ -498,10 +498,15 @@
     }
 
     // Force sender name to ink regardless of nesting / link cascade.
+    // .show-msg-author-modal sometimes sits inside .chat-msg__author and
+    // sometimes is the avatar wrapper directly under .chat-msg — cover both.
     .conversejs converse-chat-message .chat-msg__author,
     converse-chat-message a.chat-msg__author,
     converse-chat-message .chat-msg__heading a.chat-msg__author,
-    converse-chat-message a.show-msg-author-modal.chat-msg__author {
+    converse-chat-message a.show-msg-author-modal.chat-msg__author,
+    converse-chat-message a.show-msg-author-modal,
+    converse-chat-message .chat-msg__author a.show-msg-author-modal,
+    converse-chat-message .chat-msg__heading a.show-msg-author-modal {
         color: #1d1c1d !important;
     }
 
