@@ -210,6 +210,7 @@
         line-height: 22px;
     }
 
+
     // Section heading — Slack uses a small bold muted heading
     // (e.g. "Channels", "Direct messages"). Same look applied to both
     // top-level .controlbox-heading and nested .group-toggle so the
@@ -317,6 +318,40 @@
             background-color: rgba(255, 255, 255, 0.16) !important;
             converse-icon svg, .fa svg, svg { fill: rgb(249, 237, 255) !important; }
         }
+    }
+
+    // Unified roster text: every text node inside the flyout shares one
+    // color + font-family. Placed after the per-region rules above so
+    // source order keeps it winning. Exceptions below re-paint the few
+    // elements that intentionally deviate: workspace name (heading font),
+    // selected pill (white), "I am online" status (small muted ink-3).
+    #controlbox .box-flyout,
+    #controlbox .box-flyout a,
+    #controlbox .box-flyout span,
+    #controlbox .box-flyout .controlbox-heading,
+    #controlbox .box-flyout .group-toggle,
+    #controlbox .box-flyout .list-toggle,
+    #controlbox .box-flyout .dropdown-item,
+    #controlbox .box-flyout .contact-name,
+    #controlbox .box-flyout .list-item-link {
+        color: rgba(var(--sk-aubergine-ink-rgb), 0.8) !important;
+        font-family: var(--normal-font) !important;
+    }
+    #controlbox .box-flyout .userinfo .username,
+    #controlbox .box-flyout .userinfo span.username,
+    #controlbox .box-flyout .brand-heading {
+        color: var(--sk-aubergine-ink) !important;
+        font-family: var(--heading-font) !important;
+    }
+    #controlbox .box-flyout .xmpp-status,
+    #controlbox .box-flyout .xmpp-status *,
+    #controlbox .box-flyout .xmpp-status__msg {
+        color: var(--sk-ink-3) !important;
+    }
+    #controlbox .box-flyout .list-item.open a,
+    #controlbox .box-flyout .list-item.open .list-item-link,
+    #controlbox .box-flyout .list-item.open .contact-name {
+        color: #fff !important;
     }
 
     // Channel header / title — Slack: ~50px tall, padded, small avatar,

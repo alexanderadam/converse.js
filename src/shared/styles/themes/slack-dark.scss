@@ -184,6 +184,7 @@
         line-height: 22px;
     }
 
+
     #controlbox .controlbox-section .d-flex.controlbox-padded,
     #controlbox .controlbox-section.d-flex.controlbox-padded,
     #controlbox .controlbox-section > .controlbox-padded {
@@ -250,6 +251,37 @@
     #controlbox .list-item.open a,
     #controlbox .list-item.open .list-item-link {
         color: rgba(var(--sk-ink-rgb), 0.8);
+    }
+
+    // Unified roster text in dark — same pattern as light, placed after
+    // the per-region rules so source order keeps it winning.
+    #controlbox .box-flyout,
+    #controlbox .box-flyout a,
+    #controlbox .box-flyout span,
+    #controlbox .box-flyout .controlbox-heading,
+    #controlbox .box-flyout .group-toggle,
+    #controlbox .box-flyout .list-toggle,
+    #controlbox .box-flyout .dropdown-item,
+    #controlbox .box-flyout .contact-name,
+    #controlbox .box-flyout .list-item-link {
+        color: rgba(var(--sk-ink-rgb), 0.8) !important;
+        font-family: var(--normal-font) !important;
+    }
+    #controlbox .box-flyout .userinfo .username,
+    #controlbox .box-flyout .userinfo span.username,
+    #controlbox .box-flyout .brand-heading {
+        color: var(--sk-ink) !important;
+        font-family: var(--heading-font) !important;
+    }
+    #controlbox .box-flyout .xmpp-status,
+    #controlbox .box-flyout .xmpp-status *,
+    #controlbox .box-flyout .xmpp-status__msg {
+        color: var(--sk-ink-3) !important;
+    }
+    #controlbox .box-flyout .list-item.open a,
+    #controlbox .box-flyout .list-item.open .list-item-link,
+    #controlbox .box-flyout .list-item.open .contact-name {
+        color: #fff !important;
     }
 
     .chatbox converse-chat-heading.chat-head,
