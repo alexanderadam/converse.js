@@ -574,10 +574,9 @@
         border-radius: 4px !important;
         object-fit: cover;
     }
-    // Message hover — Slack: NO background change. The plugin sets
-    // .message:hover { background: var(--highlight-color-hover) } which
-    // we've mapped to lavender, hence the purple. Force transparent at
-    // every level the hover could paint.
+    // Message hover — Slack paints a subtle off-white wash across the row
+    // (#f8f8f8). Override the plugin's lavender highlight at every level
+    // the hover could paint.
     converse-chat-message:hover,
     converse-chat-message.chat-msg:hover,
     .message.chat-msg:hover,
@@ -585,7 +584,7 @@
     converse-chat-message:hover .chat-msg__content,
     converse-chat-message.chat-msg:hover .chat-msg__content,
     converse-chat-message:hover .chat-msg__body {
-        background-color: transparent !important;
+        background-color: rgb(248, 248, 248) !important;
     }
 
     // OMEMO lock in the composer toolbar (.toggle-omemo) — also small grey,
