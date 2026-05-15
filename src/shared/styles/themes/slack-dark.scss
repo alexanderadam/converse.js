@@ -1123,7 +1123,9 @@
     .chat-msg__reactions .chat-msg__reaction,
     converse-chat-message .chat-msg__reaction,
     .chatbox .chat-msg__reaction {
-        border: 0 !important;
+        // 1px border at rest so hover only changes the colour (otherwise
+        // the box shifts by 2px width / 2px height when the ring appears).
+        border: 1px solid transparent !important;
         background: rgba(255, 255, 255, 0.1) !important;
         background-color: rgba(255, 255, 255, 0.1) !important;
         color: var(--sk-ink) !important;
@@ -1134,22 +1136,21 @@
         &:hover {
             background: rgba(255, 255, 255, 0.16) !important;
             background-color: rgba(255, 255, 255, 0.16) !important;
-            border: 0 !important;
+            border-color: rgba(255, 255, 255, 0.3) !important;
         }
         &.reacted,
         &.reacted-by-user {
             background: rgba(255, 255, 255, 0.1) !important;
             background-color: rgba(255, 255, 255, 0.1) !important;
             color: var(--sk-ink) !important;
-            border: 0 !important;
+            border-color: transparent !important;
             font-weight: inherit;
         }
         &.reacted:hover,
         &.reacted-by-user:hover {
             background: transparent !important;
             background-color: transparent !important;
-            border: 1px solid rgba(255, 255, 255, 0.32) !important;
-            padding-block: 0 !important;
+            border-color: rgba(255, 255, 255, 0.3) !important;
         }
         .emoji { font-size: 14px !important; line-height: 1; }
         .count {
