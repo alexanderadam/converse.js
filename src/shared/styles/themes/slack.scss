@@ -637,6 +637,26 @@
         background-color: rgb(248, 248, 248) !important;
     }
 
+    // Per-message hamburger trigger (converse-message-actions). Default
+    // colour is muted ink-3; the icon darkens to full ink once the
+    // button itself is hovered. Fades for symmetry with the row hover.
+    converse-chat-message converse-message-actions .chat-msg__actions .btn--standalone {
+        transition: color 180ms ease-out;
+        converse-icon, .fa, i, svg, svg * {
+            color: var(--sk-ink-3) !important;
+            fill: var(--sk-ink-3) !important;
+            transition: color 180ms ease-out, fill 180ms ease-out;
+        }
+        &:hover converse-icon,
+        &:hover .fa,
+        &:hover i,
+        &:hover svg,
+        &:hover svg * {
+            color: var(--sk-ink) !important;
+            fill: var(--sk-ink) !important;
+        }
+    }
+
     // OMEMO lock in the composer toolbar (.toggle-omemo) — also small grey,
     // overriding the inline color="var(--error-color)" on the icon element.
     converse-chat-toolbar .toggle-omemo {

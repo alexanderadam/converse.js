@@ -512,6 +512,24 @@
         background-color: transparent !important;
     }
 
+    // Per-message hamburger trigger — ink-3 default, ink on icon hover.
+    converse-chat-message converse-message-actions .chat-msg__actions .btn--standalone {
+        transition: color 180ms ease-out;
+        converse-icon, .fa, i, svg, svg * {
+            color: var(--sk-ink-3) !important;
+            fill: var(--sk-ink-3) !important;
+            transition: color 180ms ease-out, fill 180ms ease-out;
+        }
+        &:hover converse-icon,
+        &:hover .fa,
+        &:hover i,
+        &:hover svg,
+        &:hover svg * {
+            color: var(--sk-ink) !important;
+            fill: var(--sk-ink) !important;
+        }
+    }
+
     converse-chat-toolbar .toggle-omemo {
         converse-icon, .fa { color: var(--sk-ink-3) !important; }
         converse-icon svg, .fa svg {
