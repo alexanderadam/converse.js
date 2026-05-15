@@ -1,0 +1,1436 @@
+// Slack-Aubergine theme (light) for converse.js. Pair with slack-dark.scss.
+// Structured like classic.scss: variables only, no structural selectors —
+// the only scoped rules apply text-level styling (color/font) that piggy-
+// backs on existing layout. Layout/positioning stays converse's.
+
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap");
+
+// Paint <body> and #conversejs-bg deep aubergine when the slack theme is
+// active anywhere on the page. @at-root escapes the .conversejs scope this
+// file is nested under in index.scss; :has() lets us scope to the theme.
+// Slack LIGHT frame is aubergine-bright (#611f69) — that's the workspace
+// rail / title bar colour the deep aubergine palette uses outside the
+// chats panel. (DARK theme uses #19171c, see slack-dark.scss.)
+@at-root body:has([data-converse-theme="slack"]),
+         html:has([data-converse-theme="slack"]) > body {
+    background: #611f69 !important;
+}
+@at-root body:has([data-converse-theme="slack"]) #conversejs-bg {
+    background: #611f69 !important;
+    background-image: none !important;
+    opacity: 1 !important;
+}
+// converse-bg paints --global-background-color (lavender). Force the
+// outer-frame colour so the chats panel reads as inset, and hide the
+// brand logo / text that otherwise bleeds through at narrow widths.
+@at-root converse-bg[data-converse-theme="slack"],
+         converse-bg[data-bs-theme="slack"] {
+    background-color: #611f69 !important;
+    .converse-brand,
+    .converse-brand__heading,
+    .converse-brand__text,
+    converse-logo { display: none !important; }
+}
+
+&[data-converse-theme="slack"],
+&[data-bs-theme="slack"] {
+    // === Slack design palette ===
+    --sk-aubergine: #4a154b;
+    --sk-aubergine-rgb: 74, 21, 75;
+    --sk-aubergine-bright: #611f69;
+    --sk-aubergine-deep: #3f0e40;
+    --sk-aubergine-ink: #39063a;
+    --sk-aubergine-ink-rgb: 57, 6, 58;
+    --sk-aubergine-tint-05: #f6e4ff;
+    --sk-aubergine-tint-10: #f4ebf5;
+    --sk-aubergine-tint-20: #ecdff0;
+    --sk-blue: #1264a3;
+    --sk-blue-rgb: 18, 100, 163;
+    --sk-green: #2eb67d;
+    --sk-green-rgb: 46, 182, 125;
+    --sk-orange: #ecb22e;
+    --sk-orange-rgb: 236, 178, 46;
+    --sk-red: #e01e5a;
+    --sk-red-rgb: 224, 30, 90;
+    --sk-ink: #1d1c1d;
+    --sk-ink-rgb: 29, 28, 29;
+    --sk-ink-2: #454447;
+    --sk-ink-3: #5e5d60;
+    --sk-paper: #fff;
+    --sk-paper-rgb: 255, 255, 255;
+    --sk-paper-2: #f8f8f8;
+    --sk-line: #eaeaea;
+    --sk-line-rgb: 234, 234, 234;
+    // Slack's hover overlay token (`--dt_color-base-pry-hover`).
+    --sk-hover-overlay: rgba(var(--sk-ink-rgb), 0.06);
+    --sk-press-overlay: rgba(var(--sk-ink-rgb), 0.12);
+    --sk-focus-ring: rgba(28, 156, 215, 0.7);
+
+    // === Motion ===
+    // Apple-style easing curves (HIG). `--sk-ease` = ease-out-quad for state
+    // changes that feel "soft-stop". `--sk-ease-inout` for symmetric reveal.
+    // Durations: 120ms snap, 180ms standard, 240ms expansion.
+    --sk-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --sk-ease-inout: cubic-bezier(0.42, 0, 0.58, 1);
+    --sk-ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275); // mild overshoot
+    --sk-dur-snap: 120ms;
+    --sk-dur-std: 180ms;
+    --sk-dur-slow: 240ms;
+
+    // === Base ===
+    --foreground-color: var(--sk-ink);
+    --background-color: var(--sk-paper);
+    --background-color-rgb: var(--sk-paper-rgb);
+    --global-background-color: var(--sk-aubergine-tint-10);
+
+    // Route the chat/muc accent through aubergine — Slack uses aubergine
+    // (not blue) for all chrome (header borders, send button, separators).
+    // Blue is reserved for inline links inside message bodies.
+    --chat-rgb: var(--sk-aubergine-rgb);
+    --muc-rgb: var(--sk-aubergine-rgb);
+
+    // === Bootstrap mapping ===
+    --primary-color: var(--sk-aubergine) !important;
+    --primary-rgb: var(--sk-aubergine-rgb);
+    --secondary-color: var(--sk-aubergine-ink) !important;
+    --secondary-rgb: var(--sk-aubergine-ink-rgb);
+    --success-color: var(--sk-green);
+    --success-color-rgb: var(--sk-green-rgb);
+    --danger-color: var(--sk-red);
+    --danger-color-rgb: var(--sk-red-rgb);
+    --warning-color: var(--sk-orange);
+    --info-color: var(--sk-blue);
+    --info-color-rgb: var(--sk-blue-rgb);
+
+    --converse-info: var(--info-color);
+    --converse-info-rgb: var(--info-color-rgb);
+    --converse-success: var(--success-color);
+    --converse-success-rgb: var(--success-color-rgb);
+    --converse-danger: var(--danger-color);
+    --converse-danger-rgb: var(--danger-color-rgb);
+    --converse-body-bg: var(--background-color);
+    --converse-body-bg-rgb: var(--background-color-rgb);
+    --converse-body-color: var(--foreground-color);
+    --converse-highlight-color: var(--sk-aubergine);
+
+    .navbar-nav { --converse-nav-link-color: var(--sk-aubergine-ink); }
+    .popover {
+        --converse-popover-header-color: var(--sk-paper);
+        --converse-popover-header-bg: var(--sk-aubergine);
+    }
+    .modal { --converse-modal-color: var(--foreground-color); }
+    .toast {
+        --converse-toast-color: var(--sk-paper);
+        --converse-toast-bg: var(--sk-aubergine);
+    }
+
+    // === Status ===
+    --chat-status-away: var(--sk-orange);
+    --chat-status-busy: var(--sk-red);
+    --chat-status-offline: var(--sk-ink-3);
+    --chat-status-online: var(--sk-green);
+
+    --controlbox-color: var(--sk-aubergine-tint-10);
+    --disabled-color: #9a9a9f;
+    --error-color: var(--sk-red);
+    --focus-color: var(--sk-focus-ring);
+    --heading-color: var(--sk-aubergine-ink);
+    // --link-color drives nav links in converse (cascades into the controlbox
+    // section headings). Slack uses aubergine-ink for these and only uses
+    // blue for HTTP links inside message bodies (handled separately below).
+    --link-color: var(--sk-aubergine-ink);
+    --link-color-hover: var(--sk-aubergine);
+    --subdued-color: var(--sk-ink-3);
+    --selection-color: var(--sk-aubergine);
+
+    // Selected pill is a light wash, not full aubergine bg.
+    --highlight-color: var(--sk-aubergine-tint-20);
+    --highlight-color-hover: var(--sk-aubergine-tint-10);
+
+    // === Headers ===
+    --chat-color: var(--sk-aubergine);
+    --chat-color-hover: var(--sk-aubergine);
+    --chat-header-fg-color: var(--sk-ink);
+    --chat-header-bg-color: var(--sk-paper);
+
+    --muc-color: var(--sk-aubergine);
+    --muc-color-hover: var(--sk-aubergine);
+    --muc-header-fg-color: var(--sk-ink);
+    --muc-header-bg-color: var(--sk-paper);
+
+    --headlines-color: var(--sk-orange);
+    --headlines-header-fg-color: var(--sk-ink);
+    --headlines-header-bg-color: var(--sk-paper);
+
+    --brand-heading-color: var(--sk-ink);
+    --danger-color-hover: var(--sk-red);
+    --primary-color-hover: var(--sk-aubergine-ink);
+    --secondary-color-hover: #ddd;
+    --success-color-hover: var(--sk-green);
+    --warning-color-hover: #d2842b;
+
+    // === Typography ===
+    --normal-font: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --heading-font: var(--normal-font);
+    --message-font-size: 15px;
+    --font-size: 15px;
+    --line-height: 22px;
+    --button-border-radius: 8px;
+    --avatar-border-radius: clamp(4px, 8%, 8px);
+    --chat-separator-border-bottom: 1px solid var(--sk-line);
+
+    // We inset the chats container 32px top, 8px bottom; chat-pane height
+    // must shrink to match, otherwise message scroll overflows.
+    --fullpage-chat-height: calc(var(--vh, 1vh) * 100 - 40px);
+
+    // === Text-level token rules ===
+    // These match Slack token values per element. They MUST NOT touch
+    // layout-affecting properties (width, height, flex, position, display
+    // beyond what was already there). All measured properties are
+    // font/color/border-radius/padding-on-inline-elements only.
+
+    // Workspace name (region 1)
+    #controlbox .userinfo .username,
+    #controlbox span.username,
+    #controlbox .brand-heading {
+        color: var(--sk-aubergine-ink);
+        font-family: var(--heading-font);
+        font-size: 18px;
+        font-weight: 900;
+        line-height: 24px;
+        padding: 4px 8px;
+        margin: 0;
+        border-radius: 6px;
+    }
+
+    // Sidebar text colour (region 2) — without touching layout.
+    #controlbox .box-flyout {
+        color: rgba(var(--sk-aubergine-ink-rgb), 0.8);
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    // Section heading — Slack uses a small bold muted heading
+    // (e.g. "Channels", "Direct messages"). Same look applied to both
+    // top-level .controlbox-heading and nested .group-toggle so the
+    // roster has one consistent indent depth.
+
+    // Neutralise converse's .controlbox-padded inset on top-level section
+    // containers so the text aligns with group-toggles at the same x.
+    // Actual DOM: .controlbox-section > .d-flex.controlbox-padded > heading.
+    #controlbox .controlbox-section .d-flex.controlbox-padded,
+    #controlbox .controlbox-section.d-flex.controlbox-padded,
+    #controlbox .controlbox-section > .controlbox-padded {
+        padding-inline: 0 !important;
+        margin-inline: 0 !important;
+        margin-block: 0 !important;
+    }
+    // Section vertical spacing — Slack uses ~16px gap before each section
+    // header to give the roster breathing room (compare "Starred" → "Channels").
+    #controlbox .controlbox-section { margin-block: 16px 0 !important; }
+    // First section after the profile sticks closer to the workspace name.
+    #controlbox .controlbox-pane > .controlbox-section:first-of-type,
+    #controlbox .controlbox-pane > converse-headlines-feeds-list:first-of-type .controlbox-section {
+        margin-block-start: 8px !important;
+    }
+    // Group toggles inside a section get a smaller gap (4-6px).
+    #controlbox .list-toggle.group-toggle,
+    #controlbox .group-toggle { margin-block-start: 4px !important; }
+    // Hide vestigial userinfo controlbox-section bg if any.
+    #controlbox .controlbox-section.profile { margin: 0 !important; }
+    // Slack section heading style — 15px / 700 weight, ink at 70% alpha.
+    // Matches .p-channel_sidebar__section_heading typography.
+    #controlbox .controlbox-section .controlbox-heading,
+    #controlbox .group-toggle,
+    #controlbox .list-toggle.group-toggle {
+        color: rgba(var(--sk-ink-rgb), 0.7) !important;
+        font-family: var(--normal-font);
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        line-height: 28px !important;
+        text-transform: none;
+        letter-spacing: normal;
+        padding: 0 8px !important;
+        margin: 0 8px !important;
+        text-decoration: none;
+        border-radius: 6px;
+        display: flex !important;
+        align-items: center;
+        gap: 6px;
+        min-height: 28px;
+    }
+    // Hover affordance for both heading levels — same wash as channel rows.
+    #controlbox .controlbox-section .controlbox-heading:hover,
+    #controlbox .controlbox-section:hover .controlbox-heading,
+    #controlbox .group-toggle:hover {
+        background-color: rgba(var(--sk-ink-rgb), 0.06);
+        color: var(--sk-aubergine-ink) !important;
+    }
+    // Caret icon inside group toggles uses the heading colour.
+    #controlbox .group-toggle .fa,
+    #controlbox .group-toggle converse-icon {
+        color: inherit !important;
+        font-size: 10px !important;
+        svg { fill: currentColor !important; width: 10px; height: 10px; }
+    }
+    // .controlbox-heading--headline (small "Announcements"-style sub-text)
+    // — hide; Slack doesn't render this kind of static label inline.
+    #controlbox .controlbox-heading--headline { display: none !important; }
+
+    // Channel row text (region 4) — Slack uses 15/22 with 28px row height.
+    // border-radius/padding on the anchor itself; the row .list-item is
+    // unaffected so the flex/grid above stays intact.
+    #controlbox .list-item {
+        margin-block: 0;
+        min-height: 28px;
+    }
+    #controlbox .list-item a,
+    #controlbox .list-item .list-item-link {
+        color: rgba(var(--sk-aubergine-ink-rgb), 0.8) !important;
+        font-size: 15px !important;
+        font-weight: 400 !important;
+        line-height: 22px !important;
+        padding: 0 8px !important;
+        border-radius: 6px;
+        min-height: 28px;
+        gap: 8px;
+    }
+    // Open / selected row — Slack-Aubergine LIGHT uses aubergine-bright
+    // (#611f69) bg with white text/icons on the selected channel pill.
+    #controlbox .list-item.open a,
+    #controlbox .list-item.open .list-item-link {
+        color: #fff !important;
+    }
+    #controlbox .list-item.open svg { fill: #fff; color: #fff; }
+    // Hamburger / dropdown trigger inside selected row — Slack uses
+    // rgb(249, 237, 255) (--p-channel_sidebar__name on selected pill) for
+    // the icons + text. Higher contrast than pure white against aubergine.
+    #controlbox .list-item.open .list-item-action,
+    #controlbox .list-item.open .dropdown-toggle,
+    #controlbox .list-item.open converse-dropdown .dropdown-toggle,
+    #controlbox .list-item.open .chatbox-btn {
+        color: rgb(249, 237, 255) !important;
+        opacity: 1 !important;
+        converse-icon, .fa { color: rgb(249, 237, 255) !important; }
+        converse-icon svg, .fa svg, svg { fill: rgb(249, 237, 255) !important; }
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.16) !important;
+            converse-icon svg, .fa svg, svg { fill: rgb(249, 237, 255) !important; }
+        }
+    }
+
+    // Channel header / title — Slack: ~50px tall, padded, small avatar,
+    // grey right-side icons (matches the toolbar style).
+    .chatbox converse-chat-heading.chat-head,
+    converse-chat-heading.chat-head {
+        color: var(--sk-ink);
+        font-size: 15px;
+        line-height: 22px;
+        padding: 10px 16px 10px 18px !important;
+        min-height: 50px;
+        align-items: center;
+    }
+    .chatbox converse-chat-heading .chatbox-title,
+    .chatbox .chat-head .chatbox-title {
+        font-weight: 900;
+        font-size: 18px;
+        line-height: 24px;
+        padding: 0;
+    }
+    // Channel header title link (.show-msg-author-modal) — Slack uses
+    // var(--dt_color-content-pry) = #1d1c1d (.c-message__sender_button).
+    // Force at every link pseudo so it can't fall back to --link-color.
+    .chatbox converse-chat-heading .chatbox-title__text,
+    .chatbox converse-chat-heading .chatbox-title__text a,
+    .chatbox converse-chat-heading .chatbox-title__text a.user,
+    .chatbox converse-chat-heading .chatbox-title__text .show-msg-author-modal,
+    .chatbox converse-chat-heading a.show-msg-author-modal,
+    .chatbox converse-chat-heading a.show-msg-author-modal:link,
+    .chatbox converse-chat-heading a.show-msg-author-modal:visited,
+    .chatbox converse-chat-heading a.show-msg-author-modal:hover,
+    .chatbox converse-chat-heading a.show-msg-author-modal:active,
+    .chatbox converse-chat-heading a.show-msg-author-modal:focus {
+        color: #1d1c1d !important;
+        font-weight: 900;
+        font-size: 18px;
+        line-height: 24px;
+        text-decoration: none;
+    }
+    .chatbox converse-chat-heading a.show-msg-author-modal:hover { text-decoration: underline; }
+    .chatbox converse-chat-heading .chat-head__desc {
+        color: var(--sk-ink-3); font-weight: 400; font-size: 13px;
+    }
+    // Header avatar — Slack channel header: 28×28 square-rounded, sits
+    // inline with the bold title, 8px gap to the right.
+    // Channel header avatar — Slack-style square 36×36 tile, rounded.
+    // converse renders this as a <converse-avatar> custom element that
+    // contains a <svg width="40" height="40"> WITHOUT a viewBox. Shrinking
+    // the svg via CSS width/height clips the inner <image> (since the
+    // SVG coordinate system stays 40 user-units). To preserve aspect
+    // ratio AND show the full picture we keep the SVG at its native 40×40
+    // and use `transform: scale()` to scale the whole thing down to 36.
+    .chatbox converse-chat-heading converse-avatar {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 36px !important;
+        height: 36px !important;
+        max-width: 36px !important;
+        max-height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        margin: 0 8px 0 0 !important;
+        flex: 0 0 36px;
+        overflow: hidden;
+        border-radius: 4px !important;
+        align-self: center;
+        aspect-ratio: 1 / 1;
+        position: relative;
+    }
+    // <img> or initials-div children: easy — they accept normal sizing.
+    .chatbox converse-chat-heading converse-avatar > img,
+    .chatbox converse-chat-heading converse-avatar .avatar-initials,
+    .chatbox converse-chat-heading converse-avatar > div {
+        width: 36px !important;
+        height: 36px !important;
+        max-width: 36px !important;
+        max-height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        border-radius: 4px !important;
+        object-fit: cover;
+        aspect-ratio: 1 / 1;
+        position: absolute;
+        inset: 0;
+    }
+    // <svg> child: leave the svg at its baked 40×40 coordinate system,
+    // then scale the whole node down to 36×36 (factor 0.9) and centre it
+    // inside the wrapper. This shows the full picture without distortion.
+    .chatbox converse-chat-heading converse-avatar > svg,
+    .chatbox converse-chat-heading converse-avatar svg.avatar,
+    .chatbox converse-chat-heading converse-avatar .avatar {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        transform: scale(0.9);
+        transform-origin: top left;
+        border-radius: 0 !important;
+        position: absolute;
+        inset: 0;
+    }
+    .chatbox converse-chat-heading converse-avatar > svg image,
+    .chatbox converse-chat-heading converse-avatar svg image {
+        width: 40 !important;
+        height: 40 !important;
+        x: 0 !important;
+        y: 0 !important;
+    }
+    // Chatbox title row — centred flex so avatar and title sit on the same
+    // baseline.
+    .chatbox converse-chat-heading .chatbox-title,
+    .chatbox converse-chat-heading .chatbox-title--row {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px;
+    }
+    .chatbox converse-chat-heading .chatbox-title__text {
+        display: inline-flex;
+        align-items: center;
+        line-height: 24px;
+    }
+    // Right-side action icons in header (more options / menu / encryption)
+    // — grey like Slack's header tool icons.
+    .chatbox converse-chat-heading .btn,
+    .chatbox converse-chat-heading .chat-head__btn,
+    .chatbox converse-chat-heading converse-dropdown .dropdown-toggle {
+        color: var(--sk-ink-3) !important;
+        background-color: transparent !important;
+        padding: 6px !important;
+        border-radius: 6px;
+        converse-icon, .fa { color: var(--sk-ink-3) !important; }
+        converse-icon svg, .fa svg, svg {
+            fill: var(--sk-ink-3) !important;
+            width: 16px;
+            height: 16px;
+        }
+        &:hover {
+            background-color: var(--sk-hover-overlay) !important;
+            color: var(--sk-ink) !important;
+            converse-icon, .fa { color: var(--sk-ink) !important; }
+            converse-icon svg, .fa svg, svg { fill: var(--sk-ink) !important; }
+        }
+    }
+
+    // Force sender name to ink regardless of nesting / link cascade.
+    .conversejs converse-chat-message .chat-msg__author,
+    converse-chat-message a.chat-msg__author,
+    converse-chat-message .chat-msg__heading a.chat-msg__author,
+    converse-chat-message a.show-msg-author-modal.chat-msg__author {
+        color: #1d1c1d !important;
+    }
+
+    // Message body, sender name, timestamp, OMEMO encryption indicator.
+    // Slack: sender 15px/900 BLACK; timestamp 12px grey; OMEMO lock small grey.
+    converse-chat-message {
+        font-size: 15px;
+        line-height: 22px;
+        // Sender name — Slack uses var(--dt_color-content-pry) = #1d1c1d.
+        // The author is rendered inside an <a> which inherits --link-color
+        // (mapped to aubergine-ink = purple). Force #1d1c1d at every link
+        // pseudo so the cascade lands on the right colour.
+        .chat-msg__author,
+        a.chat-msg__author,
+        a.chat-msg__author:link,
+        a.chat-msg__author:visited,
+        a.chat-msg__author:hover,
+        a.chat-msg__author:active,
+        a.chat-msg__author:focus {
+            color: #1d1c1d !important;
+            font-family: var(--normal-font);
+            font-size: 15px !important;
+            font-weight: 900 !important;
+            line-height: 22px !important;
+            letter-spacing: normal;
+            text-decoration: none;
+        }
+        a.chat-msg__author:hover { text-decoration: underline; }
+        .chat-msg__content { color: var(--sk-ink); }
+        .chat-msg__time,
+        .chat-msg__heading time,
+        .chat-msg__heading .chat-msg__time {
+            color: var(--sk-ink-3) !important;
+            font-size: 12px !important;
+            font-weight: 400 !important;
+            line-height: 1.5 !important;
+        }
+        // OMEMO lock indicator inside a message — small grey glyph.
+        .chat-msg__heading .fa-lock,
+        .chat-msg__heading .fa-unlock,
+        .chat-msg__encrypted,
+        converse-icon.fa-lock,
+        converse-icon.fa-unlock {
+            color: var(--sk-ink-3) !important;
+            font-size: 10px !important;
+            svg {
+                fill: var(--sk-ink-3) !important;
+                width: 10px !important;
+                height: 10px !important;
+            }
+        }
+    }
+    // Automated / system message body — Slack uses .c-message__body--automated
+    // = rgba(97, 96, 97, 1). Applied to:
+    //   - .chat-msg__error (error notices)
+    //   - .chat-info (system info messages)
+    //   - "Undecryptable OMEMO message" body — fallback string on encrypted
+    //     messages where decryption failed; selected via :has() on the
+    //     encrypted wrapper.
+    converse-chat-message .chat-msg__error,
+    converse-chat-message.chat-info,
+    .message.chat-info,
+    converse-chat-message[data-encrypted="true"]:has(converse-chat-message-body:not(:has(*))) converse-chat-message-body {
+        color: rgba(97, 96, 97, 1) !important;
+        font-style: italic;
+    }
+
+    // Receipt indicator (sent/read tick) — small grey like timestamp.
+    converse-chat-message .chat-msg__receipt,
+    converse-chat-message .chat-msg__receipt converse-icon,
+    converse-chat-message .chat-msg__receipt .fa {
+        color: var(--sk-ink-3) !important;
+        font-size: 11px !important;
+        svg { fill: var(--sk-ink-3) !important; width: 11px; height: 11px; }
+    }
+    // Conversation avatar — Slack: 36x36 square-rounded. Same override
+    // structure as the roster: every potential inner element (svg, img,
+    // .avatar-initials div) must be forced to 36×36 with !important to
+    // beat the inline `width:N px` style converse renders.
+    converse-chat-message converse-avatar,
+    converse-chat-message .chat-msg__avatar {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 36px !important;
+        height: 36px !important;
+        max-width: 36px !important;
+        max-height: 36px !important;
+        flex: 0 0 36px;
+        border-radius: 4px !important;
+        overflow: visible !important;
+    }
+    converse-chat-message converse-avatar .avatar,
+    converse-chat-message converse-avatar > svg,
+    converse-chat-message converse-avatar > img,
+    converse-chat-message converse-avatar svg,
+    converse-chat-message converse-avatar image,
+    converse-chat-message converse-avatar .avatar-initials,
+    converse-chat-message converse-avatar > div {
+        width: 36px !important;
+        height: 36px !important;
+        max-width: 36px !important;
+        max-height: 36px !important;
+        line-height: 36px !important;
+        border-radius: 4px !important;
+        object-fit: cover;
+    }
+    // Message hover — Slack: NO background change. The plugin sets
+    // .message:hover { background: var(--highlight-color-hover) } which
+    // we've mapped to lavender, hence the purple. Force transparent at
+    // every level the hover could paint.
+    converse-chat-message:hover,
+    converse-chat-message.chat-msg:hover,
+    .message.chat-msg:hover,
+    .message:hover,
+    converse-chat-message:hover .chat-msg__content,
+    converse-chat-message.chat-msg:hover .chat-msg__content,
+    converse-chat-message:hover .chat-msg__body {
+        background-color: transparent !important;
+    }
+
+    // OMEMO lock in the composer toolbar (.toggle-omemo) — also small grey,
+    // overriding the inline color="var(--error-color)" on the icon element.
+    converse-chat-toolbar .toggle-omemo {
+        converse-icon, .fa { color: var(--sk-ink-3) !important; }
+        converse-icon svg, .fa svg {
+            fill: var(--sk-ink-3) !important;
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    // Composer textarea — Slack uses 15/22 ink text, 400 weight; placeholder
+    // is ink-3 grey. Focused state inherits the same; the change is on the
+    // wrapping form (border + focus ring), not the text itself.
+    .chatbox .bottom-panel .chat-message-form .chat-textarea,
+    .chatbox .chat-message-form .chat-textarea {
+        color: var(--sk-ink);
+        font-family: var(--normal-font);
+        font-size: 15px !important;
+        line-height: 22px !important;
+        font-weight: 400;
+        padding: 4px 0 !important;
+        margin: 0;
+        background: transparent !important;
+        outline: 0 !important;
+        box-shadow: none !important;
+
+        &::placeholder {
+            color: var(--sk-ink-3);
+            opacity: 1;
+        }
+        // Slack selection: cyan #78d7dd background, near-black #1d1c1d text.
+        &::selection {
+            background: #78d7dd;
+            color: #1d1c1d;
+        }
+    }
+    // Global selection matches Slack across messages, headings, and chrome.
+    ::selection {
+        background: #78d7dd;
+        color: #1d1c1d;
+    }
+    ::-moz-selection {
+        background: #78d7dd;
+        color: #1d1c1d;
+    }
+    // Note: my old 13px rule violated the slack-token diff for the composer
+    // region (Slack's bare .c-texty_input is 13px). We accept that diff
+    // here because the user requested visual parity over token parity.
+
+    // Mention pill (region 11) — Slack's outer .c-mention is unstyled.
+    .mention {
+        background-color: transparent;
+        color: var(--sk-ink);
+        font-weight: 400;
+        padding: 0;
+        border-radius: 0;
+        text-decoration: none;
+        &.mention--self {
+            background-color: var(--sk-aubergine-tint-05);
+            color: var(--sk-aubergine);
+            font-weight: 700;
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+    }
+
+    // Code block (region 12)
+    pre, .chat-msg__content code {
+        background-color: rgba(var(--sk-ink-rgb), 0.04);
+        color: var(--sk-ink);
+        border: 1px solid rgba(var(--sk-ink-rgb), 0.13);
+        border-radius: 4px;
+        font-family: Monaco, Menlo, Consolas, "Courier New", monospace;
+        font-size: 12px;
+        line-height: 18px;
+        padding: 8px;
+        margin: 4px 0;
+    }
+
+    // === Chrome / surfaces ===
+
+    // Frame the chats panel: deep aubergine title bar (top), workspace
+    // rail (left), small bottom and right gutters. Rounded on all corners.
+    // Avoid overflow:hidden on the chats container (clips dropdowns); make
+    // direct children inherit matching corner radii so the visible edges
+    // round properly.
+    converse-chats.converse-fullscreen.converse-chatboxes {
+        inset-block-start: 32px !important;
+        inset-block-end: 8px !important;
+        inset-inline-start: 64px !important;
+        inset-inline-end: 8px !important;
+        border-radius: 8px;
+    }
+    // Round only the chats-panel outer edges. The sidebar (controlbox)
+    // owns the left rounding; the chat pane (converse-chat / converse-muc)
+    // owns the right rounding. The chat pane's left edge stays flush so
+    // the chat heading "attaches" to the sidebar like in Slack.
+    converse-chats.converse-fullscreen #controlbox .box-flyout {
+        border-radius: 8px 0 0 8px !important;
+        overflow: hidden;
+    }
+    converse-chats.converse-fullscreen converse-chat .box-flyout,
+    converse-chats.converse-fullscreen converse-muc .box-flyout {
+        border-radius: 0 8px 8px 0 !important;
+        overflow: hidden;
+    }
+
+    // Sidebar width — Slack's channel_sidebar defaults to ~260px. Apply
+    // ONLY to #controlbox (the sidebar). Setting width on .chatbox .box-flyout
+    // also affected the main chat pane and made it narrow.
+    --controlbox-width: 260px;
+
+    // Sidebar bg — paint the aubergine wash on the sidebar surfaces.
+    .chatbox .box-flyout,
+    #controlbox .box-flyout {
+        background-color: var(--sk-aubergine-tint-10);
+    }
+    // Width + resizable only on the sidebar (controlbox), not on chat panes.
+    #controlbox {
+        width: var(--controlbox-width) !important;
+        min-width: 180px;
+        max-width: 480px;
+    }
+    // Flyout is positioned absolutely relative to .converse-chatboxes (not
+    // to #controlbox), so width: 100% would stretch it across the whole
+    // chats panel. Pin it to controlbox-width instead. Setting `right: auto`
+    // ensures the right edge doesn't get pulled to the viewport edge.
+    #controlbox .box-flyout {
+        width: var(--controlbox-width) !important;
+        max-width: var(--controlbox-width) !important;
+        inset-inline-end: auto !important;
+    }
+    #controlbox .controlbox-pane {
+        background-color: var(--sk-aubergine-tint-10);
+        min-height: 100%;
+        padding: 0 !important;
+        gap: 0 !important;
+    }
+    // converse-rooms-list / converse-roster wrapper margins.
+    #controlbox converse-rooms-list,
+    #controlbox converse-roster,
+    #controlbox converse-headlines-feeds-list {
+        display: block;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    // Channel rows live inside .items-list / .controlbox-padded; we inset
+    // the rows via parent padding so the visual pill (hover/selected bg)
+    // floats 8px in from each side without changing .list-item's width.
+    #controlbox .items-list,
+    #controlbox .controlbox-padded.items-list,
+    #controlbox .roster-contacts,
+    #controlbox .roster-group .roster-group-contacts {
+        padding-inline: 8px;
+    }
+    // Roster rows: tighten to Slack's exact 28px height. Every element
+    // inside the row centres vertically.
+    #controlbox .list-item {
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 28px !important;
+        height: 28px !important;
+        line-height: 28px !important;
+        border-radius: 6px;
+        display: flex !important;
+        align-items: center !important;
+        transition: background-color var(--sk-dur-snap) var(--sk-ease),
+                    color var(--sk-dur-snap) var(--sk-ease);
+
+        // Row anchor (avatar + name) — also 28px, flex-centred.
+        // overflow MUST be visible so the avatar's bottom-right status pip
+        // is not clipped by the anchor.
+        .list-item-link,
+        > a {
+            display: flex !important;
+            align-items: center !important;
+            min-height: 28px !important;
+            height: 28px !important;
+            line-height: 22px !important;
+            padding: 0 8px !important;
+            margin: 0 !important;
+            gap: 8px;
+            flex: 1 1 auto;
+            overflow: visible !important;
+        }
+        // Inner text spans/divs must inherit centring so the name baseline
+        // doesn't drift up/down inside the 28px row.
+        .list-item-link > span,
+        .list-item-link > .open-chat__name,
+        .list-item-link > div,
+        > a > span,
+        > a > div {
+            display: inline-flex;
+            align-items: center;
+            line-height: 22px;
+        }
+
+        // Hamburger / dropdown action — same height as row, vertically
+        // centred. The dropdown's inner button has a triple flex stack
+        // (action → btn → converse-icon → svg) so every layer is forced
+        // to flex-centre.
+        .list-item-action,
+        converse-dropdown.list-item-action,
+        > converse-dropdown {
+            align-self: center !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center;
+            margin-inline-start: auto;
+            margin-block: 0 !important;
+            padding: 0 6px 0 0 !important;
+            height: 28px !important;
+            min-height: 28px !important;
+            max-height: 28px !important;
+            line-height: 28px !important;
+            vertical-align: middle;
+
+            .btn,
+            .dropdown-toggle,
+            button {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                height: 28px !important;
+                line-height: 28px !important;
+                padding: 0 4px !important;
+                margin: 0 !important;
+            }
+            converse-icon {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: 14px;
+                height: 14px;
+                line-height: 1;
+            }
+            converse-icon svg,
+            .fa svg {
+                display: block;
+                width: 14px;
+                height: 14px;
+            }
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        #controlbox .list-item { transition: none; }
+    }
+
+    // Hover — Slack uses a translucent ink overlay (#4544470f).
+    #controlbox .list-item:hover:not(.open) {
+        background-color: rgba(var(--sk-ink-rgb), 0.06) !important;
+        border-radius: 6px;
+    }
+    #controlbox .list-item:hover:not(.open) a,
+    #controlbox .list-item:hover:not(.open) .list-item-link {
+        color: var(--sk-aubergine-ink) !important;
+    }
+    // Selected row — Slack Aubergine uses aubergine-bright (#611f69) for
+    // the selected pill bg with white text.
+    #controlbox .list-item.open {
+        background-color: var(--sk-aubergine-bright) !important;
+        border-radius: 6px;
+    }
+    #controlbox .list-item.open:hover {
+        background-color: var(--sk-aubergine-bright) !important;
+    }
+
+    // HTTP links inside messages: Slack uses blue here, not aubergine.
+    // Scope strictly to http/https hrefs so mentions / quote anchors don't
+    // pick it up.
+    converse-chat-message a[href^="http"]:not(.mention) {
+        color: var(--sk-blue);
+        &:hover { color: #0b4f82; }
+    }
+
+    // Section heading toggle icons (the ones next to "Channels",
+    // "Direct messages") — Slack hides these unless the section is hovered.
+    // Scope strictly to icons inside .controlbox-heading / .group-toggle so
+    // we don't also hide the per-list-item hamburger (which lives deeper
+    // in .list-item > .list-item-action).
+    #controlbox .controlbox-section:not(.profile) .controlbox-heading .chatbox-btn,
+    #controlbox .controlbox-section:not(.profile) .controlbox-heading .dropdown-toggle,
+    #controlbox .controlbox-section:not(.profile) .group-toggle .chatbox-btn,
+    #controlbox .controlbox-section:not(.profile) .group-toggle .dropdown-toggle {
+        opacity: 0;
+        color: rgba(var(--sk-aubergine-ink-rgb), 0.7);
+        transition: opacity 0.15s ease;
+    }
+    #controlbox .controlbox-section:not(.profile):hover .controlbox-heading .chatbox-btn,
+    #controlbox .controlbox-section:not(.profile):hover .controlbox-heading .dropdown-toggle,
+    #controlbox .controlbox-section:not(.profile):hover .group-toggle .chatbox-btn,
+    #controlbox .controlbox-section:not(.profile):hover .group-toggle .dropdown-toggle { opacity: 1; }
+    #controlbox .controlbox-section .chatbox-btn:hover,
+    #controlbox .controlbox-section .dropdown-toggle:hover {
+        color: var(--sk-aubergine-ink);
+        background-color: var(--sk-hover-overlay);
+    }
+    // Workspace area icons (cog etc.) stay always visible at name colour.
+    // converse uses --controlbox-color (which we map to lavender) as the
+    // svg fill — that makes the gear invisible against the sidebar bg.
+    // Force the fill to match the workspace name text colour instead.
+    #controlbox .userinfo .chatbox-btn,
+    #controlbox .userinfo .dropdown-toggle,
+    #controlbox .userinfo .controlbox-heading__btn {
+        color: var(--sk-aubergine-ink);
+        converse-icon svg,
+        .fa svg,
+        svg { fill: var(--sk-aubergine-ink) !important; }
+        &:hover {
+            color: var(--sk-aubergine-ink);
+            background-color: var(--sk-hover-overlay);
+            converse-icon svg, .fa svg, svg { fill: var(--sk-aubergine-ink) !important; }
+        }
+    }
+
+    // List-toggle / open-rooms-toggle / open-contacts-toggle: Slack-style
+    // collapse triangles. Smaller, muted, aubergine.
+    #controlbox .list-toggle,
+    #controlbox .open-rooms-toggle,
+    #controlbox .open-contacts-toggle {
+        color: rgba(var(--sk-aubergine-ink-rgb), 0.7);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 24px;
+        padding-inline-start: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        &:hover { color: var(--sk-aubergine-ink); }
+        .fa-caret-down svg,
+        converse-icon svg { width: 10px; height: 10px; fill: currentColor; }
+    }
+
+    // Channel header — replace converse's thick blue accent with a soft 1px
+    // ink line (Slack's actual divider).
+    .chatbox converse-chat-heading.chat-head,
+    converse-chat-heading.chat-head {
+        border-bottom: 1px solid var(--sk-line) !important;
+    }
+
+    // Composer wrapper — Slack: 1px subtle border, mild shadow when
+    // unfocused; sharper border + subtle soft ring when focused.
+    converse-message-form {
+        display: block;
+        border: 1px solid rgba(var(--sk-ink-rgb), 0.13) !important;
+        border-radius: 8px !important;
+        margin: 0 16px 16px;
+        padding: 8px 12px 4px;
+        background-color: var(--sk-paper);
+        box-shadow: 0 1px 0 rgba(var(--sk-ink-rgb), 0.04);
+        transition: border-color 0.1s ease, box-shadow 0.1s ease;
+
+        // Focused: aubergine border + soft outer ring (not a hard shadow).
+        &:focus-within {
+            border-color: rgba(var(--sk-aubergine-rgb), 0.5) !important;
+            box-shadow: 0 0 0 4px rgba(var(--sk-aubergine-rgb), 0.12);
+        }
+    }
+    // Inner form/toolbar containers — transparent so they don't paint a
+    // second card outline.
+    converse-message-form .chat-message-form,
+    .chatbox .chat-message-form {
+        border: 0 !important;
+        background-color: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    // Toolbar — Slack: faint grey row at the top of the composer card,
+    // NO bottom border (the toolbar bg shift alone separates it).
+    .chatbox converse-chat-toolbar,
+    converse-chat-toolbar {
+        background-color: var(--sk-paper-2) !important;
+        border: 0 !important;
+        margin: -8px -12px 6px !important;
+        padding: 4px 8px !important;
+        min-height: 36px;
+        border-radius: 8px 8px 0 0;
+        order: -1; // belt + braces: ensure toolbar paints above textarea even if DOM order changes
+
+        .btn-toolbar {
+            background-color: transparent !important;
+            margin: 0;
+            padding: 0;
+            gap: 2px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        // Slack toolbar button: 28x28 with 6px padding around a 14px icon.
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            padding: 0 !important;
+            margin: 0 !important;
+            color: var(--sk-ink-3) !important;
+            background-color: transparent !important;
+            border-radius: 4px !important;
+        }
+
+        // Icons (unfocused): user spec — #c9c9c9 (light grey, recede slightly).
+        converse-icon,
+        .fa, .fa:hover,
+        .far, .far:hover,
+        .fas, .fas:hover {
+            color: #c9c9c9 !important;
+            font-size: 14px !important;
+        }
+        converse-icon svg,
+        .fa svg, .far svg, .fas svg {
+            fill: #c9c9c9 !important;
+            width: 16px;
+            height: 16px;
+        }
+        // Hover: Slack overlays a subtle grey wash on the button and the
+        // icon darkens to ink-2 / near-black.
+        .btn:hover {
+            background-color: rgba(var(--sk-ink-rgb), 0.08) !important;
+            border-radius: 4px;
+        }
+        .btn:hover .fa,
+        .btn:hover .fas,
+        .btn:hover .far {
+            color: var(--sk-ink) !important;
+            svg { fill: var(--sk-ink) !important; }
+        }
+    }
+    // Focused composer: icons go full ink (close to black) — clear contrast.
+    converse-message-form:focus-within converse-chat-toolbar {
+        converse-icon,
+        .fa, .far, .fas {
+            color: rgba(var(--sk-ink-rgb), 0.7) !important;
+        }
+        converse-icon svg,
+        .fa svg, .far svg, .fas svg {
+            fill: rgba(var(--sk-ink-rgb), 0.7) !important;
+        }
+    }
+
+    // Send button — Slack places it at the BOTTOM-RIGHT of the composer
+    // card. When the textarea is empty the icon goes to #cac9ca (disabled
+    // grey); when there's content the icon is the normal ink-3 grey.
+    converse-message-form { position: relative; }
+    .chatbox .send-button,
+    .chatroom .send-button,
+    converse-chat-toolbar .send-button {
+        position: absolute !important;
+        bottom: 8px !important;
+        right: 12px !important;
+        background-color: transparent !important;
+        color: var(--sk-ink-3) !important;
+        border: 0 !important;
+        border-radius: 6px !important;
+        padding: 4px 8px !important;
+        z-index: 2;
+
+        converse-icon, .fa { color: var(--sk-ink-3) !important; }
+        converse-icon svg, .fa svg { fill: var(--sk-ink-3) !important; }
+
+        &:hover {
+            background-color: var(--sk-hover-overlay) !important;
+            color: var(--sk-ink) !important;
+            converse-icon, .fa { color: var(--sk-ink) !important; }
+            converse-icon svg, .fa svg { fill: var(--sk-ink) !important; }
+        }
+    }
+    // When the textarea is empty (placeholder showing), grey the send icon.
+    converse-message-form:has(.chat-textarea:placeholder-shown) {
+        .send-button {
+            color: #cac9ca !important;
+            converse-icon, .fa { color: #cac9ca !important; }
+            converse-icon svg, .fa svg { fill: #cac9ca !important; }
+            &:hover {
+                background-color: transparent !important;
+                color: #cac9ca !important;
+                converse-icon, .fa { color: #cac9ca !important; }
+                converse-icon svg, .fa svg { fill: #cac9ca !important; }
+                cursor: default;
+            }
+        }
+    }
+
+    // Date divider — Slack: darker hairline + centred chip with border.
+    // converse's existing markup is:
+    //   <div class="message date-separator">
+    //     <hr class="separator"/>
+    //     <time class="separator-text"><span>...</span></time>
+    //   </div>
+    // We piggy-back on converse's existing positioning (hr at top:1em,
+    // text absolute over it) — we only restyle, don't repos.
+    .message.date-separator {
+        height: 2em;
+        margin: 16px 0 8px;
+
+        .separator {
+            border-top: 0;
+            border-bottom: 1px solid rgba(var(--sk-ink-rgb), 0.13) !important;
+            margin: 0 !important; // edge-to-edge like Slack
+            opacity: 1;
+        }
+        .separator-text {
+            background: var(--sk-paper);
+            color: var(--sk-ink);
+            font-size: 13px !important;
+            font-weight: 700;
+            padding: 2px 12px !important;
+            line-height: 22px !important;
+            border: 1px solid rgba(var(--sk-ink-rgb), 0.13);
+            border-radius: 999px;
+        }
+    }
+
+    // Workspace area — Slack's workspace button: avatar + name on the left,
+    // gear / chevron on the right, all vertically centred on the same row.
+    #controlbox .userinfo {
+        background-color: transparent;
+        border-radius: 8px;
+        padding: 6px 8px;
+        margin: 4px 8px 4px;
+        // Tighten the xmpp-status row that sits below the name (.I am online)
+        // so the next section (Groupchats) doesn't end up far away.
+        .xmpp-status { margin: 0 !important; padding-block: 0 !important; }
+        // No hover bg on the workspace block (Slack matches).
+        &:hover { background-color: transparent !important; }
+
+        // Force the top row (avatar+name vs gear toolbar) to align centre.
+        .profile {
+            padding: 0;
+            gap: 8px;
+            align-items: center !important;
+        }
+        .show-profile { padding: 0; display: flex; align-items: center; }
+        // Workspace name baseline matches the avatar/gear centre.
+        .username, .brand-heading {
+            display: inline-flex;
+            align-items: center;
+        }
+        .xmpp-status {
+            font-size: 13px;
+            color: var(--sk-ink-3);
+            padding-inline-start: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            .change-status {
+                color: var(--sk-ink-3);
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                // The .online span wraps icon + text. Lay it out flex-row.
+                .online {
+                    display: inline-flex !important;
+                    align-items: center;
+                    gap: 6px;
+                }
+                // Status pip icon is inline before the text — explicitly
+                // reset any absolute positioning inherited from the avatar
+                // pip rule (they share the .chat-status class). Sized to
+                // match Slack's status dot (~12px) so it's actually visible.
+                converse-icon.chat-status {
+                    position: static !important;
+                    inset: auto !important;
+                    border: 0 !important;
+                    width: 12px !important;
+                    height: 12px !important;
+                    margin-inline-end: 2px;
+                    display: inline-flex !important;
+                    align-items: center;
+                    flex: 0 0 12px;
+                    order: -1;
+                    svg { width: 12px !important; height: 12px !important; }
+                }
+            }
+        }
+    }
+    // Gear toolbar — vertical centre + matching height, override the
+    // 0.75em top margin from src/plugins/controlbox/styles/buttons.scss
+    // that pushes the gear below the name.
+    // Belt and braces: no hover bg on the workspace area host either,
+    // and zero its left padding so .userinfo aligns with the rest of the
+    // sidebar (converse-user-profile defaults to padding-left: 15px).
+    #controlbox converse-user-profile,
+    #controlbox converse-user-profile:hover,
+    #controlbox .userinfo,
+    #controlbox .userinfo:hover {
+        background-color: transparent !important;
+    }
+    #controlbox converse-user-profile {
+        display: block;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    #controlbox .userinfo .btn-toolbar { align-items: center !important; }
+    #controlbox .userinfo .btn-toolbar .btn,
+    #controlbox .userinfo .btn-toolbar .controlbox-heading__btn {
+        padding: 4px !important;
+        margin: 0 !important;
+        align-self: center !important;
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+
+    // Avatars — Slack: 20×20 square-rounded glyph. Wrapper sizes 20×20 but
+    // overflow is VISIBLE so the status pip can sit at the corner without
+    // being clipped. The inner svg/img is what rounds via its own radius.
+    #controlbox .list-item converse-avatar {
+        position: relative !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 20px !important;
+        height: 20px !important;
+        max-width: 20px !important;
+        max-height: 20px !important;
+        flex: 0 0 20px;
+        overflow: visible !important;
+        align-self: center !important;
+    }
+    #controlbox .list-item converse-avatar .avatar,
+    #controlbox .list-item converse-avatar > svg,
+    #controlbox .list-item converse-avatar > img,
+    #controlbox .list-item converse-avatar svg,
+    #controlbox .list-item converse-avatar image,
+    #controlbox .list-item converse-avatar .avatar-initials,
+    #controlbox .list-item converse-avatar > div {
+        width: 20px !important;
+        height: 20px !important;
+        max-width: 20px !important;
+        max-height: 20px !important;
+        font-size: 10px !important;
+        line-height: 20px !important;
+        border-radius: 4px !important;
+        object-fit: cover;
+    }
+    // Workspace avatar (top of sidebar) stays a touch larger.
+    #controlbox .userinfo converse-avatar,
+    #controlbox .userinfo converse-avatar .avatar {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 6px !important;
+    }
+
+    // Sidebar typography normalisation — converse's defaults inherit larger
+    // sizes; force 15/22 across the sidebar for the Slack tightness.
+    #controlbox,
+    #controlbox .controlbox-pane,
+    #controlbox .box-flyout {
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    // Active status pip — Slack: 8×8 circle at avatar's bottom-right
+    // corner, 1.5px sidebar halo. Scoped specifically to the avatar
+    // anchor; the .change-status row's icon has the same class but is
+    // NOT positioned over an avatar — that one is handled separately.
+    #controlbox .list-item converse-avatar .chat-status,
+    #controlbox .list-item converse-avatar .chat-status--avatar,
+    #controlbox .list-item converse-avatar + .chat-status,
+    #controlbox .list-item .list-item-link > .chat-status--avatar,
+    #controlbox .userinfo converse-avatar .chat-status {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline-end: 0;
+        width: 8px;
+        height: 8px;
+        font-size: 8px;
+        border: 1.5px solid var(--sk-aubergine-tint-10);
+        border-radius: 50%;
+        background-clip: padding-box;
+        z-index: 2;
+        svg {
+            width: 5px !important;
+            height: 5px !important;
+            display: block;
+        }
+    }
+
+    // Reaction pills — Slack token: var(--dt_color-surf-pry) = #1d1c1d0f
+    // (rgba(29,28,29,0.06)), NO border in ANY state. Override the plugin's
+    // CSS variables AND the rendered button selectors so the cascade lands
+    // on Slack's exact values regardless of active/reacted/hover state.
+    --reaction-bg: #1d1c1d0f;
+    --reaction-bg-active: #1d1c1d0f;
+    --reaction-border: transparent;
+    --reaction-border-active: transparent;
+    .chat-msg__reactions .chat-msg__reaction,
+    converse-chat-message .chat-msg__reaction,
+    .chatbox .chat-msg__reaction {
+        border: 0 !important;
+        background: #1d1c1d0f !important;
+        background-color: #1d1c1d0f !important;
+        color: #1d1c1d !important;
+        box-shadow: none !important;
+        height: 24px;
+        padding: 0 8px !important;
+        gap: 4px;
+        &:hover {
+            background: rgba(29, 28, 29, 0.1) !important;
+            background-color: rgba(29, 28, 29, 0.1) !important;
+            border: 0 !important;
+        }
+        // Active (own reaction): same grey base as Slack .c-reaction.
+        &.reacted,
+        &.reacted-by-user {
+            background: #1d1c1d0f !important;
+            background-color: #1d1c1d0f !important;
+            color: #1d1c1d !important;
+            border: 0 !important;
+            font-weight: inherit;
+        }
+        // Hover on the active pill — Slack: ring (border) appears, bg
+        // becomes transparent. Mirrors .c-reaction:hover.
+        &.reacted:hover,
+        &.reacted-by-user:hover {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: 1px solid rgba(29, 28, 29, 0.2) !important;
+            // Compensate the new 1px border so the pill height stays 24.
+            padding-block: 0 !important;
+        }
+        // Emoji glyph itself.
+        .emoji { font-size: 14px !important; line-height: 1; }
+        // Count — Slack: 12px / 500, ink. Active emphasises with 700.
+        .count {
+            font-size: 12px !important;
+            font-weight: 500 !important;
+            color: #1d1c1d !important;
+            margin-inline-start: 4px !important;
+            line-height: 1;
+        }
+        &.reacted .count,
+        &.reacted-by-user .count {
+            color: #1d1c1d !important;
+            font-weight: 700 !important;
+        }
+    }
+
+    // === Apple-style motion across interactive elements ===
+    // Honour prefers-reduced-motion: zero out transitions below.
+    #controlbox .controlbox-section .controlbox-heading,
+    #controlbox .group-toggle,
+    #controlbox .userinfo,
+    #controlbox .controlbox-section .chatbox-btn,
+    #controlbox .controlbox-section .dropdown-toggle,
+    #controlbox .userinfo .controlbox-heading__btn,
+    #controlbox .list-item-action,
+    #controlbox .list-item .dropdown-toggle,
+    converse-chat-heading .btn,
+    converse-chat-heading .dropdown-toggle,
+    converse-chat-toolbar .btn,
+    .chatbox .send-button,
+    .chatroom .send-button,
+    converse-chat-toolbar .send-button,
+    .chat-msg__reactions .chat-msg__reaction,
+    converse-chat-message .chat-msg__reaction,
+    .mention,
+    a[href^="http"]:not(.mention),
+    a.chat-msg__author {
+        transition:
+            background-color var(--sk-dur-snap) var(--sk-ease),
+            color var(--sk-dur-snap) var(--sk-ease),
+            fill var(--sk-dur-snap) var(--sk-ease),
+            opacity var(--sk-dur-std) var(--sk-ease),
+            transform var(--sk-dur-std) var(--sk-ease);
+    }
+
+    // Composer border / outer ring uses the slower curve for the
+    // "expand on focus" feel.
+    converse-message-form {
+        transition:
+            border-color var(--sk-dur-std) var(--sk-ease),
+            box-shadow var(--sk-dur-slow) var(--sk-ease);
+    }
+
+    // Section icons (chatbox-btn, dropdown-toggle) — already animate
+    // opacity; bump to Apple curve and 180ms.
+    #controlbox .controlbox-section:not(.profile) .chatbox-btn,
+    #controlbox .controlbox-section:not(.profile) .dropdown-toggle {
+        transition: opacity var(--sk-dur-std) var(--sk-ease),
+                    background-color var(--sk-dur-snap) var(--sk-ease),
+                    color var(--sk-dur-snap) var(--sk-ease);
+    }
+
+    // Channel header buttons (right side) — same easing for hover bg/colour.
+    converse-chat-heading .btn:hover,
+    converse-chat-heading .dropdown-toggle:hover {
+        // bg + svg inherit the transition above; nothing to add here.
+    }
+
+    // Send button colour transitions through empty/active/hover states.
+    .chatbox .send-button,
+    converse-chat-toolbar .send-button {
+        transition:
+            color var(--sk-dur-std) var(--sk-ease),
+            background-color var(--sk-dur-snap) var(--sk-ease),
+            fill var(--sk-dur-std) var(--sk-ease);
+        converse-icon, converse-icon svg, .fa, .fa svg {
+            transition: color var(--sk-dur-std) var(--sk-ease),
+                        fill var(--sk-dur-std) var(--sk-ease);
+        }
+    }
+
+    // Reduced motion: keep zero-transition for users who opt out.
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0.001ms !important;
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+        }
+    }
+
+    // Empty-state hint — when a chat has no messages yet, show a tinted
+    // placeholder so the pane doesn't look broken/blank. Slack does this
+    // with a small grey notice; ours uses ink-3 at 60% alpha on the
+    // surface bg. Driven by `.chat-content__messages:empty` so it
+    // disappears the moment the first message arrives.
+    converse-chat-content .chat-content__messages:empty::before,
+    .chat-content .chat-content__messages:empty::before {
+        content: "No messages yet — say hi to start the conversation.";
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1 1 auto;
+        min-height: 200px;
+        padding: 24px;
+        color: rgba(var(--sk-ink-rgb), 0.55);
+        font-size: 14px;
+        font-style: italic;
+        text-align: center;
+    }
+
+    // Accessibility
+    :focus-visible {
+        outline: 2px solid var(--sk-focus-ring);
+        outline-offset: 2px;
+        transition: outline-color var(--sk-dur-snap) var(--sk-ease);
+    }
+}

@@ -1,0 +1,1189 @@
+// Slack-Aubergine theme (dark) for converse.js. Mirror of slack.scss with
+// dark surface values; structural layout is left to converse.
+
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap");
+
+@at-root body:has([data-converse-theme="slack-dark"]) {
+    background: #19171c !important;
+}
+@at-root body:has([data-converse-theme="slack-dark"]) #conversejs-bg {
+    background: #19171c !important;
+    background-image: none !important;
+    opacity: 1 !important;
+}
+@at-root converse-bg[data-converse-theme="slack-dark"],
+         converse-bg[data-bs-theme="slack-dark"] {
+    background-color: #19171c !important;
+    .converse-brand,
+    .converse-brand__heading,
+    .converse-brand__text,
+    converse-logo { display: none !important; }
+}
+
+&[data-converse-theme="slack-dark"],
+&[data-bs-theme="slack-dark"] {
+    // === Slack dark palette ===
+    --sk-aubergine: #4a154b;
+    --sk-aubergine-rgb: 74, 21, 75;
+    --sk-aubergine-bright: #1164a3;
+    --sk-aubergine-deep: #19171c;
+    --sk-aubergine-ink: #d1d2d3;
+    --sk-aubergine-ink-rgb: 209, 210, 211;
+    --sk-aubergine-tint-05: #1a1d21;
+    --sk-aubergine-tint-10: #19171c;
+    --sk-aubergine-tint-20: #232529;
+    --sk-blue: #1d9bd1;
+    --sk-blue-rgb: 29, 155, 209;
+    --sk-green: #2bac76;
+    --sk-green-rgb: 43, 172, 118;
+    --sk-orange: #e8912d;
+    --sk-orange-rgb: 232, 145, 45;
+    --sk-red: #e01e5a;
+    --sk-red-rgb: 224, 30, 90;
+    --sk-ink: #d1d2d3;
+    --sk-ink-rgb: 209, 210, 211;
+    --sk-ink-2: #ababad;
+    --sk-ink-3: #868687;
+    --sk-paper: #1a1d21;
+    --sk-paper-rgb: 26, 29, 33;
+    --sk-paper-2: #222529;
+    --sk-line: #35373b;
+    --sk-line-rgb: 53, 55, 59;
+    --sk-hover-overlay: rgba(255, 255, 255, 0.06);
+    --sk-press-overlay: rgba(255, 255, 255, 0.12);
+    --sk-focus-ring: rgba(29, 155, 209, 0.7);
+
+    // === Motion (Apple HIG curves, mirrored from slack.scss) ===
+    --sk-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --sk-ease-inout: cubic-bezier(0.42, 0, 0.58, 1);
+    --sk-ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --sk-dur-snap: 120ms;
+    --sk-dur-std: 180ms;
+    --sk-dur-slow: 240ms;
+
+    // === Base ===
+    --foreground-color: var(--sk-ink);
+    --background-color: var(--sk-paper);
+    --background-color-rgb: var(--sk-paper-rgb);
+    --global-background-color: var(--sk-paper);
+
+    // Chat/muc accent through aubergine — Slack dark uses the
+    // aubergine-bright (sk-aubergine-bright) for chrome accents.
+    --chat-rgb: var(--sk-aubergine-rgb);
+    --muc-rgb: var(--sk-aubergine-rgb);
+
+    // === Bootstrap mapping ===
+    --primary-color: var(--sk-aubergine) !important;
+    --primary-rgb: var(--sk-aubergine-rgb);
+    --secondary-color: var(--sk-ink) !important;
+    --secondary-rgb: var(--sk-ink-rgb);
+    --success-color: var(--sk-green);
+    --success-color-rgb: var(--sk-green-rgb);
+    --danger-color: var(--sk-red);
+    --danger-color-rgb: var(--sk-red-rgb);
+    --warning-color: var(--sk-orange);
+    --info-color: var(--sk-blue);
+    --info-color-rgb: var(--sk-blue-rgb);
+
+    --converse-info: var(--info-color);
+    --converse-info-rgb: var(--info-color-rgb);
+    --converse-success: var(--success-color);
+    --converse-success-rgb: var(--success-color-rgb);
+    --converse-danger: var(--danger-color);
+    --converse-danger-rgb: var(--danger-color-rgb);
+    --converse-body-bg: var(--background-color);
+    --converse-body-bg-rgb: var(--background-color-rgb);
+    --converse-body-color: var(--foreground-color);
+    --converse-highlight-color: var(--sk-aubergine-bright);
+
+    .navbar-nav { --converse-nav-link-color: var(--sk-ink); }
+    .popover {
+        --converse-popover-header-color: var(--sk-ink);
+        --converse-popover-header-bg: var(--sk-paper-2);
+    }
+    .modal { --converse-modal-color: var(--foreground-color); }
+    .toast {
+        --converse-toast-color: var(--sk-ink);
+        --converse-toast-bg: var(--sk-paper-2);
+    }
+    .list-group-item {
+        --converse-list-group-color: var(--sk-ink);
+        &.active { --converse-list-group-active-color: var(--sk-paper); }
+    }
+
+    // === Status ===
+    --chat-status-away: var(--sk-orange);
+    --chat-status-busy: var(--sk-red);
+    --chat-status-offline: var(--sk-ink-3);
+    --chat-status-online: var(--sk-green);
+
+    --controlbox-color: var(--sk-aubergine-tint-10);
+    --disabled-color: var(--sk-ink-3);
+    --error-color: var(--sk-red);
+    --focus-color: var(--sk-focus-ring);
+    --heading-color: var(--sk-ink);
+    --link-color: var(--sk-ink);
+    --link-color-hover: var(--sk-aubergine-bright);
+    --subdued-color: var(--sk-ink-3);
+    --selection-color: var(--sk-aubergine-bright);
+
+    --highlight-color: var(--sk-aubergine-bright);
+    --highlight-color-hover: var(--sk-aubergine-tint-20);
+
+    // === Headers ===
+    --chat-color: var(--sk-aubergine-bright);
+    --chat-color-hover: var(--sk-aubergine-bright);
+    --chat-header-fg-color: var(--sk-ink);
+    --chat-header-bg-color: var(--sk-paper);
+
+    --muc-color: var(--sk-aubergine-bright);
+    --muc-color-hover: var(--sk-aubergine-bright);
+    --muc-header-fg-color: var(--sk-ink);
+    --muc-header-bg-color: var(--sk-paper);
+
+    --headlines-color: var(--sk-orange);
+    --headlines-header-fg-color: var(--sk-ink);
+    --headlines-header-bg-color: var(--sk-paper);
+
+    --brand-heading-color: var(--sk-ink);
+    --danger-color-hover: var(--sk-red);
+    --primary-color-hover: var(--sk-aubergine-bright);
+    --secondary-color-hover: var(--sk-blue);
+    --success-color-hover: var(--sk-green);
+    --warning-color-hover: var(--sk-orange);
+
+    // === Typography ===
+    --normal-font: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --heading-font: var(--normal-font);
+    --message-font-size: 15px;
+    --font-size: 15px;
+    --line-height: 22px;
+    --button-border-radius: 8px;
+    --avatar-border-radius: clamp(4px, 8%, 8px);
+    --chat-separator-border-bottom: 1px solid var(--sk-line);
+    --fullpage-chat-height: calc(var(--vh, 1vh) * 100 - 40px);
+
+    // === Text-level token rules — mirror slack.scss, dark values. ===
+
+    #controlbox .userinfo .username,
+    #controlbox span.username,
+    #controlbox .brand-heading {
+        color: var(--sk-ink);
+        font-family: var(--heading-font);
+        font-size: 18px;
+        font-weight: 900;
+        line-height: 24px;
+        padding: 4px 8px;
+        margin: 0;
+        border-radius: 6px;
+    }
+
+    #controlbox .box-flyout {
+        color: rgba(var(--sk-ink-rgb), 0.8);
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    #controlbox .controlbox-section .d-flex.controlbox-padded,
+    #controlbox .controlbox-section.d-flex.controlbox-padded,
+    #controlbox .controlbox-section > .controlbox-padded {
+        padding-inline: 0 !important;
+        margin-inline: 0 !important;
+        margin-block: 0 !important;
+    }
+    #controlbox .controlbox-section { margin-block: 16px 0 !important; }
+    #controlbox .controlbox-pane > .controlbox-section:first-of-type,
+    #controlbox .controlbox-pane > converse-headlines-feeds-list:first-of-type .controlbox-section {
+        margin-block-start: 8px !important;
+    }
+    #controlbox .list-toggle.group-toggle,
+    #controlbox .group-toggle { margin-block-start: 4px !important; }
+    #controlbox .controlbox-section.profile { margin: 0 !important; }
+    #controlbox .controlbox-section .controlbox-heading,
+    #controlbox .group-toggle,
+    #controlbox .list-toggle.group-toggle {
+        color: rgba(var(--sk-ink-rgb), 0.7) !important;
+        font-family: var(--normal-font);
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        line-height: 28px !important;
+        text-transform: none;
+        letter-spacing: normal;
+        padding: 0 8px !important;
+        margin: 0 8px !important;
+        text-decoration: none;
+        border-radius: 6px;
+        display: flex !important;
+        align-items: center;
+        gap: 6px;
+        min-height: 28px;
+    }
+    #controlbox .controlbox-section .controlbox-heading:hover,
+    #controlbox .controlbox-section:hover .controlbox-heading,
+    #controlbox .group-toggle:hover {
+        background-color: rgba(255, 255, 255, 0.06);
+        color: var(--sk-ink) !important;
+    }
+    #controlbox .group-toggle .fa,
+    #controlbox .group-toggle converse-icon {
+        color: inherit !important;
+        font-size: 10px !important;
+        svg { fill: currentColor !important; width: 10px; height: 10px; }
+    }
+    #controlbox .controlbox-heading--headline { display: none !important; }
+
+    #controlbox .list-item {
+        margin-block: 0;
+        min-height: 28px;
+    }
+    #controlbox .list-item a,
+    #controlbox .list-item .list-item-link {
+        color: rgba(var(--sk-ink-rgb), 0.8) !important;
+        font-size: 15px !important;
+        font-weight: 400 !important;
+        line-height: 22px !important;
+        padding: 0 8px !important;
+        border-radius: 6px;
+        min-height: 28px;
+        gap: 8px;
+    }
+    #controlbox .list-item.open a,
+    #controlbox .list-item.open .list-item-link {
+        color: rgba(var(--sk-ink-rgb), 0.8);
+    }
+
+    .chatbox converse-chat-heading.chat-head,
+    converse-chat-heading.chat-head {
+        color: var(--sk-ink);
+        font-size: 15px;
+        line-height: 22px;
+        padding: 10px 16px 10px 18px !important;
+        min-height: 50px;
+        align-items: center;
+    }
+    .chatbox converse-chat-heading .chatbox-title,
+    .chatbox .chat-head .chatbox-title {
+        font-weight: 900;
+        font-size: 18px;
+        line-height: 24px;
+        padding: 0;
+    }
+    .chatbox converse-chat-heading .chatbox-title__text,
+    .chatbox converse-chat-heading .chatbox-title__text a,
+    .chatbox converse-chat-heading .chatbox-title__text a.user,
+    .chatbox converse-chat-heading .chatbox-title__text .show-msg-author-modal,
+    .chatbox converse-chat-heading a.show-msg-author-modal,
+    .chatbox converse-chat-heading a.show-msg-author-modal:link,
+    .chatbox converse-chat-heading a.show-msg-author-modal:visited,
+    .chatbox converse-chat-heading a.show-msg-author-modal:hover,
+    .chatbox converse-chat-heading a.show-msg-author-modal:active,
+    .chatbox converse-chat-heading a.show-msg-author-modal:focus {
+        color: var(--sk-ink) !important;
+        font-weight: 900;
+        font-size: 18px;
+        line-height: 24px;
+        text-decoration: none;
+    }
+    .chatbox converse-chat-heading a.show-msg-author-modal:hover { text-decoration: underline; }
+    .chatbox converse-chat-heading .chat-head__desc {
+        color: var(--sk-ink-3); font-weight: 400; font-size: 13px;
+    }
+    // Channel header avatar — 36×36 Slack-style tile. SVG child kept at
+    // its native 40×40 coordinate space and scaled via CSS transform to
+    // avoid clipping (the svg has no viewBox).
+    .chatbox converse-chat-heading converse-avatar {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 36px !important;
+        height: 36px !important;
+        max-width: 36px !important;
+        max-height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        margin: 0 8px 0 0 !important;
+        flex: 0 0 36px;
+        overflow: hidden;
+        border-radius: 4px !important;
+        align-self: center;
+        aspect-ratio: 1 / 1;
+        position: relative;
+    }
+    .chatbox converse-chat-heading converse-avatar > img,
+    .chatbox converse-chat-heading converse-avatar .avatar-initials,
+    .chatbox converse-chat-heading converse-avatar > div {
+        width: 36px !important;
+        height: 36px !important;
+        max-width: 36px !important;
+        max-height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        border-radius: 4px !important;
+        object-fit: cover;
+        aspect-ratio: 1 / 1;
+        position: absolute;
+        inset: 0;
+    }
+    .chatbox converse-chat-heading converse-avatar > svg,
+    .chatbox converse-chat-heading converse-avatar svg.avatar,
+    .chatbox converse-chat-heading converse-avatar .avatar {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        transform: scale(0.9);
+        transform-origin: top left;
+        border-radius: 0 !important;
+        position: absolute;
+        inset: 0;
+    }
+    .chatbox converse-chat-heading converse-avatar > svg image,
+    .chatbox converse-chat-heading converse-avatar svg image {
+        width: 40 !important;
+        height: 40 !important;
+        x: 0 !important;
+        y: 0 !important;
+    }
+    .chatbox converse-chat-heading .chatbox-title,
+    .chatbox converse-chat-heading .chatbox-title--row {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px;
+    }
+    .chatbox converse-chat-heading .chatbox-title__text {
+        display: inline-flex;
+        align-items: center;
+        line-height: 24px;
+    }
+    .chatbox converse-chat-heading .btn,
+    .chatbox converse-chat-heading .chat-head__btn,
+    .chatbox converse-chat-heading converse-dropdown .dropdown-toggle {
+        color: var(--sk-ink-3) !important;
+        background-color: transparent !important;
+        padding: 6px !important;
+        border-radius: 6px;
+        converse-icon, .fa { color: var(--sk-ink-3) !important; }
+        converse-icon svg, .fa svg, svg {
+            fill: var(--sk-ink-3) !important;
+            width: 16px;
+            height: 16px;
+        }
+        &:hover {
+            background-color: var(--sk-hover-overlay) !important;
+            color: var(--sk-ink) !important;
+            converse-icon, .fa { color: var(--sk-ink) !important; }
+            converse-icon svg, .fa svg, svg { fill: var(--sk-ink) !important; }
+        }
+    }
+
+    converse-chat-message {
+        font-size: 15px;
+        line-height: 22px;
+        .chat-msg__author,
+        a.chat-msg__author,
+        a.chat-msg__author:link,
+        a.chat-msg__author:visited,
+        a.chat-msg__author:hover,
+        a.chat-msg__author:active,
+        a.chat-msg__author:focus {
+            color: var(--sk-ink) !important;
+            font-family: var(--normal-font);
+            font-size: 15px !important;
+            font-weight: 900 !important;
+            line-height: 22px !important;
+            letter-spacing: normal;
+            text-decoration: none;
+        }
+        a.chat-msg__author:hover { text-decoration: underline; }
+        .chat-msg__content { color: var(--sk-ink); }
+        .chat-msg__time,
+        .chat-msg__heading time,
+        .chat-msg__heading .chat-msg__time {
+            color: var(--sk-ink-3) !important;
+            font-size: 12px !important;
+            font-weight: 400 !important;
+            line-height: 1.5 !important;
+        }
+        .chat-msg__heading .fa-lock,
+        .chat-msg__heading .fa-unlock,
+        .chat-msg__encrypted,
+        converse-icon.fa-lock,
+        converse-icon.fa-unlock {
+            color: var(--sk-ink-3) !important;
+            font-size: 10px !important;
+            svg {
+                fill: var(--sk-ink-3) !important;
+                width: 10px !important;
+                height: 10px !important;
+            }
+        }
+    }
+    converse-chat-message .chat-msg__error,
+    converse-chat-message.chat-info,
+    .message.chat-info,
+    converse-chat-message[data-encrypted="true"]:has(converse-chat-message-body:not(:has(*))) converse-chat-message-body {
+        color: rgba(168, 168, 168, 1) !important;
+        font-style: italic;
+    }
+
+    converse-chat-message .chat-msg__receipt,
+    converse-chat-message .chat-msg__receipt converse-icon,
+    converse-chat-message .chat-msg__receipt .fa {
+        color: var(--sk-ink-3) !important;
+        font-size: 11px !important;
+        svg { fill: var(--sk-ink-3) !important; width: 11px; height: 11px; }
+    }
+    converse-chat-message converse-avatar,
+    converse-chat-message .chat-msg__avatar {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 36px !important;
+        height: 36px !important;
+        max-width: 36px !important;
+        max-height: 36px !important;
+        flex: 0 0 36px;
+        border-radius: 4px !important;
+        overflow: visible !important;
+    }
+    converse-chat-message converse-avatar .avatar,
+    converse-chat-message converse-avatar > svg,
+    converse-chat-message converse-avatar > img,
+    converse-chat-message converse-avatar svg,
+    converse-chat-message converse-avatar image,
+    converse-chat-message converse-avatar .avatar-initials,
+    converse-chat-message converse-avatar > div {
+        width: 36px !important;
+        height: 36px !important;
+        max-width: 36px !important;
+        max-height: 36px !important;
+        line-height: 36px !important;
+        border-radius: 4px !important;
+        object-fit: cover;
+    }
+    converse-chat-message:hover,
+    converse-chat-message.chat-msg:hover,
+    .message.chat-msg:hover,
+    .message:hover,
+    converse-chat-message:hover .chat-msg__content,
+    converse-chat-message.chat-msg:hover .chat-msg__content,
+    converse-chat-message:hover .chat-msg__body {
+        background-color: transparent !important;
+    }
+
+    converse-chat-toolbar .toggle-omemo {
+        converse-icon, .fa { color: var(--sk-ink-3) !important; }
+        converse-icon svg, .fa svg {
+            fill: var(--sk-ink-3) !important;
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    .chatbox .bottom-panel .chat-message-form .chat-textarea,
+    .chatbox .chat-message-form .chat-textarea {
+        color: var(--sk-ink);
+        font-family: var(--normal-font);
+        font-size: 15px !important;
+        line-height: 22px !important;
+        font-weight: 400;
+        padding: 4px 0 !important;
+        margin: 0;
+        background: transparent !important;
+        outline: 0 !important;
+        box-shadow: none !important;
+
+        &::placeholder {
+            color: var(--sk-ink-3);
+            opacity: 1;
+        }
+        &::selection {
+            background: #78d7dd;
+            color: #1d1c1d;
+        }
+    }
+    // Slack uses cyan selection across light and dark, with dark text.
+    ::selection {
+        background: #78d7dd;
+        color: #1d1c1d;
+    }
+    ::-moz-selection {
+        background: #78d7dd;
+        color: #1d1c1d;
+    }
+
+    .mention {
+        background-color: transparent;
+        color: var(--sk-ink);
+        font-weight: 400;
+        padding: 0;
+        border-radius: 0;
+        text-decoration: none;
+        &.mention--self {
+            background-color: rgba(var(--sk-blue-rgb), 0.18);
+            color: var(--sk-blue);
+            font-weight: 700;
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+    }
+
+    pre, .chat-msg__content code {
+        background-color: rgba(255, 255, 255, 0.06);
+        color: var(--sk-ink);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 4px;
+        font-family: Monaco, Menlo, Consolas, "Courier New", monospace;
+        font-size: 12px;
+        line-height: 18px;
+        padding: 8px;
+        margin: 4px 0;
+    }
+
+    // === Chrome / surfaces (mirror slack.scss; dark surfaces) ===
+
+    converse-chats.converse-fullscreen.converse-chatboxes {
+        inset-block-start: 32px !important;
+        inset-block-end: 8px !important;
+        inset-inline-start: 64px !important;
+        inset-inline-end: 8px !important;
+        border-radius: 8px;
+    }
+    converse-chats.converse-fullscreen #controlbox .box-flyout {
+        border-radius: 8px 0 0 8px !important;
+        overflow: hidden;
+    }
+    converse-chats.converse-fullscreen converse-chat .box-flyout,
+    converse-chats.converse-fullscreen converse-muc .box-flyout {
+        border-radius: 0 8px 8px 0 !important;
+        overflow: hidden;
+    }
+
+    --controlbox-width: 260px;
+
+    .chatbox .box-flyout,
+    #controlbox .box-flyout {
+        background-color: var(--sk-aubergine-tint-10);
+    }
+    #controlbox {
+        width: var(--controlbox-width) !important;
+        min-width: 180px;
+        max-width: 480px;
+    }
+    // Flyout is positioned absolutely relative to .converse-chatboxes (not
+    // to #controlbox). Pin it to controlbox-width so it doesn't stretch
+    // across the chats panel.
+    #controlbox .box-flyout {
+        width: var(--controlbox-width) !important;
+        max-width: var(--controlbox-width) !important;
+        inset-inline-end: auto !important;
+    }
+    #controlbox .controlbox-pane { background-color: var(--sk-aubergine-tint-10); }
+
+    #controlbox .items-list,
+    #controlbox .controlbox-padded.items-list,
+    #controlbox .roster-contacts,
+    #controlbox .roster-group .roster-group-contacts { padding-inline: 8px; }
+
+    #controlbox .list-item {
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 28px !important;
+        height: 28px !important;
+        line-height: 28px !important;
+        border-radius: 6px;
+        display: flex !important;
+        align-items: center !important;
+        transition: background-color var(--sk-dur-snap) var(--sk-ease),
+                    color var(--sk-dur-snap) var(--sk-ease);
+
+        .list-item-link,
+        > a {
+            display: flex !important;
+            align-items: center !important;
+            min-height: 28px !important;
+            height: 28px !important;
+            line-height: 22px !important;
+            padding: 0 8px !important;
+            margin: 0 !important;
+            gap: 8px;
+            flex: 1 1 auto;
+            overflow: visible !important;
+        }
+        .list-item-link > span,
+        .list-item-link > .open-chat__name,
+        .list-item-link > div,
+        > a > span,
+        > a > div {
+            display: inline-flex;
+            align-items: center;
+            line-height: 22px;
+        }
+
+        .list-item-action,
+        converse-dropdown.list-item-action,
+        > converse-dropdown {
+            align-self: center !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center;
+            margin-inline-start: auto;
+            margin-block: 0 !important;
+            padding: 0 6px 0 0 !important;
+            height: 28px !important;
+            min-height: 28px !important;
+            max-height: 28px !important;
+            line-height: 28px !important;
+            vertical-align: middle;
+
+            .btn,
+            .dropdown-toggle,
+            button {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                height: 28px !important;
+                line-height: 28px !important;
+                padding: 0 4px !important;
+                margin: 0 !important;
+            }
+            converse-icon {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: 14px;
+                height: 14px;
+                line-height: 1;
+            }
+            converse-icon svg,
+            .fa svg {
+                display: block;
+                width: 14px;
+                height: 14px;
+            }
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        #controlbox .list-item { transition: none; }
+    }
+
+    #controlbox .list-item:hover:not(.open) {
+        background-color: rgba(255, 255, 255, 0.06) !important;
+        border-radius: 6px;
+    }
+    #controlbox .list-item:hover:not(.open) a,
+    #controlbox .list-item:hover:not(.open) .list-item-link {
+        color: var(--sk-ink) !important;
+    }
+    #controlbox .list-item.open {
+        background-color: var(--sk-aubergine-bright);
+        border-radius: 6px;
+    }
+    #controlbox .list-item.open:hover {
+        background-color: var(--sk-aubergine-bright);
+    }
+    #controlbox .list-item.open a,
+    #controlbox .list-item.open .list-item-link { color: #fff; }
+    #controlbox .list-item.open svg { fill: #fff; color: #fff; }
+    #controlbox .list-item.open .list-item-action,
+    #controlbox .list-item.open .dropdown-toggle,
+    #controlbox .list-item.open converse-dropdown .dropdown-toggle,
+    #controlbox .list-item.open .chatbox-btn {
+        color: rgb(249, 237, 255) !important;
+        opacity: 1 !important;
+        converse-icon, .fa { color: rgb(249, 237, 255) !important; }
+        converse-icon svg, .fa svg, svg { fill: rgb(249, 237, 255) !important; }
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.16) !important;
+            converse-icon svg, .fa svg, svg { fill: rgb(249, 237, 255) !important; }
+        }
+    }
+
+    converse-chat-message a[href^="http"]:not(.mention) {
+        color: var(--sk-blue);
+        &:hover { color: #4ec2f5; }
+    }
+
+    // Section heading toggle icons (next to "Channels", "Direct messages")
+    // — fade-in like Slack. Scope to .controlbox-heading / .group-toggle so
+    // we don't also hide the per-list-item hamburger.
+    #controlbox .controlbox-section:not(.profile) .controlbox-heading .chatbox-btn,
+    #controlbox .controlbox-section:not(.profile) .controlbox-heading .dropdown-toggle,
+    #controlbox .controlbox-section:not(.profile) .group-toggle .chatbox-btn,
+    #controlbox .controlbox-section:not(.profile) .group-toggle .dropdown-toggle {
+        opacity: 0;
+        color: rgba(var(--sk-ink-rgb), 0.7);
+        transition: opacity 0.15s ease;
+    }
+    #controlbox .controlbox-section:not(.profile):hover .controlbox-heading .chatbox-btn,
+    #controlbox .controlbox-section:not(.profile):hover .controlbox-heading .dropdown-toggle,
+    #controlbox .controlbox-section:not(.profile):hover .group-toggle .chatbox-btn,
+    #controlbox .controlbox-section:not(.profile):hover .group-toggle .dropdown-toggle { opacity: 1; }
+    #controlbox .controlbox-section .chatbox-btn:hover,
+    #controlbox .controlbox-section .dropdown-toggle:hover {
+        color: var(--sk-ink);
+        background-color: var(--sk-hover-overlay);
+    }
+    #controlbox .userinfo .chatbox-btn,
+    #controlbox .userinfo .dropdown-toggle,
+    #controlbox .userinfo .controlbox-heading__btn {
+        color: var(--sk-ink);
+        converse-icon svg,
+        .fa svg,
+        svg { fill: var(--sk-ink) !important; }
+        &:hover {
+            color: var(--sk-ink);
+            background-color: var(--sk-hover-overlay);
+            converse-icon svg, .fa svg, svg { fill: var(--sk-ink) !important; }
+        }
+    }
+
+    // Section toggle carets.
+    #controlbox .list-toggle,
+    #controlbox .open-rooms-toggle,
+    #controlbox .open-contacts-toggle {
+        color: rgba(var(--sk-ink-rgb), 0.7);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 24px;
+        padding-inline-start: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        &:hover { color: var(--sk-ink); }
+        .fa-caret-down svg,
+        converse-icon svg { width: 10px; height: 10px; fill: currentColor; }
+    }
+
+    .chatbox converse-chat-heading.chat-head,
+    converse-chat-heading.chat-head {
+        border-bottom: 1px solid var(--sk-line) !important;
+    }
+
+    converse-message-form {
+        display: block;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        border-radius: 8px !important;
+        margin: 0 16px 16px;
+        padding: 8px 12px 4px;
+        background-color: var(--sk-paper-2);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+        transition: border-color 0.1s ease, box-shadow 0.1s ease;
+
+        &:focus-within {
+            border-color: rgba(var(--sk-aubergine-bright-rgb, 17, 100, 163), 0.5) !important;
+            box-shadow: 0 0 0 4px rgba(var(--sk-blue-rgb), 0.18);
+        }
+    }
+    converse-message-form .chat-message-form,
+    .chatbox .chat-message-form {
+        border: 0 !important;
+        background-color: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .chatbox converse-chat-toolbar,
+    converse-chat-toolbar {
+        background-color: rgba(255, 255, 255, 0.04) !important;
+        border: 0 !important;
+        margin: -8px -12px 6px !important;
+        padding: 4px 8px !important;
+        min-height: 36px;
+        border-radius: 8px 8px 0 0;
+        order: -1;
+
+        .btn-toolbar {
+            background-color: transparent !important;
+            margin: 0;
+            padding: 0;
+            gap: 2px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            padding: 0 !important;
+            margin: 0 !important;
+            color: var(--sk-ink-3) !important;
+            background-color: transparent !important;
+            border-radius: 4px !important;
+        }
+
+        // Unfocused — recede icons to faint grey (mirrors slack.scss spec).
+        converse-icon,
+        .fa, .fa:hover,
+        .far, .far:hover,
+        .fas, .fas:hover {
+            color: rgba(255, 255, 255, 0.1) !important;
+            font-size: 14px !important;
+        }
+        converse-icon svg,
+        .fa svg, .far svg, .fas svg {
+            fill: rgba(255, 255, 255, 0.1) !important;
+            width: 16px;
+            height: 16px;
+        }
+        .btn:hover {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+            border-radius: 4px;
+        }
+        .btn:hover .fa,
+        .btn:hover .fas,
+        .btn:hover .far {
+            color: var(--sk-ink) !important;
+            svg { fill: var(--sk-ink) !important; }
+        }
+    }
+    converse-message-form:focus-within converse-chat-toolbar {
+        converse-icon,
+        .fa, .far, .fas {
+            color: rgba(255, 255, 255, 0.7) !important;
+        }
+        converse-icon svg,
+        .fa svg, .far svg, .fas svg {
+            fill: rgba(255, 255, 255, 0.7) !important;
+        }
+    }
+
+    converse-message-form { position: relative; }
+    .chatbox .send-button,
+    .chatroom .send-button,
+    converse-chat-toolbar .send-button {
+        position: absolute !important;
+        bottom: 8px !important;
+        right: 12px !important;
+        background-color: transparent !important;
+        color: var(--sk-ink-3) !important;
+        border: 0 !important;
+        border-radius: 6px !important;
+        padding: 4px 8px !important;
+        z-index: 2;
+
+        converse-icon, .fa { color: var(--sk-ink-3) !important; }
+        converse-icon svg, .fa svg { fill: var(--sk-ink-3) !important; }
+
+        &:hover {
+            background-color: var(--sk-hover-overlay) !important;
+            color: var(--sk-ink) !important;
+            converse-icon, .fa { color: var(--sk-ink) !important; }
+            converse-icon svg, .fa svg { fill: var(--sk-ink) !important; }
+        }
+    }
+    converse-message-form:has(.chat-textarea:placeholder-shown) {
+        .send-button {
+            color: #5a5a5a !important;
+            converse-icon, .fa { color: #5a5a5a !important; }
+            converse-icon svg, .fa svg { fill: #5a5a5a !important; }
+            &:hover {
+                background-color: transparent !important;
+                color: #5a5a5a !important;
+                converse-icon, .fa { color: #5a5a5a !important; }
+                converse-icon svg, .fa svg { fill: #5a5a5a !important; }
+                cursor: default;
+            }
+        }
+    }
+
+    .message.date-separator {
+        height: 2em;
+        margin: 16px 0 8px;
+
+        .separator {
+            border-top: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+            margin: 0 !important;
+            opacity: 1;
+        }
+        .separator-text {
+            background: var(--sk-paper);
+            color: var(--sk-ink);
+            font-size: 13px !important;
+            font-weight: 700;
+            padding: 2px 12px !important;
+            line-height: 22px !important;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+        }
+    }
+
+    #controlbox .userinfo {
+        background-color: transparent;
+        border-radius: 8px;
+        padding: 6px 8px;
+        margin: 4px 8px 4px;
+        .xmpp-status { margin: 0 !important; padding-block: 0 !important; }
+        &:hover { background-color: transparent !important; }
+
+        .profile {
+            padding: 0;
+            gap: 8px;
+            align-items: center !important;
+        }
+        .show-profile { padding: 0; display: flex; align-items: center; }
+        .username, .brand-heading {
+            display: inline-flex;
+            align-items: center;
+        }
+        .xmpp-status {
+            font-size: 13px;
+            color: var(--sk-ink-3);
+            padding-inline-start: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            .change-status {
+                color: var(--sk-ink-3);
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                .online {
+                    display: inline-flex !important;
+                    align-items: center;
+                    gap: 6px;
+                }
+                converse-icon.chat-status {
+                    position: static !important;
+                    inset: auto !important;
+                    border: 0 !important;
+                    width: 12px !important;
+                    height: 12px !important;
+                    margin-inline-end: 2px;
+                    display: inline-flex !important;
+                    align-items: center;
+                    flex: 0 0 12px;
+                    order: -1;
+                    svg { width: 12px !important; height: 12px !important; }
+                }
+            }
+        }
+    }
+    #controlbox converse-user-profile,
+    #controlbox converse-user-profile:hover,
+    #controlbox .userinfo,
+    #controlbox .userinfo:hover {
+        background-color: transparent !important;
+    }
+    #controlbox converse-user-profile {
+        display: block;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    #controlbox .userinfo .btn-toolbar { align-items: center !important; }
+    #controlbox .userinfo .btn-toolbar .btn,
+    #controlbox .userinfo .btn-toolbar .controlbox-heading__btn {
+        padding: 4px !important;
+        margin: 0 !important;
+        align-self: center !important;
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+
+    #controlbox .list-item converse-avatar {
+        position: relative !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 20px !important;
+        height: 20px !important;
+        max-width: 20px !important;
+        max-height: 20px !important;
+        flex: 0 0 20px;
+        overflow: visible !important;
+        align-self: center !important;
+    }
+    #controlbox .list-item converse-avatar .avatar,
+    #controlbox .list-item converse-avatar > svg,
+    #controlbox .list-item converse-avatar > img,
+    #controlbox .list-item converse-avatar svg,
+    #controlbox .list-item converse-avatar image,
+    #controlbox .list-item converse-avatar .avatar-initials,
+    #controlbox .list-item converse-avatar > div {
+        width: 20px !important;
+        height: 20px !important;
+        max-width: 20px !important;
+        max-height: 20px !important;
+        font-size: 10px !important;
+        line-height: 20px !important;
+        border-radius: 4px !important;
+        object-fit: cover;
+    }
+    #controlbox .userinfo converse-avatar,
+    #controlbox .userinfo converse-avatar .avatar {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 6px !important;
+    }
+
+    #controlbox,
+    #controlbox .controlbox-pane,
+    #controlbox .box-flyout {
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    #controlbox .list-item converse-avatar .chat-status,
+    #controlbox .list-item converse-avatar .chat-status--avatar,
+    #controlbox .list-item converse-avatar + .chat-status,
+    #controlbox .list-item .list-item-link > .chat-status--avatar,
+    #controlbox .userinfo converse-avatar .chat-status {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline-end: 0;
+        width: 8px;
+        height: 8px;
+        font-size: 8px;
+        border: 1.5px solid var(--sk-aubergine-tint-10);
+        border-radius: 50%;
+        background-clip: padding-box;
+        z-index: 2;
+        svg {
+            width: 5px !important;
+            height: 5px !important;
+            display: block;
+        }
+    }
+
+    // Reaction pills — Slack dark: same neutral surface treatment.
+    --reaction-bg: rgba(255, 255, 255, 0.1);
+    --reaction-bg-active: rgba(255, 255, 255, 0.1);
+    --reaction-border: transparent;
+    --reaction-border-active: transparent;
+    .chat-msg__reactions .chat-msg__reaction,
+    converse-chat-message .chat-msg__reaction,
+    .chatbox .chat-msg__reaction {
+        border: 0 !important;
+        background: rgba(255, 255, 255, 0.1) !important;
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        color: var(--sk-ink) !important;
+        box-shadow: none !important;
+        height: 24px;
+        padding: 0 8px !important;
+        gap: 4px;
+        &:hover {
+            background: rgba(255, 255, 255, 0.16) !important;
+            background-color: rgba(255, 255, 255, 0.16) !important;
+            border: 0 !important;
+        }
+        &.reacted,
+        &.reacted-by-user {
+            background: rgba(255, 255, 255, 0.1) !important;
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            color: var(--sk-ink) !important;
+            border: 0 !important;
+            font-weight: inherit;
+        }
+        &.reacted:hover,
+        &.reacted-by-user:hover {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: 1px solid rgba(255, 255, 255, 0.32) !important;
+            padding-block: 0 !important;
+        }
+        .emoji { font-size: 14px !important; line-height: 1; }
+        .count {
+            font-size: 12px !important;
+            font-weight: 500 !important;
+            color: var(--sk-ink) !important;
+            margin-inline-start: 4px !important;
+            line-height: 1;
+        }
+        &.reacted .count,
+        &.reacted-by-user .count {
+            color: var(--sk-ink) !important;
+            font-weight: 700 !important;
+        }
+    }
+
+    // === Apple-style motion (mirror slack.scss) ===
+    #controlbox .controlbox-section .controlbox-heading,
+    #controlbox .group-toggle,
+    #controlbox .userinfo,
+    #controlbox .controlbox-section .chatbox-btn,
+    #controlbox .controlbox-section .dropdown-toggle,
+    #controlbox .userinfo .controlbox-heading__btn,
+    #controlbox .list-item-action,
+    #controlbox .list-item .dropdown-toggle,
+    converse-chat-heading .btn,
+    converse-chat-heading .dropdown-toggle,
+    converse-chat-toolbar .btn,
+    .chatbox .send-button,
+    .chatroom .send-button,
+    converse-chat-toolbar .send-button,
+    .chat-msg__reactions .chat-msg__reaction,
+    converse-chat-message .chat-msg__reaction,
+    .mention,
+    a[href^="http"]:not(.mention),
+    a.chat-msg__author {
+        transition:
+            background-color var(--sk-dur-snap) var(--sk-ease),
+            color var(--sk-dur-snap) var(--sk-ease),
+            fill var(--sk-dur-snap) var(--sk-ease),
+            opacity var(--sk-dur-std) var(--sk-ease),
+            transform var(--sk-dur-std) var(--sk-ease),
+            border-color var(--sk-dur-std) var(--sk-ease);
+    }
+
+    converse-message-form {
+        transition:
+            border-color var(--sk-dur-std) var(--sk-ease),
+            box-shadow var(--sk-dur-slow) var(--sk-ease);
+    }
+
+    #controlbox .controlbox-section:not(.profile) .chatbox-btn,
+    #controlbox .controlbox-section:not(.profile) .dropdown-toggle {
+        transition: opacity var(--sk-dur-std) var(--sk-ease),
+                    background-color var(--sk-dur-snap) var(--sk-ease),
+                    color var(--sk-dur-snap) var(--sk-ease);
+    }
+
+    .chatbox .send-button,
+    converse-chat-toolbar .send-button {
+        transition:
+            color var(--sk-dur-std) var(--sk-ease),
+            background-color var(--sk-dur-snap) var(--sk-ease),
+            fill var(--sk-dur-std) var(--sk-ease);
+        converse-icon, converse-icon svg, .fa, .fa svg {
+            transition: color var(--sk-dur-std) var(--sk-ease),
+                        fill var(--sk-dur-std) var(--sk-ease);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0.001ms !important;
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+        }
+    }
+
+    // Empty-state hint — same as slack.scss but tuned for dark surface.
+    converse-chat-content .chat-content__messages:empty::before,
+    .chat-content .chat-content__messages:empty::before {
+        content: "No messages yet — say hi to start the conversation.";
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1 1 auto;
+        min-height: 200px;
+        padding: 24px;
+        color: rgba(var(--sk-ink-rgb), 0.5);
+        font-size: 14px;
+        font-style: italic;
+        text-align: center;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--sk-focus-ring);
+        outline-offset: 2px;
+        transition: outline-color var(--sk-dur-snap) var(--sk-ease);
+    }
+}
