@@ -1087,6 +1087,15 @@
     .message.date-separator {
         height: 2em;
         margin: 16px 0 8px;
+        // Slack-style sticky day chip: pins to the top of the scroll area
+        // until the next day's separator nudges it out. .chat-content__messages
+        // is the scrolling ancestor (overflow-y:auto).
+        // Opaque row background hides any wider chip that scrolls under the
+        // pinned one — otherwise stacked hr lines look black at handoff.
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        background: var(--sk-paper);
 
         .separator {
             border-top: 0;

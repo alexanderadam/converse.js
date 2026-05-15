@@ -894,6 +894,12 @@
     .message.date-separator {
         height: 2em;
         margin: 16px 0 8px;
+        // Slack-style sticky day chip — opaque row background hides chips
+        // that scroll behind it (otherwise stacked hr lines look black).
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        background: var(--sk-paper);
 
         .separator {
             border-top: 0;
