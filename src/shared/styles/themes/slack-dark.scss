@@ -493,6 +493,15 @@
         border-radius: 4px !important;
         object-fit: cover;
     }
+    converse-chat-message,
+    converse-chat-message.chat-msg,
+    .message.chat-msg,
+    .message,
+    converse-chat-message .chat-msg__content,
+    converse-chat-message.chat-msg .chat-msg__content,
+    converse-chat-message .chat-msg__body {
+        transition: background-color 180ms ease-out;
+    }
     converse-chat-message:hover,
     converse-chat-message.chat-msg:hover,
     .message.chat-msg:hover,
