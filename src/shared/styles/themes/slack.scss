@@ -72,6 +72,30 @@
     --sk-press-overlay: rgba(var(--sk-ink-rgb), 0.12);
     --sk-focus-ring: rgba(28, 156, 215, 0.7);
 
+    // --- Semantic translucent surfaces (Slack DT tokens: --dt_color-base-*).
+    // Light = ink-on-paper overlays. Dark theme paints the same tokens with
+    // white-on-paper overlays (alphas tuned to land at matching luminance).
+    --sk-overlay-04: rgba(var(--sk-ink-rgb), 0.04);
+    --sk-overlay-06: rgba(var(--sk-ink-rgb), 0.06);
+    --sk-overlay-08: rgba(var(--sk-ink-rgb), 0.08);
+    --sk-overlay-10: rgba(var(--sk-ink-rgb), 0.1);
+    --sk-overlay-12: rgba(var(--sk-ink-rgb), 0.12);
+    --sk-overlay-16: rgba(var(--sk-ink-rgb), 0.13);
+    --sk-overlay-20: rgba(var(--sk-ink-rgb), 0.2);
+    --sk-overlay-30: rgba(var(--sk-ink-rgb), 0.3);
+    --sk-overlay-row-hover: rgb(248, 248, 248);
+    // Drop shadows — Slack uses softer in light, deeper in dark.
+    --sk-shadow-soft: 0 1px 0 rgba(var(--sk-ink-rgb), 0.04);
+    --sk-shadow-card-sm: 0 2px 4px rgba(0, 0, 0, 0.10), 0 8px 20px rgba(0, 0, 0, 0.18);
+    --sk-shadow-card-md: 0 2px 6px rgba(0, 0, 0, 0.08), 0 10px 36px rgba(0, 0, 0, 0.18);
+    // On-aubergine ink — text/icons drawn over the selected channel pill.
+    // Light: rgb(249, 237, 255) (Slack --p-channel_sidebar__name selected).
+    // Dark: paper colour for inverse contrast.
+    --sk-on-aubergine: rgb(249, 237, 255);
+    // Cyan text selection background (shared by light + dark, Slack constant).
+    --sk-selection-bg: #78d7dd;
+    --sk-selection-fg: #1d1c1d;
+
     // === Motion ===
     // Apple-style easing curves (HIG). `--sk-ease` = ease-out-quad for state
     // changes that feel "soft-stop". `--sk-ease-inout` for symmetric reveal.
