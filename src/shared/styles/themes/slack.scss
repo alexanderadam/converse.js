@@ -37,7 +37,10 @@
     }
 }
 
-@media (prefers-color-scheme: light) {
+// Rule bodies apply in both light and dark mode — colours are read through
+// the Slack-named CSS custom properties below. The light palette is the
+// default here; slack-dark.scss provides a `@media (prefers-color-scheme:
+// dark)` block that overrides only the variables that flip between modes.
 &[data-converse-theme="slack"],
 &[data-bs-theme="slack"] {
     // === Slack design palette ===
@@ -1792,4 +1795,3 @@
         z-index: 1080;
     }
 }
-}  // end @media (prefers-color-scheme: light)
