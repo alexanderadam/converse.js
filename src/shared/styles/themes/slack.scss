@@ -1,4 +1,7 @@
-// Slack-Aubergine theme (light) for converse.js. Pair with slack-dark.scss.
+// Slack-Aubergine theme (light half) for converse.js. The dark half lives
+// in slack-dark.scss. Both files target the SAME theme key "slack" and gate
+// themselves on prefers-color-scheme — pick the theme once, the browser
+// decides which variant to paint based on the user's OS / browser setting.
 // Structured like classic.scss: variables only, no structural selectors —
 // the only scoped rules apply text-level styling (color/font) that piggy-
 // backs on existing layout. Layout/positioning stays converse's.
@@ -10,28 +13,31 @@
 // file is nested under in index.scss; :has() lets us scope to the theme.
 // Slack LIGHT frame is aubergine-bright (#611f69) — that's the workspace
 // rail / title bar colour the deep aubergine palette uses outside the
-// chats panel. (DARK theme uses #19171c, see slack-dark.scss.)
-@at-root body:has([data-converse-theme="slack"]),
-         html:has([data-converse-theme="slack"]) > body {
-    background: #611f69 !important;
-}
-@at-root body:has([data-converse-theme="slack"]) #conversejs-bg {
-    background: #611f69 !important;
-    background-image: none !important;
-    opacity: 1 !important;
-}
-// converse-bg paints --global-background-color (lavender). Force the
-// outer-frame colour so the chats panel reads as inset, and hide the
-// brand logo / text that otherwise bleeds through at narrow widths.
-@at-root converse-bg[data-converse-theme="slack"],
-         converse-bg[data-bs-theme="slack"] {
-    background-color: #611f69 !important;
-    .converse-brand,
-    .converse-brand__heading,
-    .converse-brand__text,
-    converse-logo { display: none !important; }
+// chats panel. (DARK frame is #19171c, see slack-dark.scss.)
+@media (prefers-color-scheme: light) {
+    @at-root body:has([data-converse-theme="slack"]),
+             html:has([data-converse-theme="slack"]) > body {
+        background: #611f69 !important;
+    }
+    @at-root body:has([data-converse-theme="slack"]) #conversejs-bg {
+        background: #611f69 !important;
+        background-image: none !important;
+        opacity: 1 !important;
+    }
+    // converse-bg paints --global-background-color (lavender). Force the
+    // outer-frame colour so the chats panel reads as inset, and hide the
+    // brand logo / text that otherwise bleeds through at narrow widths.
+    @at-root converse-bg[data-converse-theme="slack"],
+             converse-bg[data-bs-theme="slack"] {
+        background-color: #611f69 !important;
+        .converse-brand,
+        .converse-brand__heading,
+        .converse-brand__text,
+        converse-logo { display: none !important; }
+    }
 }
 
+@media (prefers-color-scheme: light) {
 &[data-converse-theme="slack"],
 &[data-bs-theme="slack"] {
     // === Slack design palette ===
@@ -1639,3 +1645,4 @@
         }
     }
 }
+}  // end @media (prefers-color-scheme: light)

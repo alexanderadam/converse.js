@@ -1,27 +1,31 @@
-// Slack-Aubergine theme (dark) for converse.js. Mirror of slack.scss with
-// dark surface values; structural layout is left to converse.
+// Slack-Aubergine theme (dark half) for converse.js. Mirror of slack.scss
+// with dark surface values. Same theme key "slack" — the prefers-color-scheme
+// media query decides whether this file's rules apply.
 
 @import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap");
 
-@at-root body:has([data-converse-theme="slack-dark"]) {
-    background: #19171c !important;
-}
-@at-root body:has([data-converse-theme="slack-dark"]) #conversejs-bg {
-    background: #19171c !important;
-    background-image: none !important;
-    opacity: 1 !important;
-}
-@at-root converse-bg[data-converse-theme="slack-dark"],
-         converse-bg[data-bs-theme="slack-dark"] {
-    background-color: #19171c !important;
-    .converse-brand,
-    .converse-brand__heading,
-    .converse-brand__text,
-    converse-logo { display: none !important; }
+@media (prefers-color-scheme: dark) {
+    @at-root body:has([data-converse-theme="slack"]) {
+        background: #19171c !important;
+    }
+    @at-root body:has([data-converse-theme="slack"]) #conversejs-bg {
+        background: #19171c !important;
+        background-image: none !important;
+        opacity: 1 !important;
+    }
+    @at-root converse-bg[data-converse-theme="slack"],
+             converse-bg[data-bs-theme="slack"] {
+        background-color: #19171c !important;
+        .converse-brand,
+        .converse-brand__heading,
+        .converse-brand__text,
+        converse-logo { display: none !important; }
+    }
 }
 
-&[data-converse-theme="slack-dark"],
-&[data-bs-theme="slack-dark"] {
+@media (prefers-color-scheme: dark) {
+&[data-converse-theme="slack"],
+&[data-bs-theme="slack"] {
     // === Slack dark palette ===
     --sk-aubergine: #4a154b;
     --sk-aubergine-rgb: 74, 21, 75;
@@ -1368,3 +1372,4 @@
         }
     }
 }
+}  // end @media (prefers-color-scheme: dark)
