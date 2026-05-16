@@ -411,13 +411,71 @@
         min-height: 28px;
         gap: 8px;
     }
-    // Open / selected row — Slack-Aubergine LIGHT uses aubergine-bright
-    // (#611f69) bg with white text/icons on the selected channel pill.
+    // Contact names — Slack contrast: read rows muted, unread rows bold
+    // white at weight 900. Unread state also surfaces via the count badge.
+    #controlbox .list-item .contact-name {
+        font-family: var(--normal-font) !important;
+        font-size: 15px !important;
+        font-weight: 400 !important;
+        line-height: 22px !important;
+    }
+    #controlbox .list-item .contact-name.unread-msgs {
+        font-family: var(--normal-font) !important;
+        font-size: 15px !important;
+        font-weight: 900 !important;
+        line-height: 22px !important;
+        color: #fff !important;
+    }
+    // Unread count pill — circular red chip aligned with the row's trailing
+    // edge (same X as the cog/section hamburgers above via
+    // --sk-sidebar-trailing-inset). Absolutely positioned relative to the
+    // list-item so it sits in the same column regardless of name length.
+    // .list-item gets position:relative for this anchor.
+    #controlbox .list-item { position: relative; }
+    #controlbox .list-item .msgs-indicator,
+    #controlbox .list-item .msgs-indicator.badge {
+        position: absolute;
+        top: 50%;
+        // Pill sits flush with the list-item's right edge (already inset
+        // 8px from the sidebar via .items-list padding), so its right edge
+        // lines up with the cog/section hamburgers above at the same
+        // sidebar-trailing-inset.
+        right: 0;
+        transform: translateY(-50%);
+        margin: 0 !important;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 6px;
+        border-radius: 9999px;
+        background-color: var(--sk-red) !important;
+        color: #fff !important;
+        font-family: var(--normal-font);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 18px;
+        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        z-index: 2;
+        pointer-events: none;
+    }
+    // When the row is hovered the per-row hamburger fades in. Keep the
+    // pill anchored at the trailing edge and shift the hamburger LEFT of
+    // the pill instead — Slack's behaviour: pill stays put, action moves.
+    #controlbox .list-item:has(.msgs-indicator) .list-item-action,
+    #controlbox .list-item:has(.msgs-indicator) converse-dropdown.list-item-action,
+    #controlbox .list-item:has(.msgs-indicator) > converse-dropdown {
+        margin-inline-end: 28px !important;
+    }
+    // Open / selected row — Slack-Aubergine uses aubergine-bright (#611f69)
+    // bg with pure white text/icons regardless of light/dark variant.
     #controlbox .list-item.open a,
     #controlbox .list-item.open .list-item-link {
-        color: var(--sk-paper) !important;
+        color: #fff !important;
     }
-    #controlbox .list-item.open svg { fill: var(--sk-paper); color: var(--sk-paper); }
+    #controlbox .list-item.open svg { fill: #fff; color: #fff; }
     // Hamburger / dropdown trigger inside selected row — Slack uses
     // rgb(249, 237, 255) (--p-channel_sidebar__name on selected pill) for
     // the icons + text. Higher contrast than pure white against aubergine.
