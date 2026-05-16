@@ -294,7 +294,7 @@
     #controlbox .controlbox-section .controlbox-heading:hover,
     #controlbox .controlbox-section:hover .controlbox-heading,
     #controlbox .group-toggle:hover {
-        background-color: rgba(var(--sk-ink-rgb), 0.06);
+        background-color: var(--sk-overlay-06);
         color: var(--sk-aubergine-ink) !important;
     }
     // Caret icon inside group toggles uses the heading colour.
@@ -340,13 +340,13 @@
     #controlbox .list-item.open .dropdown-toggle,
     #controlbox .list-item.open converse-dropdown .dropdown-toggle,
     #controlbox .list-item.open .chatbox-btn {
-        color: rgb(249, 237, 255) !important;
+        color: var(--sk-on-aubergine) !important;
         opacity: 1 !important;
-        converse-icon, .fa { color: rgb(249, 237, 255) !important; }
-        converse-icon svg, .fa svg, svg { fill: rgb(249, 237, 255) !important; }
+        converse-icon, .fa { color: var(--sk-on-aubergine) !important; }
+        converse-icon svg, .fa svg, svg { fill: var(--sk-on-aubergine) !important; }
         &:hover {
             background-color: rgba(255, 255, 255, 0.16) !important;
-            converse-icon svg, .fa svg, svg { fill: rgb(249, 237, 255) !important; }
+            converse-icon svg, .fa svg, svg { fill: var(--sk-on-aubergine) !important; }
         }
     }
 
@@ -414,7 +414,7 @@
     .chatbox converse-chat-heading a.show-msg-author-modal:visited,
     .chatbox converse-chat-heading a.show-msg-author-modal:active,
     .chatbox converse-chat-heading a.show-msg-author-modal:focus {
-        color: #1d1c1d !important;
+        color: var(--sk-ink) !important;
         font-weight: 900;
         font-size: 18px;
         line-height: 24px;
@@ -429,7 +429,7 @@
     .chatbox converse-chat-heading a.user.show-msg-author-modal:hover,
     .chatbox converse-chat-heading .chatbox-title__text a:hover {
         text-decoration: none !important;
-        background-color: rgba(29, 28, 29, 0.06) !important;
+        background-color: var(--sk-overlay-06) !important;
     }
     .chatbox converse-chat-heading a.show-msg-author-modal:not(.user) {
         padding: 0 !important;
@@ -552,7 +552,7 @@
     converse-chat-message a.show-msg-author-modal,
     converse-chat-message .chat-msg__author a.show-msg-author-modal,
     converse-chat-message .chat-msg__heading a.show-msg-author-modal {
-        color: #1d1c1d !important;
+        color: var(--sk-ink) !important;
     }
 
     // Message body, sender name, timestamp, OMEMO encryption indicator.
@@ -570,7 +570,7 @@
         a.chat-msg__author:visited,
         a.chat-msg__author:active,
         a.chat-msg__author:focus {
-            color: #1d1c1d !important;
+            color: var(--sk-ink) !important;
             font-family: var(--normal-font);
             font-size: 15px !important;
             font-weight: 900 !important;
@@ -581,7 +581,7 @@
         a.chat-msg__author:hover,
         a.show-msg-author-modal:hover,
         .chat-msg__author a:hover {
-            color: #1d1c1d !important;
+            color: var(--sk-ink) !important;
             text-decoration: underline !important;
             cursor: pointer;
         }
@@ -684,7 +684,7 @@
     converse-chat-message:hover .chat-msg__content,
     converse-chat-message.chat-msg:hover .chat-msg__content,
     converse-chat-message:hover .chat-msg__body {
-        background-color: rgb(248, 248, 248) !important;
+        background-color: var(--sk-overlay-row-hover) !important;
     }
     .message.date-separator,
     .message.date-separator:hover,
@@ -746,18 +746,18 @@
         }
         // Slack selection: cyan #78d7dd background, near-black #1d1c1d text.
         &::selection {
-            background: #78d7dd;
-            color: #1d1c1d;
+            background: var(--sk-selection-bg);
+            color: var(--sk-selection-fg);
         }
     }
     // Global selection matches Slack across messages, headings, and chrome.
     ::selection {
-        background: #78d7dd;
-        color: #1d1c1d;
+        background: var(--sk-selection-bg);
+        color: var(--sk-selection-fg);
     }
     ::-moz-selection {
-        background: #78d7dd;
-        color: #1d1c1d;
+        background: var(--sk-selection-bg);
+        color: var(--sk-selection-fg);
     }
     // Note: my old 13px rule violated the slack-token diff for the composer
     // region (Slack's bare .c-texty_input is 13px). We accept that diff
@@ -782,9 +782,9 @@
 
     // Code block (region 12)
     pre, .chat-msg__content code {
-        background-color: rgba(var(--sk-ink-rgb), 0.04);
+        background-color: var(--sk-overlay-04);
         color: var(--sk-ink);
-        border: 1px solid rgba(var(--sk-ink-rgb), 0.13);
+        border: 1px solid var(--sk-overlay-16);
         border-radius: 4px;
         font-family: Monaco, Menlo, Consolas, "Courier New", monospace;
         font-size: 12px;
@@ -965,7 +965,7 @@
 
     // Hover — Slack uses a translucent ink overlay (#4544470f).
     #controlbox .list-item:hover:not(.open) {
-        background-color: rgba(var(--sk-ink-rgb), 0.06) !important;
+        background-color: var(--sk-overlay-06) !important;
         border-radius: 6px;
     }
     #controlbox .list-item:hover:not(.open) a,
@@ -1060,12 +1060,12 @@
     // unfocused; sharper border + subtle soft ring when focused.
     converse-message-form {
         display: block;
-        border: 1px solid rgba(var(--sk-ink-rgb), 0.13) !important;
+        border: 1px solid var(--sk-overlay-16) !important;
         border-radius: 8px !important;
         margin: 0 16px 16px;
         padding: 8px 12px 4px;
         background-color: var(--sk-paper);
-        box-shadow: 0 1px 0 rgba(var(--sk-ink-rgb), 0.04);
+        box-shadow: 0 1px 0 var(--sk-overlay-04);
         transition: border-color 0.1s ease, box-shadow 0.1s ease;
 
         // Focused: aubergine border + soft outer ring (not a hard shadow).
@@ -1136,7 +1136,7 @@
         // Hover: Slack overlays a subtle grey wash on the button and the
         // icon darkens to ink-2 / near-black.
         .btn:hover {
-            background-color: rgba(var(--sk-ink-rgb), 0.08) !important;
+            background-color: var(--sk-overlay-08) !important;
             border-radius: 4px;
         }
         .btn:hover .fa,
@@ -1224,7 +1224,7 @@
 
         .separator {
             border-top: 0;
-            border-bottom: 1px solid rgba(var(--sk-ink-rgb), 0.13) !important;
+            border-bottom: 1px solid var(--sk-overlay-16) !important;
             margin: 0 !important; // edge-to-edge like Slack
             opacity: 1;
         }
@@ -1235,7 +1235,7 @@
             font-weight: 700;
             padding: 2px 12px !important;
             line-height: 22px !important;
-            border: 1px solid rgba(var(--sk-ink-rgb), 0.13);
+            border: 1px solid var(--sk-overlay-16);
             border-radius: 999px;
         }
     }
@@ -1409,34 +1409,36 @@
     // (rgba(29,28,29,0.06)), NO border in ANY state. Override the plugin's
     // CSS variables AND the rendered button selectors so the cascade lands
     // on Slack's exact values regardless of active/reacted/hover state.
-    --reaction-bg: #1d1c1d0f;
-    --reaction-bg-active: #1d1c1d0f;
+    --reaction-bg: var(--sk-overlay-06);
+    --reaction-bg-active: var(--sk-overlay-06);
+    --reaction-bg-hover: var(--sk-overlay-10);
     --reaction-border: transparent;
     --reaction-border-active: transparent;
+    --reaction-border-hover: var(--sk-overlay-30);
     .chat-msg__reactions .chat-msg__reaction,
     converse-chat-message .chat-msg__reaction,
     .chatbox .chat-msg__reaction {
         // Render the 1px border at rest so hover only swaps the colour —
         // toggling between 0 and 1px shifts the pill geometry on hover.
         border: 1px solid transparent !important;
-        background: #1d1c1d0f !important;
-        background-color: #1d1c1d0f !important;
-        color: #1d1c1d !important;
+        background: var(--reaction-bg) !important;
+        background-color: var(--reaction-bg) !important;
+        color: var(--sk-ink) !important;
         box-shadow: none !important;
         height: 24px;
         padding: 0 8px !important;
         gap: 4px;
         &:hover {
-            background: rgba(29, 28, 29, 0.1) !important;
-            background-color: rgba(29, 28, 29, 0.1) !important;
-            border-color: rgba(29, 28, 29, 0.3) !important;
+            background: var(--reaction-bg-hover) !important;
+            background-color: var(--reaction-bg-hover) !important;
+            border-color: var(--reaction-border-hover) !important;
         }
         // Active (own reaction): same grey base as Slack .c-reaction.
         &.reacted,
         &.reacted-by-user {
-            background: #1d1c1d0f !important;
-            background-color: #1d1c1d0f !important;
-            color: #1d1c1d !important;
+            background: var(--reaction-bg-active) !important;
+            background-color: var(--reaction-bg-active) !important;
+            color: var(--sk-ink) !important;
             border-color: transparent !important;
             font-weight: inherit;
         }
@@ -1447,7 +1449,7 @@
         &.reacted-by-user:hover {
             background: transparent !important;
             background-color: transparent !important;
-            border-color: rgba(29, 28, 29, 0.3) !important;
+            border-color: var(--reaction-border-hover) !important;
         }
         // Emoji glyph itself.
         .emoji { font-size: 14px !important; line-height: 1; }
@@ -1455,13 +1457,13 @@
         .count {
             font-size: 12px !important;
             font-weight: 500 !important;
-            color: #1d1c1d !important;
+            color: var(--sk-ink) !important;
             margin-inline-start: 4px !important;
             line-height: 1;
         }
         &.reacted .count,
         &.reacted-by-user .count {
-            color: #1d1c1d !important;
+            color: var(--sk-ink) !important;
             font-weight: 700 !important;
         }
     }
@@ -1588,7 +1590,7 @@
             // Slack rounds the modal corners and tightens shadow.
             .modal-content {
                 background-color: var(--sk-paper) !important;
-                border: 1px solid rgba(var(--sk-ink-rgb), 0.1);
+                border: 1px solid var(--sk-overlay-10);
                 border-radius: 10px;
                 box-shadow: 0 10px 36px rgba(0, 0, 0, 0.18),
                             0 2px 6px rgba(0, 0, 0, 0.08);
@@ -1634,7 +1636,7 @@
                     height: 16px;
                 }
                 &:hover {
-                    background-color: rgba(var(--sk-ink-rgb), 0.08) !important;
+                    background-color: var(--sk-overlay-08) !important;
                     color: var(--sk-ink) !important;
                     svg { fill: var(--sk-ink) !important; }
                 }
@@ -1649,7 +1651,7 @@
 
         .modal-footer {
             background-color: var(--sk-paper);
-            border-top: 1px solid rgba(var(--sk-ink-rgb), 0.08);
+            border-top: 1px solid var(--sk-overlay-08);
             padding: 12px 24px !important;
         }
 
@@ -1657,7 +1659,7 @@
         .nav-tabs,
         .nav.nav-pills,
         .nav {
-            border-bottom: 1px solid rgba(var(--sk-ink-rgb), 0.12) !important;
+            border-bottom: 1px solid var(--sk-overlay-12) !important;
             gap: 0 !important;
             padding: 0 !important;
             margin-bottom: 16px;
@@ -1683,7 +1685,7 @@
                 &:hover {
                     color: var(--sk-ink) !important;
                     background-color: transparent !important;
-                    border-bottom-color: rgba(var(--sk-ink-rgb), 0.2) !important;
+                    border-bottom-color: var(--sk-overlay-20) !important;
                 }
 
                 &.active {

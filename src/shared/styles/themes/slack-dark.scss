@@ -221,7 +221,7 @@
         cursor: pointer;
         transition: background-color var(--sk-dur-snap) var(--sk-ease);
         &:hover {
-            background-color: rgba(255, 255, 255, 0.10);
+            background-color: var(--sk-overlay-10);
         }
     }
     // Cog/settings icon next to workspace name. Slack uses a squared
@@ -238,7 +238,7 @@
         border-radius: 4px !important;
         transition: background-color var(--sk-dur-snap) var(--sk-ease);
         &:hover {
-            background-color: rgba(255, 255, 255, 0.10) !important;
+            background-color: var(--sk-overlay-10) !important;
         }
     }
 
@@ -286,7 +286,7 @@
     #controlbox .controlbox-section .controlbox-heading:hover,
     #controlbox .controlbox-section:hover .controlbox-heading,
     #controlbox .group-toggle:hover {
-        background-color: rgba(255, 255, 255, 0.06);
+        background-color: var(--sk-overlay-06);
         color: var(--sk-ink) !important;
     }
     #controlbox .group-toggle .fa,
@@ -390,7 +390,7 @@
     .chatbox converse-chat-heading a.user.show-msg-author-modal:hover,
     .chatbox converse-chat-heading .chatbox-title__text a:hover {
         text-decoration: none !important;
-        background-color: rgba(255, 255, 255, 0.06) !important;
+        background-color: var(--sk-overlay-06) !important;
     }
     .chatbox converse-chat-heading a.show-msg-author-modal:not(.user) {
         padding: 0 !important;
@@ -605,7 +605,7 @@
     }
     .message.chat-msg:hover,
     .message:not(.date-separator):not(.chat-info):hover {
-        background-color: rgba(232, 232, 232, 0.04) !important;
+        background-color: var(--sk-overlay-row-hover) !important;
     }
     // Date separator / chat-info rows never highlight on hover.
     .message.date-separator,
@@ -677,17 +677,17 @@
             opacity: 1;
         }
         &::selection {
-            background: #78d7dd;
+            background: var(--sk-selection-bg);
             color: #1d1c1d;
         }
     }
     // Slack uses cyan selection across light and dark, with dark text.
     ::selection {
-        background: #78d7dd;
+        background: var(--sk-selection-bg);
         color: #1d1c1d;
     }
     ::-moz-selection {
-        background: #78d7dd;
+        background: var(--sk-selection-bg);
         color: #1d1c1d;
     }
 
@@ -708,9 +708,9 @@
     }
 
     pre, .chat-msg__content code {
-        background-color: rgba(255, 255, 255, 0.06);
+        background-color: var(--sk-overlay-06);
         color: var(--sk-ink);
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        border: 1px solid var(--sk-overlay-12);
         border-radius: 4px;
         font-family: Monaco, Menlo, Consolas, "Courier New", monospace;
         font-size: 12px;
@@ -847,7 +847,7 @@
     }
 
     #controlbox .list-item:hover:not(.open) {
-        background-color: rgba(255, 255, 255, 0.06) !important;
+        background-color: var(--sk-overlay-06) !important;
         border-radius: 6px;
     }
     #controlbox .list-item:hover:not(.open) a,
@@ -932,7 +932,7 @@
         svg { fill: var(--sk-content-inv-sec) !important; }
         &:hover {
             color: var(--sk-content-inv-sec-solid);
-            background-color: rgba(255, 255, 255, 0.10);
+            background-color: var(--sk-overlay-10);
             converse-icon svg, .fa svg, svg { fill: var(--sk-content-inv-sec-solid) !important; }
         }
     }
@@ -966,7 +966,7 @@
 
     converse-message-form {
         display: block;
-        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        border: 1px solid var(--sk-overlay-16) !important;
         border-radius: 8px !important;
         margin: 0 16px 16px;
         padding: 8px 12px 4px;
@@ -989,7 +989,7 @@
 
     .chatbox converse-chat-toolbar,
     converse-chat-toolbar {
-        background-color: rgba(255, 255, 255, 0.04) !important;
+        background-color: var(--sk-overlay-04) !important;
         border: 0 !important;
         margin: -8px -12px 6px !important;
         padding: 4px 8px !important;
@@ -1024,17 +1024,17 @@
         .fa, .fa:hover,
         .far, .far:hover,
         .fas, .fas:hover {
-            color: rgba(255, 255, 255, 0.1) !important;
+            color: var(--sk-overlay-10) !important;
             font-size: 14px !important;
         }
         converse-icon svg,
         .fa svg, .far svg, .fas svg {
-            fill: rgba(255, 255, 255, 0.1) !important;
+            fill: var(--sk-overlay-10) !important;
             width: 16px;
             height: 16px;
         }
         .btn:hover {
-            background-color: rgba(255, 255, 255, 0.08) !important;
+            background-color: var(--sk-overlay-08) !important;
             border-radius: 4px;
         }
         .btn:hover .fa,
@@ -1106,7 +1106,7 @@
 
         .separator {
             border-top: 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+            border-bottom: 1px solid var(--sk-overlay-16) !important;
             margin: 0 !important;
             opacity: 1;
         }
@@ -1117,7 +1117,7 @@
             font-weight: 700;
             padding: 2px 12px !important;
             line-height: 22px !important;
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            border: 1px solid var(--sk-overlay-16);
             border-radius: 999px;
         }
     }
@@ -1313,8 +1313,8 @@
     }
 
     // Reaction pills — Slack dark: same neutral surface treatment.
-    --reaction-bg: rgba(255, 255, 255, 0.1);
-    --reaction-bg-active: rgba(255, 255, 255, 0.1);
+    --reaction-bg: var(--sk-overlay-10);
+    --reaction-bg-active: var(--sk-overlay-10);
     --reaction-border: transparent;
     --reaction-border-active: transparent;
     .chat-msg__reactions .chat-msg__reaction,
@@ -1323,22 +1323,22 @@
         // 1px border at rest so hover only changes the colour (otherwise
         // the box shifts by 2px width / 2px height when the ring appears).
         border: 1px solid transparent !important;
-        background: rgba(255, 255, 255, 0.1) !important;
-        background-color: rgba(255, 255, 255, 0.1) !important;
+        background: var(--sk-overlay-10) !important;
+        background-color: var(--sk-overlay-10) !important;
         color: var(--sk-ink) !important;
         box-shadow: none !important;
         height: 24px;
         padding: 0 8px !important;
         gap: 4px;
         &:hover {
-            background: rgba(255, 255, 255, 0.16) !important;
-            background-color: rgba(255, 255, 255, 0.16) !important;
-            border-color: rgba(255, 255, 255, 0.3) !important;
+            background: var(--sk-overlay-16) !important;
+            background-color: var(--sk-overlay-16) !important;
+            border-color: var(--sk-overlay-30) !important;
         }
         &.reacted,
         &.reacted-by-user {
-            background: rgba(255, 255, 255, 0.1) !important;
-            background-color: rgba(255, 255, 255, 0.1) !important;
+            background: var(--sk-overlay-10) !important;
+            background-color: var(--sk-overlay-10) !important;
             color: var(--sk-ink) !important;
             border-color: transparent !important;
             font-weight: inherit;
@@ -1347,7 +1347,7 @@
         &.reacted-by-user:hover {
             background: transparent !important;
             background-color: transparent !important;
-            border-color: rgba(255, 255, 255, 0.3) !important;
+            border-color: var(--sk-overlay-30) !important;
         }
         .emoji { font-size: 14px !important; line-height: 1; }
         .count {
@@ -1462,7 +1462,7 @@
         .modal-dialog {
             .modal-content {
                 background-color: var(--sk-paper) !important;
-                border: 1px solid rgba(255, 255, 255, 0.08);
+                border: 1px solid var(--sk-overlay-08);
                 border-radius: 10px;
                 box-shadow: 0 10px 36px rgba(0, 0, 0, 0.55),
                             0 2px 6px rgba(0, 0, 0, 0.32);
@@ -1507,7 +1507,7 @@
                     height: 16px;
                 }
                 &:hover {
-                    background-color: rgba(255, 255, 255, 0.08) !important;
+                    background-color: var(--sk-overlay-08) !important;
                     color: var(--sk-ink) !important;
                     svg { fill: var(--sk-ink) !important; }
                 }
@@ -1522,14 +1522,14 @@
 
         .modal-footer {
             background-color: var(--sk-paper);
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid var(--sk-overlay-08);
             padding: 12px 24px !important;
         }
 
         .nav-tabs,
         .nav.nav-pills,
         .nav {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-bottom: 1px solid var(--sk-overlay-12) !important;
             gap: 0 !important;
             padding: 0 !important;
             margin-bottom: 16px;
@@ -1553,7 +1553,7 @@
                 &:hover {
                     color: var(--sk-ink) !important;
                     background-color: transparent !important;
-                    border-bottom-color: rgba(255, 255, 255, 0.2) !important;
+                    border-bottom-color: var(--sk-overlay-20) !important;
                 }
 
                 &.active {
@@ -1583,7 +1583,7 @@
         margin-bottom: 8px !important;
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45),
                     0 2px 4px rgba(0, 0, 0, 0.25);
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--sk-overlay-06);
         white-space: pre-line;
         text-align: center;
         z-index: 1080;
