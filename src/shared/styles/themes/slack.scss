@@ -44,6 +44,7 @@
     --sk-aubergine: #4a154b;
     --sk-aubergine-rgb: 74, 21, 75;
     --sk-aubergine-bright: #611f69;
+    --sk-aubergine-bright-rgb: 97, 31, 105;
     --sk-aubergine-deep: #3f0e40;
     --sk-aubergine-ink: #39063a;
     --sk-aubergine-ink-rgb: 57, 6, 58;
@@ -91,6 +92,21 @@
     // Selected channel-pill button hover overlay. Light: white-on-aubergine.
     // Dark: paper-on-lavender (pill bg differs between themes).
     --sk-on-selected-pill-hover: rgba(255, 255, 255, 0.16);
+    // Composer toolbar icon — Slack greys it out when textarea is empty.
+    // Light = pale grey (#cac9ca); dark = mid grey (#5a5a5a).
+    --sk-composer-icon-disabled: #cac9ca;
+    --sk-composer-icon-idle: #c9c9c9;
+    // Strong-muted text — Slack's --dt_color-content-sec for inline labels.
+    --sk-muted-strong: rgba(97, 96, 97, 1);
+    // Tooltip — Slack tooltip stays dark in BOTH schemes (it's not flipped).
+    --sk-tooltip-bg: #1a1d21;
+    --sk-tooltip-fg: #ffffff;
+    // Inline-link hover — Slack ramps the blue darker on hover in light,
+    // lighter (cyan-ish) in dark.
+    --sk-link-blue-hover: #0b4f82;
+    // Composer focus state — Slack puts a tinted ring around the textarea.
+    --sk-focus-border: rgba(var(--sk-aubergine-rgb), 0.5);
+    --sk-focus-halo: rgba(var(--sk-aubergine-rgb), 0.12);
     // Drop shadows — Slack uses softer in light, deeper in dark.
     --sk-shadow-soft: 0 1px 0 rgba(var(--sk-ink-rgb), 0.04);
     --sk-shadow-card-sm: 0 2px 4px rgba(0, 0, 0, 0.10), 0 8px 20px rgba(0, 0, 0, 0.18);
@@ -627,7 +643,7 @@
     converse-chat-message.chat-info,
     .message.chat-info,
     converse-chat-message[data-encrypted="true"]:has(converse-chat-message-body:not(:has(*))) converse-chat-message-body {
-        color: rgba(97, 96, 97, 1) !important;
+        color: var(--sk-muted-strong) !important;
         font-style: italic;
     }
 
@@ -994,7 +1010,7 @@
     // pick it up.
     converse-chat-message a[href^="http"]:not(.mention) {
         color: var(--sk-blue);
-        &:hover { color: #0b4f82; }
+        &:hover { color: var(--sk-link-blue-hover); }
     }
 
     // Section heading toggle icons (the ones next to "Channels",
@@ -1072,13 +1088,13 @@
         margin: 0 16px 16px;
         padding: 8px 12px 4px;
         background-color: var(--sk-paper);
-        box-shadow: 0 1px 0 var(--sk-overlay-04);
+        box-shadow: var(--sk-shadow-soft);
         transition: border-color 0.1s ease, box-shadow 0.1s ease;
 
         // Focused: aubergine border + soft outer ring (not a hard shadow).
         &:focus-within {
-            border-color: rgba(var(--sk-aubergine-rgb), 0.5) !important;
-            box-shadow: 0 0 0 4px rgba(var(--sk-aubergine-rgb), 0.12);
+            border-color: var(--sk-focus-border) !important;
+            box-shadow: 0 0 0 4px var(--sk-focus-halo);
         }
     }
     // Inner form/toolbar containers — transparent so they don't paint a
@@ -1131,12 +1147,12 @@
         .fa, .fa:hover,
         .far, .far:hover,
         .fas, .fas:hover {
-            color: #c9c9c9 !important;
+            color: var(--sk-composer-icon-idle) !important;
             font-size: 14px !important;
         }
         converse-icon svg,
         .fa svg, .far svg, .fas svg {
-            fill: #c9c9c9 !important;
+            fill: var(--sk-composer-icon-idle) !important;
             width: 16px;
             height: 16px;
         }
@@ -1195,14 +1211,14 @@
     // When the textarea is empty (placeholder showing), grey the send icon.
     converse-message-form:has(.chat-textarea:placeholder-shown) {
         .send-button {
-            color: #cac9ca !important;
-            converse-icon, .fa { color: #cac9ca !important; }
-            converse-icon svg, .fa svg { fill: #cac9ca !important; }
+            color: var(--sk-composer-icon-disabled) !important;
+            converse-icon, .fa { color: var(--sk-composer-icon-disabled) !important; }
+            converse-icon svg, .fa svg { fill: var(--sk-composer-icon-disabled) !important; }
             &:hover {
                 background-color: transparent !important;
-                color: #cac9ca !important;
-                converse-icon, .fa { color: #cac9ca !important; }
-                converse-icon svg, .fa svg { fill: #cac9ca !important; }
+                color: var(--sk-composer-icon-disabled) !important;
+                converse-icon, .fa { color: var(--sk-composer-icon-disabled) !important; }
+                converse-icon svg, .fa svg { fill: var(--sk-composer-icon-disabled) !important; }
                 cursor: default;
             }
         }
@@ -1599,8 +1615,7 @@
                 background-color: var(--sk-paper) !important;
                 border: 1px solid var(--sk-overlay-10);
                 border-radius: 10px;
-                box-shadow: 0 10px 36px rgba(0, 0, 0, 0.18),
-                            0 2px 6px rgba(0, 0, 0, 0.08);
+                box-shadow: var(--sk-shadow-card-md);
                 overflow: hidden;
             }
         }
@@ -1718,8 +1733,7 @@
         line-height: 1.35 !important;
         max-width: 280px !important;
         margin-bottom: 8px !important;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18),
-                    0 2px 4px rgba(0, 0, 0, 0.10);
+        box-shadow: var(--sk-shadow-card-sm);
         white-space: pre-line;
         text-align: center;
         z-index: 1080;

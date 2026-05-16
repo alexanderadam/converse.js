@@ -37,6 +37,7 @@
     --sk-aubergine: #431349;
     --sk-aubergine-rgb: 67, 19, 73;
     --sk-aubergine-bright: #7d3986;
+    --sk-aubergine-bright-rgb: 125, 57, 134;
     --sk-aubergine-deep: #241229;
     --sk-aubergine-ink: rgba(227, 206, 235, 0.8);
     --sk-aubergine-ink-rgb: 227, 206, 235;
@@ -80,6 +81,14 @@
     --sk-overlay-row-hover: rgba(232, 232, 232, 0.04);
     --sk-overlay-70: rgba(255, 255, 255, 0.7);
     --sk-on-selected-pill-hover: rgba(var(--sk-paper-rgb), 0.12);
+    --sk-composer-icon-disabled: #5a5a5a;
+    --sk-composer-icon-idle: #5a5a5a;
+    --sk-muted-strong: rgba(168, 168, 168, 1);
+    --sk-tooltip-bg: var(--sk-paper);
+    --sk-tooltip-fg: #ffffff;
+    --sk-link-blue-hover: #4ec2f5;
+    --sk-focus-border: rgba(var(--sk-aubergine-bright-rgb), 0.5);
+    --sk-focus-halo: rgba(var(--sk-blue-rgb), 0.18);
     --sk-shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.4);
     --sk-shadow-card-sm: 0 2px 4px rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.45);
     --sk-shadow-card-md: 0 2px 6px rgba(0, 0, 0, 0.32), 0 10px 36px rgba(0, 0, 0, 0.55);
@@ -546,7 +555,7 @@
     converse-chat-message.chat-info,
     .message.chat-info,
     converse-chat-message[data-encrypted="true"]:has(converse-chat-message-body:not(:has(*))) converse-chat-message-body {
-        color: rgba(168, 168, 168, 1) !important;
+        color: var(--sk-muted-strong) !important;
         font-style: italic;
     }
 
@@ -884,7 +893,7 @@
 
     converse-chat-message a[href^="http"]:not(.mention) {
         color: var(--sk-blue);
-        &:hover { color: #4ec2f5; }
+        &:hover { color: var(--sk-link-blue-hover); }
     }
 
     // Section heading toggle icons (next to "Channels", "Direct messages")
@@ -973,12 +982,12 @@
         margin: 0 16px 16px;
         padding: 8px 12px 4px;
         background-color: var(--sk-paper-2);
-        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+        box-shadow: var(--sk-shadow-soft);
         transition: border-color 0.1s ease, box-shadow 0.1s ease;
 
         &:focus-within {
-            border-color: rgba(var(--sk-aubergine-bright-rgb, 17, 100, 163), 0.5) !important;
-            box-shadow: 0 0 0 4px rgba(var(--sk-blue-rgb), 0.18);
+            border-color: var(--sk-focus-border) !important;
+            box-shadow: 0 0 0 4px var(--sk-focus-halo);
         }
     }
     converse-message-form .chat-message-form,
@@ -1083,14 +1092,14 @@
     }
     converse-message-form:has(.chat-textarea:placeholder-shown) {
         .send-button {
-            color: #5a5a5a !important;
-            converse-icon, .fa { color: #5a5a5a !important; }
-            converse-icon svg, .fa svg { fill: #5a5a5a !important; }
+            color: var(--sk-composer-icon-disabled) !important;
+            converse-icon, .fa { color: var(--sk-composer-icon-disabled) !important; }
+            converse-icon svg, .fa svg { fill: var(--sk-composer-icon-disabled) !important; }
             &:hover {
                 background-color: transparent !important;
-                color: #5a5a5a !important;
-                converse-icon, .fa { color: #5a5a5a !important; }
-                converse-icon svg, .fa svg { fill: #5a5a5a !important; }
+                color: var(--sk-composer-icon-disabled) !important;
+                converse-icon, .fa { color: var(--sk-composer-icon-disabled) !important; }
+                converse-icon svg, .fa svg { fill: var(--sk-composer-icon-disabled) !important; }
                 cursor: default;
             }
         }
@@ -1466,8 +1475,7 @@
                 background-color: var(--sk-paper) !important;
                 border: 1px solid var(--sk-overlay-08);
                 border-radius: 10px;
-                box-shadow: 0 10px 36px rgba(0, 0, 0, 0.55),
-                            0 2px 6px rgba(0, 0, 0, 0.32);
+                box-shadow: var(--sk-shadow-card-md);
                 overflow: hidden;
             }
         }
@@ -1583,8 +1591,7 @@
         line-height: 1.35 !important;
         max-width: 280px !important;
         margin-bottom: 8px !important;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45),
-                    0 2px 4px rgba(0, 0, 0, 0.25);
+        box-shadow: var(--sk-shadow-card-sm);
         border: 1px solid var(--sk-overlay-06);
         white-space: pre-line;
         text-align: center;
