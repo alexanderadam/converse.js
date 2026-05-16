@@ -21,7 +21,7 @@ export default (o) => {
             <image
                 width="${o.width}"
                 height="${o.height}"
-                preserveAspectRatio="xMidYMid meet"
+                preserveAspectRatio="xMidYMid slice"
                 href="${getImgHref(o.image, o.image_type)}"
             />
         </svg>`;

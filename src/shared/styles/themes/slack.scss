@@ -535,39 +535,65 @@
         aspect-ratio: 1 / 1;
         position: relative;
     }
+    // Plain <img> / initials <div> case — fill the 28×28 frame and cover-crop
+    // any non-square source. object-fit: cover handles odd aspect ratios.
     .chatbox converse-chat-heading converse-avatar > img,
-    .chatbox converse-chat-heading converse-avatar .avatar-initials,
-    .chatbox converse-chat-heading converse-avatar > div {
-        width: 28px !important;
-        height: 28px !important;
-        max-width: 28px !important;
-        max-height: 28px !important;
-        min-width: 28px !important;
-        min-height: 28px !important;
+    .chatbox converse-chat-heading converse-avatar > div:not(.avatar-initials) {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
         border-radius: clamp(4px, min(22.222%, 12px), 12px) !important;
         object-fit: cover;
+        object-position: center;
         aspect-ratio: 1 / 1;
         position: absolute;
         inset: 0;
     }
-    // <svg> child renders into a baked 40×40 viewport; scale to 28 (factor 0.7).
+    // Initials <div> — converse inlines width/height/font/line-height matched
+    // to the 40px attribute the chat-head asks for. Override everything so
+    // the glyph centres in the 28×28 box at a font size sized for 28.
+    .chatbox converse-chat-heading converse-avatar .avatar-initials {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font: 700 14px/1 var(--normal-font) !important;
+        line-height: 1 !important;
+        border-radius: clamp(4px, min(22.222%, 12px), 12px) !important;
+        aspect-ratio: 1 / 1;
+    }
+    // Image case — the avatar template emits <svg width="40" height="40">
+    // (no viewBox) with an inner <image preserveAspectRatio="xMidYMid meet">.
+    // Shrinking the svg to 28×28 in user-unit space and forcing the image
+    // to fill it lets preserveAspectRatio centre + cover-crop the source.
     .chatbox converse-chat-heading converse-avatar > svg,
     .chatbox converse-chat-heading converse-avatar svg.avatar,
     .chatbox converse-chat-heading converse-avatar .avatar {
-        width: 40px !important;
-        height: 40px !important;
-        min-width: 40px !important;
-        min-height: 40px !important;
-        transform: scale(0.7);
-        transform-origin: top left;
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
         border-radius: 0 !important;
         position: absolute;
         inset: 0;
+        transform: none !important;
     }
     .chatbox converse-chat-heading converse-avatar > svg image,
     .chatbox converse-chat-heading converse-avatar svg image {
-        width: 40 !important;
-        height: 40 !important;
+        width: 100% !important;
+        height: 100% !important;
         x: 0 !important;
         y: 0 !important;
     }
