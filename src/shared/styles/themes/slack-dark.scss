@@ -78,6 +78,8 @@
     --sk-overlay-20: rgba(255, 255, 255, 0.2);
     --sk-overlay-30: rgba(255, 255, 255, 0.3);
     --sk-overlay-row-hover: rgba(232, 232, 232, 0.04);
+    --sk-overlay-70: rgba(255, 255, 255, 0.7);
+    --sk-on-selected-pill-hover: rgba(var(--sk-paper-rgb), 0.12);
     --sk-shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.4);
     --sk-shadow-card-sm: 0 2px 4px rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.45);
     --sk-shadow-card-md: 0 2px 6px rgba(0, 0, 0, 0.32), 0 10px 36px rgba(0, 0, 0, 0.55);
@@ -314,7 +316,7 @@
     }
     #controlbox .list-item.open a,
     #controlbox .list-item.open .list-item-link {
-        color: #1a1d21;
+        color: var(--sk-paper);
     }
 
     // Unified roster text — Slack's --dt_color-theme-content-inv-sec
@@ -346,7 +348,7 @@
     #controlbox .box-flyout .list-item.open a,
     #controlbox .box-flyout .list-item.open .list-item-link,
     #controlbox .box-flyout .list-item.open .contact-name {
-        color: #1a1d21 !important;
+        color: var(--sk-paper) !important;
     }
 
     .chatbox converse-chat-heading.chat-head,
@@ -678,17 +680,17 @@
         }
         &::selection {
             background: var(--sk-selection-bg);
-            color: #1d1c1d;
+            color: var(--sk-selection-fg);
         }
     }
     // Slack uses cyan selection across light and dark, with dark text.
     ::selection {
         background: var(--sk-selection-bg);
-        color: #1d1c1d;
+        color: var(--sk-selection-fg);
     }
     ::-moz-selection {
         background: var(--sk-selection-bg);
-        color: #1d1c1d;
+        color: var(--sk-selection-fg);
     }
 
     .mention {
@@ -864,19 +866,19 @@
         background-color: var(--sk-content-inv-sec-solid);
     }
     #controlbox .list-item.open a,
-    #controlbox .list-item.open .list-item-link { color: #1a1d21 !important; }
-    #controlbox .list-item.open svg { fill: #1a1d21; color: #1a1d21; }
+    #controlbox .list-item.open .list-item-link { color: var(--sk-paper) !important; }
+    #controlbox .list-item.open svg { fill: var(--sk-paper); color: var(--sk-paper); }
     #controlbox .list-item.open .list-item-action,
     #controlbox .list-item.open .dropdown-toggle,
     #controlbox .list-item.open converse-dropdown .dropdown-toggle,
     #controlbox .list-item.open .chatbox-btn {
-        color: #1a1d21 !important;
+        color: var(--sk-paper) !important;
         opacity: 1 !important;
-        converse-icon, .fa { color: #1a1d21 !important; }
-        converse-icon svg, .fa svg, svg { fill: #1a1d21 !important; }
+        converse-icon, .fa { color: var(--sk-paper) !important; }
+        converse-icon svg, .fa svg, svg { fill: var(--sk-paper) !important; }
         &:hover {
-            background-color: rgba(26, 29, 33, 0.12) !important;
-            converse-icon svg, .fa svg, svg { fill: #1a1d21 !important; }
+            background-color: var(--sk-on-selected-pill-hover) !important;
+            converse-icon svg, .fa svg, svg { fill: var(--sk-paper) !important; }
         }
     }
 
@@ -893,7 +895,7 @@
     #controlbox .controlbox-section:not(.profile) .group-toggle .chatbox-btn,
     #controlbox .controlbox-section:not(.profile) .group-toggle .dropdown-toggle {
         opacity: 0;
-        color: rgba(255, 255, 255, 0.7);
+        color: var(--sk-overlay-70);
         transition: opacity 0.15s ease;
     }
     // Roster icons use the same --sk-content-inv-sec lavender as the text.
@@ -1047,11 +1049,11 @@
     converse-message-form:focus-within converse-chat-toolbar {
         converse-icon,
         .fa, .far, .fas {
-            color: rgba(255, 255, 255, 0.7) !important;
+            color: var(--sk-overlay-70) !important;
         }
         converse-icon svg,
         .fa svg, .far svg, .fas svg {
-            fill: rgba(255, 255, 255, 0.7) !important;
+            fill: var(--sk-overlay-70) !important;
         }
     }
 
@@ -1572,7 +1574,7 @@
     .chat-msg__reactions .chat-msg__reaction[data-tooltip]:hover::after,
     converse-chat-message .chat-msg__reaction[data-tooltip]:hover::after,
     converse-reactions .chat-msg__reaction[data-tooltip]:hover::after {
-        background: #1a1d21 !important;
+        background: var(--sk-paper) !important;
         color: #ffffff !important;
         padding: 8px 12px !important;
         border-radius: 8px !important;
@@ -1597,7 +1599,7 @@
         left: 50%;
         transform: translateX(-50%) translateY(1px);
         border: 5px solid transparent;
-        border-top-color: #1a1d21;
+        border-top-color: var(--sk-paper);
         pointer-events: none;
         z-index: 1080;
     }

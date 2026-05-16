@@ -84,6 +84,13 @@
     --sk-overlay-20: rgba(var(--sk-ink-rgb), 0.2);
     --sk-overlay-30: rgba(var(--sk-ink-rgb), 0.3);
     --sk-overlay-row-hover: rgb(248, 248, 248);
+    // 70% white — used inside dark to lighten muted icon glyphs against
+    // the deep-aubergine sidebar. In light we re-use --sk-ink-3 already,
+    // so this token is rarely needed; defined for symmetry with dark.
+    --sk-overlay-70: rgba(var(--sk-ink-rgb), 0.7);
+    // Selected channel-pill button hover overlay. Light: white-on-aubergine.
+    // Dark: paper-on-lavender (pill bg differs between themes).
+    --sk-on-selected-pill-hover: rgba(255, 255, 255, 0.16);
     // Drop shadows — Slack uses softer in light, deeper in dark.
     --sk-shadow-soft: 0 1px 0 rgba(var(--sk-ink-rgb), 0.04);
     --sk-shadow-card-sm: 0 2px 4px rgba(0, 0, 0, 0.10), 0 8px 20px rgba(0, 0, 0, 0.18);
@@ -330,9 +337,9 @@
     // (#611f69) bg with white text/icons on the selected channel pill.
     #controlbox .list-item.open a,
     #controlbox .list-item.open .list-item-link {
-        color: #fff !important;
+        color: var(--sk-paper) !important;
     }
-    #controlbox .list-item.open svg { fill: #fff; color: #fff; }
+    #controlbox .list-item.open svg { fill: var(--sk-paper); color: var(--sk-paper); }
     // Hamburger / dropdown trigger inside selected row — Slack uses
     // rgb(249, 237, 255) (--p-channel_sidebar__name on selected pill) for
     // the icons + text. Higher contrast than pure white against aubergine.
@@ -345,7 +352,7 @@
         converse-icon, .fa { color: var(--sk-on-aubergine) !important; }
         converse-icon svg, .fa svg, svg { fill: var(--sk-on-aubergine) !important; }
         &:hover {
-            background-color: rgba(255, 255, 255, 0.16) !important;
+            background-color: var(--sk-on-selected-pill-hover) !important;
             converse-icon svg, .fa svg, svg { fill: var(--sk-on-aubergine) !important; }
         }
     }
@@ -381,7 +388,7 @@
     #controlbox .box-flyout .list-item.open a,
     #controlbox .box-flyout .list-item.open .list-item-link,
     #controlbox .box-flyout .list-item.open .contact-name {
-        color: #fff !important;
+        color: var(--sk-paper) !important;
     }
 
     // Channel header / title — Slack: ~50px tall, padded, small avatar,
