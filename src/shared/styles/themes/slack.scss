@@ -781,53 +781,172 @@
         border-radius: clamp(4px, min(22.222%, 12px), 12px) !important;
         object-fit: cover;
     }
-    // Message hover — Slack paints a subtle off-white wash across the row
-    // (#f8f8f8). Override the plugin's lavender highlight at every level
-    // the hover could paint. Fade is Apple-style: 180ms ease-out, both
-    // directions (the transition lives on the resting state).
-    converse-chat-message,
-    converse-chat-message.chat-msg,
-    .message.chat-msg,
-    .message,
-    converse-chat-message .chat-msg__content,
-    converse-chat-message.chat-msg .chat-msg__content,
-    converse-chat-message .chat-msg__body {
+    // Message hover — Slack paints ONE subtle wash across the whole row
+    // (#f8f8f8 light / faint white overlay dark). Paint the hover bg on the
+    // OUTERMOST element only (converse-chat-message); force every inner
+    // wrapper (.message, .chat-msg__content, .chat-msg__body, the reactions
+    // row) to stay transparent so the overlays don't stack into visibly
+    // brighter bands.
+    // converse-chat-message is a custom element with the default `inline`
+    // display, so its bounding box collapses to a single text-line strip
+    // (only the trailing baseline shows). The child .chat-msg overflows
+    // upward, leaving the host invisible above its baseline — the hover
+    // wash then only paints a thin strip at the bottom. Promote to block
+    // so the host wraps its real content height.
+    converse-chat-message {
+        display: block;
         transition: background-color 180ms ease-out;
     }
-    converse-chat-message:hover,
-    converse-chat-message.chat-msg:hover,
-    .message.chat-msg:hover,
-    .message:not(.date-separator):not(.chat-info):hover,
-    converse-chat-message:hover .chat-msg__content,
-    converse-chat-message.chat-msg:hover .chat-msg__content,
-    converse-chat-message:hover .chat-msg__body {
+    converse-chat-message:hover {
         background-color: var(--sk-overlay-row-hover) !important;
     }
-    // chat-info stays transparent; date-separator handles its own
-    // opaque background further down so sticky chips can push each other
-    // out cleanly instead of stacking translucently.
-    .message.chat-info,
-    .message.chat-info:hover {
+    // Inner layers — always transparent, both hovered and not. The plugin
+    // default paints lavender on .chat-msg__content via --highlight-color;
+    // killing it here so the single outer wash is the only colour painted.
+    converse-chat-message .message,
+    converse-chat-message .message.chat-msg,
+    converse-chat-message .chat-msg__content,
+    converse-chat-message .chat-msg__body,
+    converse-chat-message .chat-msg__message,
+    converse-chat-message converse-reactions,
+    converse-chat-message .chat-msg__reactions,
+    converse-chat-message:hover .message,
+    converse-chat-message:hover .message.chat-msg,
+    converse-chat-message:hover .chat-msg__content,
+    converse-chat-message:hover .chat-msg__body,
+    converse-chat-message:hover .chat-msg__message,
+    converse-chat-message:hover converse-reactions,
+    converse-chat-message:hover .chat-msg__reactions {
         background-color: transparent !important;
     }
+    // converse-reactions defaults to inline (custom element) which gives it
+    // zero height — the rendered chips overflow below the chat-msg row and
+    // sit OUTSIDE the converse-chat-message hover bounds. Promote to block
+    // so the reactions row is part of the outer flow and the row hover
+    // wash extends across it.
+    converse-chat-message converse-reactions {
+        display: block;
+    }
 
-    // Per-message hamburger trigger (converse-message-actions). Default
-    // colour is muted ink-3; the icon darkens to full ink once the
-    // button itself is hovered. Fades for symmetry with the row hover.
-    converse-chat-message converse-message-actions .chat-msg__actions .btn--standalone {
-        transition: color 180ms ease-out;
-        converse-icon, .fa, i, svg, svg * {
-            color: var(--sk-ink-3) !important;
-            fill: var(--sk-ink-3) !important;
-            transition: color 180ms ease-out, fill 180ms ease-out;
+    // Reply context — Slack renders the quoted message as a compact inset
+    // block with a left accent bar (4px aubergine) and a paper-secondary
+    // background. Inline-size (fits content, not full row), small text,
+    // tight padding. Override messages.scss's flex/--highlight-color fill.
+    converse-chat-message .chat-msg__reply-context {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.4em;
+        max-width: min(560px, 90%);
+        margin: 2px 0 6px !important;
+        padding: 4px 10px !important;
+        background-color: var(--sk-paper-2) !important;
+        border-left: 4px solid var(--sk-aubergine-bright) !important;
+        border-radius: 4px !important;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--sk-ink-2);
+        cursor: pointer;
+        transition: background-color 120ms var(--sk-ease);
+
+        &:hover {
+            background-color: var(--sk-overlay-08) !important;
         }
-        &:hover converse-icon,
-        &:hover .fa,
-        &:hover i,
-        &:hover svg,
-        &:hover svg * {
+
+        // Hide the leading reply icon — Slack's quote block has no glyph
+        // (the left accent bar conveys the relationship).
+        > .fa-reply,
+        > converse-icon.fa-reply { display: none !important; }
+
+        .chat-msg__reply-sender {
+            font-weight: 700 !important;
             color: var(--sk-ink) !important;
-            fill: var(--sk-ink) !important;
+            margin-inline-end: 2px;
+            &::after { content: ':'; }
+        }
+        .chat-msg__reply-text {
+            color: var(--sk-ink-2) !important;
+            opacity: 1 !important;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 400;
+        }
+
+        &.chat-msg__reply-context--unavailable {
+            opacity: 0.7;
+            font-style: italic;
+        }
+    }
+    // converse-reply-context custom element wraps the inset block. Promote
+    // to block so the inline-flex inset block sits on its own line above
+    // the message body.
+    converse-chat-message converse-reply-context {
+        display: block;
+    }
+
+    // Per-message hamburger trigger (converse-message-actions). Slack
+    // floats the action menu as a small rounded chip at the top-right of
+    // the message: paper-coloured background, 1px ink border, subtle
+    // shadow; hidden until the row is hovered. Sits absolutely positioned
+    // so it overlaps the row top edge (matches Slack's "hover toolbar").
+    // Anchor the floating chip to the chat-msg row, not the inner body —
+    // gives it room to overlap the row top edge without sticking out past
+    // the chat-content right gutter.
+    converse-chat-message .chat-msg { position: relative !important; }
+    converse-chat-message converse-message-actions {
+        position: absolute !important;
+        top: -16px;
+        right: 16px;
+        opacity: 0;
+        pointer-events: none;
+        background: var(--sk-paper);
+        border: 1px solid var(--sk-overlay-12);
+        border-radius: 8px;
+        box-shadow: var(--sk-shadow-card-sm);
+        padding: 2px;
+        display: inline-flex;
+        align-items: center;
+        transition: opacity 120ms var(--sk-ease);
+        z-index: 5;
+    }
+    converse-chat-message:hover converse-message-actions {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    // The inner action group reads like a row of chip buttons. Each button
+    // is its own square hover chip (28×28, 6px radius).
+    converse-chat-message converse-message-actions .chat-msg__actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+    }
+    converse-chat-message converse-message-actions .chat-msg__actions .btn--standalone,
+    converse-chat-message converse-message-actions .chat-msg__actions .dropdown-toggle,
+    converse-chat-message converse-message-actions .chat-msg__actions button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        border-radius: 6px;
+        transition: background-color 120ms var(--sk-ease), color 120ms var(--sk-ease);
+        converse-icon, .fa, i, svg, svg * {
+            color: var(--sk-ink-2) !important;
+            fill: var(--sk-ink-2) !important;
+            transition: color 120ms var(--sk-ease), fill 120ms var(--sk-ease);
+        }
+        &:hover {
+            background-color: var(--sk-hover-overlay);
+            converse-icon, .fa, i, svg, svg * {
+                color: var(--sk-ink) !important;
+                fill: var(--sk-ink) !important;
+            }
         }
     }
 
