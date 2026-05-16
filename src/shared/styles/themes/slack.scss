@@ -1512,4 +1512,130 @@
         outline-offset: 2px;
         transition: outline-color var(--sk-dur-snap) var(--sk-ease);
     }
+
+    // === Modals (Slack look) ===
+    // Slack uses a much darker scrim than Bootstrap's default 0.5 alpha
+    // and a white modal card with a near-black title and a light grey X.
+    // The `_modal.scss` partial paints the header purple via
+    // --primary-color — we undo that here.
+
+    // darker backdrop (matches Slack's reading scrim)
+    .modal-backdrop,
+    .modal-backdrop.show {
+        background-color: #000 !important;
+        opacity: 0.7 !important;
+    }
+
+    #converse-modals .modal,
+    .modal {
+        .modal-dialog {
+            // Slack rounds the modal corners and tightens shadow.
+            .modal-content {
+                background-color: var(--sk-paper) !important;
+                border: 1px solid rgba(var(--sk-ink-rgb), 0.1);
+                border-radius: 10px;
+                box-shadow: 0 10px 36px rgba(0, 0, 0, 0.18),
+                            0 2px 6px rgba(0, 0, 0, 0.08);
+                overflow: hidden;
+            }
+        }
+
+        .modal-header {
+            background-color: var(--sk-paper) !important;
+            border-bottom: none !important;
+            padding: 20px 24px 8px !important;
+            align-items: flex-start;
+
+            .modal-title {
+                color: var(--sk-ink) !important;
+                font-family: var(--heading-font);
+                font-size: 22px;
+                font-weight: 900;
+                line-height: 28px;
+                letter-spacing: -0.01em;
+                a { color: var(--sk-ink) !important; }
+            }
+
+            // Close button — lighter, no bg, darken on hover.
+            .btn,
+            .btn-close,
+            .close {
+                --converse-btn-close-bg: none !important;
+                background: none !important;
+                opacity: 1 !important;
+                color: var(--sk-ink-3) !important;
+                transition: color var(--sk-dur-std) var(--sk-ease),
+                            background-color var(--sk-dur-std) var(--sk-ease);
+                border-radius: 6px;
+                width: 28px;
+                height: 28px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                svg {
+                    fill: var(--sk-ink-3) !important;
+                    width: 16px;
+                    height: 16px;
+                }
+                &:hover {
+                    background-color: rgba(var(--sk-ink-rgb), 0.08) !important;
+                    color: var(--sk-ink) !important;
+                    svg { fill: var(--sk-ink) !important; }
+                }
+            }
+        }
+
+        .modal-body {
+            background-color: var(--sk-paper);
+            padding: 8px 24px 24px !important;
+            color: var(--sk-ink);
+        }
+
+        .modal-footer {
+            background-color: var(--sk-paper);
+            border-top: 1px solid rgba(var(--sk-ink-rgb), 0.08);
+            padding: 12px 24px !important;
+        }
+
+        // Slack-style underline tabs inside modals.
+        .nav-tabs,
+        .nav.nav-pills,
+        .nav {
+            border-bottom: 1px solid rgba(var(--sk-ink-rgb), 0.12) !important;
+            gap: 0 !important;
+            padding: 0 !important;
+            margin-bottom: 16px;
+
+            .nav-item {
+                margin: 0 !important;
+            }
+
+            .nav-link {
+                background-color: transparent !important;
+                border: none !important;
+                border-bottom: 2px solid transparent !important;
+                border-radius: 0 !important;
+                color: rgba(var(--sk-ink-rgb), 0.7) !important;
+                font-family: var(--normal-font);
+                font-size: 15px;
+                font-weight: 700;
+                padding: 8px 12px !important;
+                margin: 0 4px !important;
+                transition: color var(--sk-dur-std) var(--sk-ease),
+                            border-color var(--sk-dur-std) var(--sk-ease);
+
+                &:hover {
+                    color: var(--sk-ink) !important;
+                    background-color: transparent !important;
+                    border-bottom-color: rgba(var(--sk-ink-rgb), 0.2) !important;
+                }
+
+                &.active {
+                    color: var(--sk-ink) !important;
+                    background-color: transparent !important;
+                    border-bottom-color: var(--sk-aubergine) !important;
+                }
+            }
+        }
+    }
 }
