@@ -140,6 +140,11 @@
     --sk-dur-std: 180ms;
     --sk-dur-slow: 240ms;
 
+    // Sidebar trailing inset — Slack aligns every right-edge affordance
+    // (workspace cog, section hamburger, per-row hamburger) at the same
+    // distance from the sidebar right edge. ~8px from chip to sidebar edge.
+    --sk-sidebar-trailing-inset: 8px;
+
     // === Base ===
     --foreground-color: var(--sk-ink);
     --background-color: var(--sk-paper);
@@ -1038,7 +1043,10 @@
             justify-content: center;
             margin-inline-start: auto;
             margin-block: 0 !important;
-            padding: 0 6px 0 0 !important;
+            // No right padding — the chip sits flush with the list-item's
+            // right edge so it lines up with the cog above (both at
+            // --sk-sidebar-trailing-inset from the sidebar edge).
+            padding: 0 !important;
             height: 28px !important;
             min-height: 28px !important;
             max-height: 28px !important;
@@ -1116,14 +1124,62 @@
         color: rgba(var(--sk-aubergine-ink-rgb), 0.7);
         transition: opacity 0.15s ease;
     }
+    // Section-level dropdowns/buttons (Groupchats / Contacts add-room icon)
+    // hug the sidebar edge by default — push them in by the trailing inset
+    // so they align with the cog above and the per-row hamburger below.
+    // DOM: .controlbox-section > converse-rooms-list / converse-roster
+    //      > .d-flex.controlbox-padded > .controlbox-heading + converse-dropdown
+    #controlbox .controlbox-section:not(.profile) .controlbox-padded > converse-dropdown,
+    #controlbox .controlbox-section:not(.profile) .controlbox-padded > .chatbox-btn,
+    #controlbox .controlbox-section:not(.profile) .controlbox-padded > converse-dropdown.chatbox-btn {
+        margin-inline-end: var(--sk-sidebar-trailing-inset) !important;
+    }
     #controlbox .controlbox-section:not(.profile):hover .controlbox-heading .chatbox-btn,
     #controlbox .controlbox-section:not(.profile):hover .controlbox-heading .dropdown-toggle,
     #controlbox .controlbox-section:not(.profile):hover .group-toggle .chatbox-btn,
     #controlbox .controlbox-section:not(.profile):hover .group-toggle .dropdown-toggle { opacity: 1; }
-    #controlbox .controlbox-section .chatbox-btn:hover,
-    #controlbox .controlbox-section .dropdown-toggle:hover {
-        color: var(--sk-aubergine-ink);
-        background-color: var(--sk-hover-overlay);
+    // Hover bg lives on the inner button only — the outer converse-dropdown
+    // wrapper stays transparent so we don't get two stacked chips. The wrapper
+    // is just a positioning host; the actual hit target is the inner button.
+    #controlbox .controlbox-section converse-dropdown.chatbox-btn,
+    #controlbox .controlbox-section converse-dropdown.chatbox-btn:hover {
+        background-color: transparent !important;
+        padding: 0 !important;
+    }
+    // Inner section button — 28×28 flex-centered chip that holds the icon.
+    #controlbox .controlbox-section converse-dropdown.chatbox-btn > .btn,
+    #controlbox .controlbox-section converse-dropdown.chatbox-btn > .dropdown-toggle,
+    #controlbox .controlbox-section .controlbox-heading > .chatbox-btn,
+    #controlbox .controlbox-section .controlbox-heading > .dropdown-toggle {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 28px !important;
+        height: 28px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 6px !important;
+        background-color: transparent;
+        &:hover {
+            color: var(--sk-aubergine-ink);
+            background-color: var(--sk-hover-overlay) !important;
+        }
+        // Icon inside the chip — also flex-centered, fixed 14×14 glyph.
+        converse-icon, .fa {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 14px !important;
+            height: 14px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        converse-icon svg, .fa svg, svg {
+            display: block !important;
+            width: 14px !important;
+            height: 14px !important;
+            margin: 0 !important;
+        }
     }
     // Workspace area icons (cog etc.) stay always visible at name colour.
     // converse uses --controlbox-color (which we map to lavender) as the
@@ -1391,8 +1447,11 @@
     #controlbox .userinfo {
         background-color: transparent;
         border-radius: 8px;
-        padding: 6px 8px;
-        margin: 4px 8px 4px;
+        // Right padding is 0 — the cog's right edge aligns with the sidebar
+        // trailing inset via the .btn-toolbar rule below. Left keeps 8 for
+        // the avatar gutter.
+        padding: 6px 0 6px 8px;
+        margin: 4px var(--sk-sidebar-trailing-inset) 4px 8px;
         // Tighten the xmpp-status row that sits below the name (.I am online)
         // so the next section (Groupchats) doesn't end up far away.
         .xmpp-status { margin: 0 !important; padding-block: 0 !important; }
