@@ -105,6 +105,9 @@
     // Workspace name (region 1) — Slack uses different ink on the workspace
     // rail per theme: dark = pure white, light = deep aubergine.
     --sk-workspace-name-color: var(--sk-aubergine-ink);
+    // Workspace switcher hover wash — Slack light uses a pale ink overlay,
+    // dark uses translucent white at higher alpha (deeper background).
+    --sk-workspace-name-hover: var(--sk-overlay-06);
     // Inline-link hover — Slack ramps the blue darker on hover in light,
     // lighter (cyan-ish) in dark.
     --sk-link-blue-hover: #0b4f82;
@@ -255,9 +258,41 @@
         font-size: 18px;
         font-weight: 900;
         line-height: 24px;
-        padding: 4px 8px;
+        padding: 0;
         margin: 0;
+        background: transparent !important;
+    }
+    // Hover surface applies to the whole .show-profile anchor so the
+    // avatar + username share the bg fade like Slack's workspace switcher.
+    #controlbox .userinfo .show-profile {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 8px;
         border-radius: 6px;
+        text-decoration: none !important;
+        cursor: pointer;
+        transition: background-color var(--sk-dur-snap) var(--sk-ease);
+        &:hover {
+            background-color: var(--sk-workspace-name-hover);
+        }
+    }
+    // Cog/settings icon next to workspace name. Slack uses a squared
+    // hover chip (4px radius) over translucent white, not a rounded pill.
+    #controlbox .userinfo .controlbox-heading__btn,
+    #controlbox .userinfo .chatbox-btn,
+    #controlbox .userinfo .dropdown-toggle {
+        width: 28px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 !important;
+        border-radius: 4px !important;
+        transition: background-color var(--sk-dur-snap) var(--sk-ease);
+        &:hover {
+            background-color: var(--sk-workspace-name-hover) !important;
+        }
     }
 
     // Sidebar text colour (region 2) — without touching layout.

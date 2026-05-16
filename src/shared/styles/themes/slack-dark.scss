@@ -88,6 +88,7 @@
     --sk-tooltip-fg: #ffffff;
     --sk-tooltip-border: var(--sk-overlay-06);
     --sk-workspace-name-color: #ffffff;
+    --sk-workspace-name-hover: var(--sk-overlay-10);
     --sk-link-blue-hover: #4ec2f5;
     --sk-focus-border: rgba(var(--sk-aubergine-bright-rgb), 0.5);
     --sk-focus-halo: rgba(var(--sk-blue-rgb), 0.18);
@@ -234,7 +235,7 @@
         cursor: pointer;
         transition: background-color var(--sk-dur-snap) var(--sk-ease);
         &:hover {
-            background-color: var(--sk-overlay-10);
+            background-color: var(--sk-workspace-name-hover);
         }
     }
     // Cog/settings icon next to workspace name. Slack uses a squared
@@ -251,7 +252,7 @@
         border-radius: 4px !important;
         transition: background-color var(--sk-dur-snap) var(--sk-ease);
         &:hover {
-            background-color: var(--sk-overlay-10) !important;
+            background-color: var(--sk-workspace-name-hover) !important;
         }
     }
 
