@@ -388,16 +388,34 @@
     .chatbox converse-chat-heading a.show-msg-author-modal,
     .chatbox converse-chat-heading a.show-msg-author-modal:link,
     .chatbox converse-chat-heading a.show-msg-author-modal:visited,
-    .chatbox converse-chat-heading a.show-msg-author-modal:hover,
     .chatbox converse-chat-heading a.show-msg-author-modal:active,
     .chatbox converse-chat-heading a.show-msg-author-modal:focus {
         color: #1d1c1d !important;
         font-weight: 900;
         font-size: 18px;
         line-height: 24px;
-        text-decoration: none;
+        text-decoration: none !important;
+        padding: 2px 6px;
+        margin-inline-start: -6px;
+        border-radius: 6px;
+        transition: background-color var(--sk-dur-snap) var(--sk-ease);
     }
-    .chatbox converse-chat-heading a.show-msg-author-modal:hover { text-decoration: underline; }
+    // No underline on hover; Slack uses a subtle pill instead. Only the
+    // name link gets the surface — the avatar's wrapping <a> stays bare.
+    .chatbox converse-chat-heading a.user.show-msg-author-modal:hover,
+    .chatbox converse-chat-heading .chatbox-title__text a:hover {
+        text-decoration: none !important;
+        background-color: rgba(29, 28, 29, 0.06) !important;
+    }
+    .chatbox converse-chat-heading a.show-msg-author-modal:not(.user) {
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        background-color: transparent !important;
+        &:hover {
+            background-color: transparent !important;
+        }
+    }
     .chatbox converse-chat-heading .chat-head__desc {
         color: var(--sk-ink-3); font-weight: 400; font-size: 13px;
     }
@@ -414,39 +432,36 @@
         display: inline-flex !important;
         align-items: center;
         justify-content: center;
-        width: 36px !important;
-        height: 36px !important;
-        max-width: 36px !important;
-        max-height: 36px !important;
-        min-width: 36px !important;
-        min-height: 36px !important;
+        width: 28px !important;
+        height: 28px !important;
+        max-width: 28px !important;
+        max-height: 28px !important;
+        min-width: 28px !important;
+        min-height: 28px !important;
         margin: 0 8px 0 0 !important;
-        flex: 0 0 36px;
+        flex: 0 0 28px;
         overflow: hidden;
-        border-radius: 4px !important;
+        border-radius: clamp(4px, min(22.222%, 12px), 12px) !important;
         align-self: center;
         aspect-ratio: 1 / 1;
         position: relative;
     }
-    // <img> or initials-div children: easy — they accept normal sizing.
     .chatbox converse-chat-heading converse-avatar > img,
     .chatbox converse-chat-heading converse-avatar .avatar-initials,
     .chatbox converse-chat-heading converse-avatar > div {
-        width: 36px !important;
-        height: 36px !important;
-        max-width: 36px !important;
-        max-height: 36px !important;
-        min-width: 36px !important;
-        min-height: 36px !important;
-        border-radius: 4px !important;
+        width: 28px !important;
+        height: 28px !important;
+        max-width: 28px !important;
+        max-height: 28px !important;
+        min-width: 28px !important;
+        min-height: 28px !important;
+        border-radius: clamp(4px, min(22.222%, 12px), 12px) !important;
         object-fit: cover;
         aspect-ratio: 1 / 1;
         position: absolute;
         inset: 0;
     }
-    // <svg> child: leave the svg at its baked 40×40 coordinate system,
-    // then scale the whole node down to 36×36 (factor 0.9) and centre it
-    // inside the wrapper. This shows the full picture without distortion.
+    // <svg> child renders into a baked 40×40 viewport; scale to 28 (factor 0.7).
     .chatbox converse-chat-heading converse-avatar > svg,
     .chatbox converse-chat-heading converse-avatar svg.avatar,
     .chatbox converse-chat-heading converse-avatar .avatar {
@@ -454,7 +469,7 @@
         height: 40px !important;
         min-width: 40px !important;
         min-height: 40px !important;
-        transform: scale(0.9);
+        transform: scale(0.7);
         transform-origin: top left;
         border-radius: 0 !important;
         position: absolute;
@@ -529,7 +544,6 @@
         a.chat-msg__author,
         a.chat-msg__author:link,
         a.chat-msg__author:visited,
-        a.chat-msg__author:hover,
         a.chat-msg__author:active,
         a.chat-msg__author:focus {
             color: #1d1c1d !important;
@@ -538,9 +552,15 @@
             font-weight: 900 !important;
             line-height: 22px !important;
             letter-spacing: normal;
-            text-decoration: none;
+            text-decoration: none !important;
         }
-        a.chat-msg__author:hover { text-decoration: underline; }
+        a.chat-msg__author:hover,
+        a.show-msg-author-modal:hover,
+        .chat-msg__author a:hover {
+            color: #1d1c1d !important;
+            text-decoration: underline !important;
+            cursor: pointer;
+        }
         .chat-msg__content { color: var(--sk-ink); }
         .chat-msg__time,
         .chat-msg__heading time,
@@ -602,7 +622,7 @@
         max-width: 36px !important;
         max-height: 36px !important;
         flex: 0 0 36px;
-        border-radius: 4px !important;
+        border-radius: clamp(4px, min(22.222%, 12px), 12px) !important;
         overflow: visible !important;
     }
     converse-chat-message converse-avatar .avatar,
@@ -617,7 +637,7 @@
         max-width: 36px !important;
         max-height: 36px !important;
         line-height: 36px !important;
-        border-radius: 4px !important;
+        border-radius: clamp(4px, min(22.222%, 12px), 12px) !important;
         object-fit: cover;
     }
     // Message hover — Slack paints a subtle off-white wash across the row
@@ -636,11 +656,17 @@
     converse-chat-message:hover,
     converse-chat-message.chat-msg:hover,
     .message.chat-msg:hover,
-    .message:hover,
+    .message:not(.date-separator):not(.chat-info):hover,
     converse-chat-message:hover .chat-msg__content,
     converse-chat-message.chat-msg:hover .chat-msg__content,
     converse-chat-message:hover .chat-msg__body {
         background-color: rgb(248, 248, 248) !important;
+    }
+    .message.date-separator,
+    .message.date-separator:hover,
+    .message.chat-info,
+    .message.chat-info:hover {
+        background-color: transparent !important;
     }
 
     // Per-message hamburger trigger (converse-message-actions). Default
@@ -1643,6 +1669,40 @@
                 }
             }
         }
+    }
+
+    // Slack-style reaction-pill tooltip — light theme uses the same dark
+    // chip Slack does (their tooltip stays dark in both color schemes).
+    .chat-msg__reactions .chat-msg__reaction[data-tooltip]:hover::after,
+    converse-chat-message .chat-msg__reaction[data-tooltip]:hover::after,
+    converse-reactions .chat-msg__reaction[data-tooltip]:hover::after {
+        background: #1a1d21 !important;
+        color: #ffffff !important;
+        padding: 8px 12px !important;
+        border-radius: 8px !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        line-height: 1.35 !important;
+        max-width: 280px !important;
+        margin-bottom: 8px !important;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18),
+                    0 2px 4px rgba(0, 0, 0, 0.10);
+        white-space: pre-line;
+        text-align: center;
+        z-index: 1080;
+    }
+    .chat-msg__reactions .chat-msg__reaction[data-tooltip]:hover::before,
+    converse-chat-message .chat-msg__reaction[data-tooltip]:hover::before,
+    converse-reactions .chat-msg__reaction[data-tooltip]:hover::before {
+        content: "";
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(1px);
+        border: 5px solid transparent;
+        border-top-color: #1a1d21;
+        pointer-events: none;
+        z-index: 1080;
     }
 }
 }  // end @media (prefers-color-scheme: light)
