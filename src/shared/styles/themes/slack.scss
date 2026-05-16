@@ -334,20 +334,31 @@
     #controlbox .group-toggle { margin-block-start: 4px !important; }
     // Hide vestigial userinfo controlbox-section bg if any.
     #controlbox .controlbox-section.profile { margin: 0 !important; }
-    // Slack section heading style — 15px / 700 weight, ink at 70% alpha.
-    // Matches .p-channel_sidebar__section_heading typography.
+    // Group/section toggles share contact-row typography (15/22, regular
+    // weight) — Slack-aubergine doesn't bold the group labels in the
+    // sidebar.  Color stays slightly muted vs. contact rows. Chain #controlbox
+    // with #converse-roster on the group-toggle paths so we beat the
+    // roster's (1,5,0) `color: var(--chat-color) !important` rule.
     #controlbox .controlbox-section .controlbox-heading,
+    #controlbox #converse-roster .group-toggle,
+    #controlbox #converse-roster .list-toggle.group-toggle,
     #controlbox .group-toggle,
     #controlbox .list-toggle.group-toggle {
-        color: rgba(var(--sk-ink-rgb), 0.7) !important;
-        font-family: var(--normal-font);
+        color: rgba(var(--sk-aubergine-ink-rgb), 0.7) !important;
+        font-family: var(--normal-font) !important;
         font-size: 15px !important;
-        font-weight: 700 !important;
+        font-weight: 400 !important;
         line-height: 28px !important;
         text-transform: none;
         letter-spacing: normal;
         padding: 0 8px !important;
         margin: 0 8px !important;
+        // roster.scss sets width:100% on .group-toggle which combined with
+        // our 8px side-margin overflows the sidebar. Override to auto +
+        // box-sizing so the margin actually insets the hover pill from
+        // both edges.
+        width: auto !important;
+        box-sizing: border-box !important;
         text-decoration: none;
         border-radius: 6px;
         display: flex !important;
@@ -362,9 +373,12 @@
         background-color: var(--sk-overlay-06);
         color: var(--sk-aubergine-ink) !important;
     }
-    // Caret icon inside group toggles uses the heading colour.
-    #controlbox .group-toggle .fa,
-    #controlbox .group-toggle converse-icon {
+    // Caret icon inside group toggles uses the heading colour. The roster
+    // base rule (.conversejs #converse-roster .roster-contacts ... .group-toggle .fa)
+    // paints every caret with --chat-color at specificity (1,5,0). Chain
+    // two IDs here so we sit above it.
+    #controlbox #converse-roster .group-toggle .fa,
+    #controlbox #converse-roster .group-toggle converse-icon {
         color: inherit !important;
         font-size: 10px !important;
         svg { fill: currentColor !important; width: 10px; height: 10px; }
@@ -383,6 +397,7 @@
     #controlbox .list-item a,
     #controlbox .list-item .list-item-link {
         color: rgba(var(--sk-aubergine-ink-rgb), 0.8) !important;
+        font-family: var(--normal-font) !important;
         font-size: 15px !important;
         font-weight: 400 !important;
         line-height: 22px !important;
@@ -443,10 +458,16 @@
     #controlbox .box-flyout .xmpp-status__msg {
         color: var(--sk-ink-3) !important;
     }
+    // Selected pill text — Slack: pure white on aubergine in BOTH themes
+    // (matches --p-channel_sidebar__name--selected: #fff). Don't route
+    // through --sk-paper here, that token is dark in the dark variant.
     #controlbox .box-flyout .list-item.open a,
     #controlbox .box-flyout .list-item.open .list-item-link,
-    #controlbox .box-flyout .list-item.open .contact-name {
-        color: var(--sk-paper) !important;
+    #controlbox .box-flyout .list-item.open .list-item-link *,
+    #controlbox .box-flyout .list-item.open .contact-name,
+    #controlbox .box-flyout .list-item.open .contact-name.unread-msgs,
+    #controlbox .box-flyout .list-item.open .contact-name[class*="contact-name--"] {
+        color: #fff !important;
     }
 
     // Channel header / title — Slack: ~50px tall, padded, small avatar,
@@ -1129,16 +1150,22 @@
     #controlbox .open-contacts-toggle {
         color: rgba(var(--sk-aubergine-ink-rgb), 0.7);
         text-decoration: none;
-        font-size: 13px;
-        font-weight: 700;
-        line-height: 24px;
+        font-family: var(--normal-font);
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 22px;
         padding-inline-start: 8px;
         display: inline-flex;
         align-items: center;
         gap: 6px;
         &:hover { color: var(--sk-aubergine-ink); }
+        // caret triangle — same colour as label text
+        .fa-caret-down,
+        .fa-caret-right,
+        converse-icon { color: currentColor !important; }
         .fa-caret-down svg,
-        converse-icon svg { width: 10px; height: 10px; fill: currentColor; }
+        .fa-caret-right svg,
+        converse-icon svg { width: 10px; height: 10px; fill: currentColor !important; }
     }
 
     // Channel header — replace converse's thick blue accent with a soft 1px
