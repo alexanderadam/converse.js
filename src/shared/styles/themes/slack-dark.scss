@@ -109,11 +109,13 @@
     // still reads when the chip sits over a row hover wash.
     --sk-action-chip-bg: var(--sk-paper-2);
     --sk-action-chip-border: var(--sk-overlay-20);
-    // Own-reaction pill — Slack dark fills with a deeper navy surface,
-    // NO border. Count colour is --dt_color-content-pry (#f8f8f8) per
-    // Slack's .c-reaction--reacted rule.
-    --reaction-bg-active: rgba(29, 155, 209, 0.22);
-    --reaction-bg-active-hover: rgba(29, 155, 209, 0.32);
+    // Own-reaction pill — Slack dark uses the SOLID Slack token
+    // --dt_color-base-inv-hgl-1 (#004d76), not a translucent blue. A
+    // translucent overlay over the chat bg reads as a washed teal; the
+    // solid navy is what gives Slack's pill its punchy contrast.
+    // Border stays transparent. Count = --dt_color-content-pry (#f8f8f8).
+    --reaction-bg-active: #004d76;
+    --reaction-bg-active-hover: #005d8d;
     --reaction-border-active: transparent;
     --reaction-fg-active: #f8f8f8;
     // Selected-pill foreground — Slack uses #f9edff (lavender-white) on the

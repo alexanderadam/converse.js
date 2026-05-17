@@ -1900,17 +1900,17 @@
         background-color: var(--reaction-bg) !important;
         color: var(--sk-ink) !important;
         box-shadow: none !important;
-        // Slack uses a slightly shorter pill (22px) with a smaller emoji
-        // glyph and tighter padding so the badge doesn't dominate the
-        // message row. The emoji glyph is a plain text node (not wrapped
-        // in .emoji), so we size it via the button's font-size; line-1
-        // keeps the glyph from blowing out the pill height.
-        height: 22px !important;
+        // Slack pill: 24px tall, ~8px horizontal padding around the glyph,
+        // emoji rendered at native 16px. The emoji glyph is a plain text
+        // node (not wrapped in .emoji) — size it via the button's
+        // font-size. 16px keeps the system emoji on a sharp pixel grid
+        // (native glyphs scale awkwardly at non-multiples-of-4).
+        height: 24px !important;
         line-height: 1 !important;
-        font-size: 13px !important;
-        padding: 0 6px !important;
-        gap: 3px;
-        border-radius: 11px !important;
+        font-size: 16px !important;
+        padding: 0 8px !important;
+        gap: 6px;
+        border-radius: 12px !important;
         &:hover {
             background: var(--reaction-bg-hover) !important;
             background-color: var(--reaction-bg-hover) !important;
