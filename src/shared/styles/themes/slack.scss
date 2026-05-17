@@ -1639,8 +1639,11 @@
     }
     // The "new messages" marker is the same row shape but should NOT
     // stick — it only appears once per session at the unread boundary.
+    // Stay position:relative (NOT static) so the inner .separator <hr>
+    // (which is absolutely positioned at top:50%) anchors to THIS row's
+    // centre rather than walking up to the .box-flyout ancestor.
     .message.separator:not(.date-separator) {
-        position: static !important;
+        position: relative !important;
         top: auto !important;
         z-index: auto !important;
     }
