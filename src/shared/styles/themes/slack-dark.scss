@@ -94,8 +94,12 @@
     --sk-workspace-name-color: #ffffff;
     --sk-workspace-name-hover: var(--sk-overlay-10);
     --sk-link-blue-hover: #4ec2f5;
-    --sk-focus-border: rgba(var(--sk-aubergine-bright-rgb), 0.5);
-    --sk-focus-halo: rgba(var(--sk-blue-rgb), 0.18);
+    // Dark composer focus — bump the 1px hairline from 16% white (resting)
+    // to ~32% white. No coloured halo: Slack's dark focus is a neutral
+    // brighter outline, not a tinted ring. Halo kept available for form
+    // controls (checkboxes, etc) where accessibility benefits from one.
+    --sk-focus-border: rgba(255, 255, 255, 0.32);
+    --sk-focus-halo: rgba(var(--sk-aubergine-bright-rgb), 0.30);
     --sk-shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.4);
     --sk-shadow-card-sm: 0 2px 4px rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.45);
     --sk-shadow-card-md: 0 2px 6px rgba(0, 0, 0, 0.32), 0 10px 36px rgba(0, 0, 0, 0.55);

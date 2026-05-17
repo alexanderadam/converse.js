@@ -117,9 +117,15 @@
     // Inline-link hover — Slack ramps the blue darker on hover in light,
     // lighter (cyan-ish) in dark.
     --sk-link-blue-hover: #0b4f82;
-    // Composer focus state — Slack puts a tinted ring around the textarea.
-    --sk-focus-border: rgba(var(--sk-aubergine-rgb), 0.5);
-    --sk-focus-halo: rgba(var(--sk-aubergine-rgb), 0.12);
+    // Composer focus state — Slack uses a subtle neutral border bump on
+    // focus, NOT a coloured ring. No outer halo, no purple tint. Just a
+    // hairline that goes from ~12% to ~30% ink so the input "lights up"
+    // without screaming for attention. The cyan-blue halo we had before
+    // came from --sk-blue and clashed with the aubergine border.
+    --sk-focus-border: rgba(var(--sk-ink-rgb), 0.30);
+    // Form control focus halo (checkboxes, modal inputs). Kept aubergine
+    // to flag the active control; composer overrides this to none.
+    --sk-focus-halo: rgba(var(--sk-aubergine-rgb), 0.18);
     // Drop shadows — Slack uses softer in light, deeper in dark.
     --sk-shadow-soft: 0 1px 0 rgba(var(--sk-ink-rgb), 0.04);
     --sk-shadow-card-sm: 0 2px 4px rgba(0, 0, 0, 0.10), 0 8px 20px rgba(0, 0, 0, 0.18);
@@ -1483,10 +1489,12 @@
         box-shadow: var(--sk-shadow-soft);
         transition: border-color 0.1s ease, box-shadow 0.1s ease;
 
-        // Focused: aubergine border + soft outer ring (not a hard shadow).
+        // Focused: just a brighter neutral border — Slack does not paint a
+        // coloured halo on the composer. The 4px ring we had before read as
+        // a glow effect that's not present in the reference design.
         &:focus-within {
             border-color: var(--sk-focus-border) !important;
-            box-shadow: 0 0 0 4px var(--sk-focus-halo);
+            box-shadow: var(--sk-shadow-soft);
         }
     }
     // Inner form/toolbar containers — transparent so they don't paint a
