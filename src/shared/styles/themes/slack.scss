@@ -436,11 +436,12 @@
     #controlbox .list-item .msgs-indicator.badge {
         position: absolute;
         top: 50%;
-        // Pill sits flush with the list-item's right edge (already inset
-        // 8px from the sidebar via .items-list padding), so its right edge
-        // lines up with the cog/section hamburgers above at the same
-        // sidebar-trailing-inset.
-        right: 0;
+        // Slack pushes the unread pill noticeably inward — more breathing
+        // room than the cog/section kebabs above. Anchor it 12px inside the
+        // list-item's right edge (which is already inset --sk-sidebar-
+        // trailing-inset (8px) from the sidebar via .items-list padding,
+        // giving ~20px from the sidebar edge in total).
+        right: 12px;
         transform: translateY(-50%);
         margin: 0 !important;
         min-width: 18px;
@@ -461,13 +462,21 @@
         z-index: 2;
         pointer-events: none;
     }
-    // When the row is hovered the per-row hamburger fades in. Keep the
-    // pill anchored at the trailing edge and shift the hamburger LEFT of
-    // the pill instead — Slack's behaviour: pill stays put, action moves.
+    // Per-row kebab — push it inward by --sk-sidebar-trailing-inset so it
+    // visually right-aligns with the cog above and the section kebabs.
+    #controlbox .list-item .list-item-action,
+    #controlbox .list-item converse-dropdown.list-item-action,
+    #controlbox .list-item > converse-dropdown {
+        margin-inline-end: var(--sk-sidebar-trailing-inset) !important;
+    }
+    // When the row has an unread pill, the kebab needs to clear the pill
+    // (which sits at right:12px) PLUS a small gap. Keep the pill anchored
+    // at the trailing edge and shift the hamburger LEFT — Slack behaviour:
+    // pill stays put, action moves.
     #controlbox .list-item:has(.msgs-indicator) .list-item-action,
     #controlbox .list-item:has(.msgs-indicator) converse-dropdown.list-item-action,
     #controlbox .list-item:has(.msgs-indicator) > converse-dropdown {
-        margin-inline-end: 28px !important;
+        margin-inline-end: 40px !important;
     }
     // Open / selected row — Slack-Aubergine uses aubergine-bright (#611f69)
     // bg with pure white text/icons regardless of light/dark variant.
@@ -2612,6 +2621,24 @@
             margin: 0 !important;
             vertical-align: baseline !important;
         }
+    }
+
+    // When the kebab menu is OPEN (Bootstrap adds .show + aria-expanded=true),
+    // Bootstrap paints the trigger near-black against the dark theme, which
+    // makes the currentColor-driven dots disappear. Force a bright ink colour
+    // and a visible chip background so the dots stand out while the menu is
+    // open. Covers all kebab variants (row, head, message, section).
+    #controlbox .list-item converse-dropdown .dropdown-toggle.show,
+    #controlbox .list-item converse-dropdown .dropdown-toggle[aria-expanded="true"],
+    converse-chat-heading converse-dropdown .dropdown-toggle.show,
+    converse-chat-heading converse-dropdown .dropdown-toggle[aria-expanded="true"],
+    converse-chat-message converse-message-actions .dropdown-toggle.show,
+    converse-chat-message converse-message-actions .dropdown-toggle[aria-expanded="true"],
+    #controlbox .controlbox-padded > converse-dropdown .dropdown-toggle.show,
+    #controlbox .controlbox-padded > converse-dropdown .dropdown-toggle[aria-expanded="true"] {
+        background-color: var(--sk-hover-overlay) !important;
+        color: var(--sk-ink) !important;
+        opacity: 1 !important;
     }
 
     // Slack-style reaction-pill tooltip — light theme uses the same dark
