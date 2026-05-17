@@ -65,6 +65,8 @@
     --sk-paper-2: #222529;
     --sk-line: #35373b;
     --sk-line-rgb: 53, 55, 59;
+    // Dark: white @ 8% reads as Slack's seam hairline against aubergine/paper.
+    --sk-edge-divider: rgba(255, 255, 255, 0.08);
     --sk-hover-overlay: rgba(255, 255, 255, 0.06);
     --sk-press-overlay: rgba(255, 255, 255, 0.12);
     --sk-focus-ring: rgba(29, 155, 209, 0.7);
