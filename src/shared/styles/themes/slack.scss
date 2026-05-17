@@ -161,6 +161,14 @@
     --sk-action-chip-bg: var(--sk-paper);
     --sk-action-chip-border: var(--sk-overlay-12);
 
+    // Composer surfaces — Slack light uses white textarea + light-grey
+    // toolbar (two surfaces). Slack dark collapses both onto a single
+    // `rgba(var(--sk_foreground_min_solid), 1)` = rgb(34, 37, 41) bg, so the
+    // composer wrapper and the toolbar share one colour. Dark override sets
+    // both to --sk-paper-2.
+    --sk-composer-bg: var(--sk-paper);
+    --sk-composer-toolbar-bg: var(--sk-paper-2);
+
     // === Base ===
     --foreground-color: var(--sk-ink);
     --background-color: var(--sk-paper);
@@ -1490,7 +1498,7 @@
         border-radius: 8px !important;
         margin: 0 16px 16px;
         padding: 8px 12px 4px;
-        background-color: var(--sk-paper);
+        background-color: var(--sk-composer-bg);
         box-shadow: var(--sk-shadow-soft);
         transition: border-color 0.1s ease, box-shadow 0.1s ease;
 
@@ -1516,7 +1524,7 @@
     // NO bottom border (the toolbar bg shift alone separates it).
     .chatbox converse-chat-toolbar,
     converse-chat-toolbar {
-        background-color: var(--sk-paper-2) !important;
+        background-color: var(--sk-composer-toolbar-bg) !important;
         border: 0 !important;
         margin: -8px -12px 6px !important;
         padding: 4px 8px !important;

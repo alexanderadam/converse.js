@@ -109,6 +109,11 @@
     // still reads when the chip sits over a row hover wash.
     --sk-action-chip-bg: var(--sk-paper-2);
     --sk-action-chip-border: var(--sk-overlay-20);
+    // Dark: composer + toolbar collapse onto one surface. Slack dark uses
+    // rgba(var(--sk_foreground_min_solid), 1) = #222529 = our --sk-paper-2
+    // for both regions, so no internal divider shows.
+    --sk-composer-bg: var(--sk-paper-2);
+    --sk-composer-toolbar-bg: var(--sk-paper-2);
     // Own-reaction pill — Slack dark uses the SOLID Slack token
     // --dt_color-base-inv-hgl-1 (#004d76), not a translucent blue. A
     // translucent overlay over the chat bg reads as a washed teal; the
