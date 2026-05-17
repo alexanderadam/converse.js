@@ -1558,12 +1558,16 @@
         }
     }
 
-    // Date divider — Slack: hairline + centred chip with border.
-    // converse's markup is:
+    // Date divider AND "New messages" marker — Slack: hairline + centred
+    // chip with border. converse's markup is:
     //   <div class="message date-separator">
     //     <hr class="separator"/>
     //     <time class="separator-text"><span>...</span></time>
     //   </div>
+    // The "new messages" marker uses the same inner shape with class
+    // `.message.separator` instead of `.message.date-separator` — same
+    // styling applies (rounded chip + hairline), but without the sticky
+    // behaviour (it only appears once per session).
     // The previous version inherited converse's `top:1em` / `bottom:1px`
     // tricks, which combined with sticky meant successive pinned chips
     // (and their hairlines) stacked translucently on handoff. Here we
@@ -1571,7 +1575,8 @@
     // so successive sticky rows' lines overlap exactly into one continuous
     // line, and give the row a fully opaque background so the outgoing
     // chip is hidden behind the incoming one during push-out.
-    .message.date-separator {
+    .message.date-separator,
+    .message.separator {
         // Fixed row height so successive chips have identical dimensions
         // and the sticky handoff isn't a visual jump.
         height: 36px;
@@ -1622,6 +1627,13 @@
             position: relative;
             z-index: 1;
         }
+    }
+    // The "new messages" marker is the same row shape but should NOT
+    // stick — it only appears once per session at the unread boundary.
+    .message.separator:not(.date-separator) {
+        position: static !important;
+        top: auto !important;
+        z-index: auto !important;
     }
 
     // Workspace area — Slack's workspace button: avatar + name on the left,
