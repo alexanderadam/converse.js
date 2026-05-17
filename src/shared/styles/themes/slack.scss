@@ -2341,73 +2341,6 @@
             }
         }
 
-        // Status tab — radio, status dot and label need to share one baseline.
-        // Bootstrap's default .form-check uses padding-left + negative-margin
-        // to indent the radio, which makes the radio float on its own row
-        // when the label content (icon + text) is taller than 1em.
-        converse-profile-modal .set-xmpp-status {
-            .form-check {
-                display: flex !important;
-                align-items: center !important;
-                gap: 8px;
-                padding-left: 0 !important;
-                margin: 0 !important;
-                min-height: 22px;
-                cursor: pointer;
-            }
-            .form-check-input[type="radio"] {
-                margin: 0 !important;
-                width: 16px !important;
-                height: 16px !important;
-                flex: 0 0 16px;
-                appearance: none !important;
-                -webkit-appearance: none !important;
-                background-color: var(--sk-paper) !important;
-                border: 2px solid var(--sk-overlay-30) !important;
-                border-radius: 9999px !important;
-                cursor: pointer;
-                position: relative;
-                &:checked {
-                    border-color: var(--sk-blue) !important;
-                    &::after {
-                        content: "";
-                        position: absolute;
-                        top: 50%; left: 50%;
-                        width: 8px; height: 8px;
-                        border-radius: 9999px;
-                        background-color: var(--sk-blue);
-                        transform: translate(-50%, -50%);
-                    }
-                }
-                &:focus {
-                    box-shadow: 0 0 0 2px var(--sk-focus-halo) !important;
-                    border-color: var(--sk-focus-border) !important;
-                    outline: 0 !important;
-                }
-            }
-            .form-check-label {
-                display: inline-flex !important;
-                align-items: center !important;
-                gap: 8px;
-                color: var(--sk-ink) !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                line-height: 18px !important;
-                cursor: pointer;
-            }
-            // The label uses `&nbsp;` for spacing — flex-gap handles it, drop
-            // the nbsp visual width so the icon-text pair stays tight.
-            .form-check-label converse-icon {
-                display: inline-flex !important;
-                align-items: center;
-                justify-content: center;
-                width: 12px;
-                height: 12px;
-                line-height: 1;
-                flex: 0 0 12px;
-            }
-        }
-
         // Slack-style underline tabs inside modals.
         .nav-tabs,
         .nav.nav-pills,
@@ -2447,6 +2380,87 @@
                     border-bottom-color: var(--sk-aubergine) !important;
                 }
             }
+        }
+    }
+
+    // Status tab — radio, status dot and label need to share one baseline.
+    // Bootstrap's default .form-check uses padding-left + negative-margin to
+    // indent the radio, which leaves it floating above the icon+text. The
+    // form is uniquely identified by id="set-xmpp-status" so we don't need
+    // to nest under .modal (which doesn't match anyway — converse-profile-modal
+    // IS the .modal element, not a descendant of one).
+    #set-xmpp-status {
+        .form-check {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px;
+            padding-left: 0 !important;
+            margin: 0 0 4px !important;
+            min-height: 20px;
+            cursor: pointer;
+        }
+        .form-check-input[type="radio"] {
+            margin: 0 !important;
+            width: 16px !important;
+            height: 16px !important;
+            min-height: 16px !important;
+            flex: 0 0 16px !important;
+            appearance: none !important;
+            -webkit-appearance: none !important;
+            background-color: var(--sk-paper) !important;
+            border: 2px solid var(--sk-overlay-30) !important;
+            border-radius: 9999px !important;
+            cursor: pointer;
+            position: relative;
+            align-self: center !important;
+            &:checked {
+                border-color: var(--sk-blue) !important;
+                background-color: var(--sk-paper) !important;
+                &::after {
+                    content: "";
+                    position: absolute;
+                    top: 50%; left: 50%;
+                    width: 8px; height: 8px;
+                    border-radius: 9999px;
+                    background-color: var(--sk-blue);
+                    transform: translate(-50%, -50%);
+                }
+            }
+            &:focus {
+                box-shadow: 0 0 0 2px var(--sk-focus-halo) !important;
+                border-color: var(--sk-focus-border) !important;
+                outline: 0 !important;
+            }
+        }
+        .form-check-label {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px;
+            color: var(--sk-ink) !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: 16px !important;
+            height: 16px !important;
+            cursor: pointer;
+        }
+        // Force the icon's bounding box down to the SVG's own size (1em ≈
+        // 15px), strip the inline-block descender padding, and align it on
+        // the same centre line as the radio + text.
+        .form-check-label converse-icon {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 14px !important;
+            height: 14px !important;
+            line-height: 1 !important;
+            padding: 0 !important;
+            vertical-align: middle !important;
+            flex: 0 0 14px !important;
+        }
+        .form-check-label converse-icon svg {
+            width: 14px !important;
+            height: 14px !important;
+            display: block !important;
         }
     }
 
