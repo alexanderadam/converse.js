@@ -478,12 +478,14 @@
         z-index: 2;
         pointer-events: none;
     }
-    // Per-row kebab — push it inward by --sk-sidebar-trailing-inset so it
-    // visually right-aligns with the cog above and the section kebabs.
+    // Per-row kebab — the list-item already ends one trailing-inset short of
+    // the sidebar edge, so the kebab sits flush against the row's right edge
+    // (no extra margin). That puts its right edge at the same x as the cog
+    // and the section-heading kebabs above (right of sidebar - inset).
     #controlbox .list-item .list-item-action,
     #controlbox .list-item converse-dropdown.list-item-action,
     #controlbox .list-item > converse-dropdown {
-        margin-inline-end: var(--sk-sidebar-trailing-inset) !important;
+        margin-inline-end: 0 !important;
     }
     // When the row has an unread pill, the kebab needs to clear the pill
     // (which sits at right:12px) PLUS a small gap. Keep the pill anchored
@@ -492,7 +494,7 @@
     #controlbox .list-item:has(.msgs-indicator) .list-item-action,
     #controlbox .list-item:has(.msgs-indicator) converse-dropdown.list-item-action,
     #controlbox .list-item:has(.msgs-indicator) > converse-dropdown {
-        margin-inline-end: 40px !important;
+        margin-inline-end: 32px !important;
     }
     // Open / selected row — Slack-Aubergine uses aubergine-bright (#611f69)
     // bg with pure white text/icons regardless of light/dark variant.
@@ -1371,13 +1373,16 @@
         transition: opacity 0.15s ease;
     }
     // Section-level dropdowns/buttons (Groupchats / Contacts add-room icon)
-    // hug the sidebar edge by default — push them in by the trailing inset
-    // so they align with the cog above and the per-row hamburger below.
+    // hug the heading text by default because .controlbox-heading is
+    // flex-grow:0. Push them to the trailing edge with margin-inline-start:auto
+    // so they line up with the cog above and the row hamburgers below — all
+    // sitting at the same trailing inset from the sidebar right edge.
     // DOM: .controlbox-section > converse-rooms-list / converse-roster
     //      > .d-flex.controlbox-padded > .controlbox-heading + converse-dropdown
     #controlbox .controlbox-section:not(.profile) .controlbox-padded > converse-dropdown,
     #controlbox .controlbox-section:not(.profile) .controlbox-padded > .chatbox-btn,
     #controlbox .controlbox-section:not(.profile) .controlbox-padded > converse-dropdown.chatbox-btn {
+        margin-inline-start: auto !important;
         margin-inline-end: var(--sk-sidebar-trailing-inset) !important;
     }
     #controlbox .controlbox-section:not(.profile):hover .controlbox-heading .chatbox-btn,
