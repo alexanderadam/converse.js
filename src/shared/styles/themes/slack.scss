@@ -1873,16 +1873,21 @@
         }
     }
 
-    // Reaction pills — Slack token: var(--dt_color-surf-pry) = #1d1c1d0f
-    // (rgba(29,28,29,0.06)), NO border in ANY state. Override the plugin's
-    // CSS variables AND the rendered button selectors so the cascade lands
-    // on Slack's exact values regardless of active/reacted/hover state.
+    // Reaction pills — others-only base = neutral overlay (Slack's
+    // --dt_color-surf-pry, ~6% ink). OWN reactions ("reacted-by-user")
+    // are a distinct blue: tinted bg + 1px blue border + blue count.
+    // That's the Slack accent that lets you spot your own reactions
+    // at a glance in a thread.
     --reaction-bg: var(--sk-overlay-06);
-    --reaction-bg-active: var(--sk-overlay-06);
     --reaction-bg-hover: var(--sk-overlay-10);
     --reaction-border: transparent;
-    --reaction-border-active: transparent;
     --reaction-border-hover: var(--sk-overlay-30);
+    // Active = blue accent. Light: pale-blue wash + sk-blue border.
+    // Dark gets re-tuned in slack-dark.scss (deeper blue surface).
+    --reaction-bg-active: rgba(var(--sk-blue-rgb), 0.10);
+    --reaction-bg-active-hover: rgba(var(--sk-blue-rgb), 0.16);
+    --reaction-border-active: var(--sk-blue);
+    --reaction-fg-active: var(--sk-blue);
     .chat-msg__reactions .chat-msg__reaction,
     converse-chat-message .chat-msg__reaction,
     .chatbox .chat-msg__reaction {
@@ -1893,45 +1898,55 @@
         background-color: var(--reaction-bg) !important;
         color: var(--sk-ink) !important;
         box-shadow: none !important;
-        height: 24px;
-        padding: 0 8px !important;
-        gap: 4px;
+        // Slack uses a slightly shorter pill (22px) with a smaller emoji
+        // glyph (16px) and tighter padding so the badge doesn't dominate
+        // the message row.
+        height: 22px !important;
+        padding: 0 6px !important;
+        gap: 3px;
+        border-radius: 11px !important;
         &:hover {
             background: var(--reaction-bg-hover) !important;
             background-color: var(--reaction-bg-hover) !important;
             border-color: var(--reaction-border-hover) !important;
         }
-        // Active (own reaction): same grey base as Slack .c-reaction.
+        // Active (own reaction) — Slack accent blue.
         &.reacted,
         &.reacted-by-user {
             background: var(--reaction-bg-active) !important;
             background-color: var(--reaction-bg-active) !important;
-            color: var(--sk-ink) !important;
-            border-color: transparent !important;
-            font-weight: inherit;
+            border-color: var(--reaction-border-active) !important;
+            color: var(--reaction-fg-active) !important;
         }
-        // Hover on the active pill — Slack: ring (border) appears, bg
-        // becomes transparent. Border was already 1px transparent so the
-        // box dimensions don't change.
         &.reacted:hover,
         &.reacted-by-user:hover {
-            background: transparent !important;
-            background-color: transparent !important;
-            border-color: var(--reaction-border-hover) !important;
+            background: var(--reaction-bg-active-hover) !important;
+            background-color: var(--reaction-bg-active-hover) !important;
+            border-color: var(--reaction-border-active) !important;
         }
-        // Emoji glyph itself.
-        .emoji { font-size: 14px !important; line-height: 1; }
-        // Count — Slack: 12px / 500, ink. Active emphasises with 700.
+        // Emoji glyph — keep it compact. Plugin renders the glyph as an
+        // .emoji span; size to 14px and clamp the box so larger fallback
+        // images (some renderers ship 20–22px PNGs) don't bloat the pill.
+        .emoji,
+        img.emoji,
+        .emoji-mart-emoji {
+            font-size: 14px !important;
+            line-height: 1 !important;
+            width: 16px !important;
+            height: 16px !important;
+            vertical-align: middle;
+        }
+        // Count — Slack: 12px / 700, blue when active.
         .count {
             font-size: 12px !important;
             font-weight: 500 !important;
             color: var(--sk-ink) !important;
-            margin-inline-start: 4px !important;
+            margin-inline-start: 3px !important;
             line-height: 1;
         }
         &.reacted .count,
         &.reacted-by-user .count {
-            color: var(--sk-ink) !important;
+            color: var(--reaction-fg-active) !important;
             font-weight: 700 !important;
         }
     }

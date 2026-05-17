@@ -109,6 +109,14 @@
     // still reads when the chip sits over a row hover wash.
     --sk-action-chip-bg: var(--sk-paper-2);
     --sk-action-chip-border: var(--sk-overlay-20);
+    // Own-reaction pill — Slack dark uses a deeper navy surface (not a
+    // simple 10% blue tint, which is too dim against the near-black chat
+    // bg). Approximates Slack's --c-reaction--own-bg. Count + border land
+    // on the lighter dark-blue accent so the pill clearly reads "mine".
+    --reaction-bg-active: rgba(29, 155, 209, 0.18);
+    --reaction-bg-active-hover: rgba(29, 155, 209, 0.26);
+    --reaction-border-active: #1d9bd1;
+    --reaction-fg-active: #4ec2f5;
     // Selected-pill foreground — Slack uses #f9edff (lavender-white) on the
     // aubergine pill, same as the light variant. Routing through --sk-paper
     // breaks here because the dark paper IS dark.
@@ -166,11 +174,10 @@
     --warning-color-hover: var(--sk-orange);
 
     // === Reactions ===
+    // Base (others' reactions) — neutral overlay against the chat bg.
     --reaction-bg: var(--sk-overlay-10);
-    --reaction-bg-active: var(--sk-overlay-10);
     --reaction-bg-hover: var(--sk-overlay-16);
     --reaction-border: transparent;
-    --reaction-border-active: transparent;
     --reaction-border-hover: var(--sk-overlay-30);
 }
 }  // end @media (prefers-color-scheme: dark)
