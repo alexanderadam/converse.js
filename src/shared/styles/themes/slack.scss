@@ -2137,6 +2137,119 @@
             height: auto;
         }
 
+        // OMEMO Fingerprints tab — Bootstrap list-group + btn-group +
+        // <code> all default to high-saturation reds/aubergines that fail
+        // contrast on dark paper. Re-style as a neutral card stack.
+        converse-omemo-fingerprints {
+            .list-group {
+                --converse-list-group-bg: transparent !important;
+                background-color: transparent !important;
+                border: 0 !important;
+            }
+            .list-group-item {
+                --converse-list-group-color: var(--sk-ink) !important;
+                --converse-list-group-bg: var(--sk-paper-2) !important;
+                --converse-list-group-border-color: var(--sk-overlay-12) !important;
+                background-color: var(--sk-paper-2) !important;
+                color: var(--sk-ink) !important;
+                border: 1px solid var(--sk-overlay-12) !important;
+                padding: 12px 14px !important;
+                margin-bottom: 8px !important;
+                border-radius: 8px !important;
+            }
+            // "OMEMO Fingerprints" header pill — Bootstrap's .active turns
+            // it into a saturated brand colour. Convert to a neutral
+            // section header.
+            .list-group-item.active {
+                --converse-list-group-active-color: var(--sk-ink) !important;
+                --converse-list-group-active-bg: transparent !important;
+                --converse-list-group-active-border-color: transparent !important;
+                background-color: transparent !important;
+                color: var(--sk-ink) !important;
+                border: 0 !important;
+                padding: 0 4px 8px !important;
+                margin-bottom: 8px !important;
+                font-family: var(--heading-font);
+                font-size: 15px;
+                font-weight: 900;
+                letter-spacing: -0.01em;
+            }
+            // Trusted / Untrusted toggle. Selected (active) sits with a
+            // filled paper chip; unselected stays transparent. Both use
+            // ink-coloured text so contrast holds in dark mode.
+            .btn-group .btn,
+            .btn-group .btn-primary,
+            .btn-group .btn-outline-secondary,
+            .btn-group label.btn {
+                background-color: transparent !important;
+                color: var(--sk-ink) !important;
+                border: 1px solid var(--sk-overlay-16) !important;
+                border-radius: 6px !important;
+                padding: 4px 12px !important;
+                margin: 0 !important;
+                font-family: var(--normal-font);
+                font-weight: 600;
+                font-size: 13px;
+                line-height: 18px;
+                transition: background-color var(--sk-dur-snap) var(--sk-ease),
+                            border-color var(--sk-dur-snap) var(--sk-ease);
+                &:hover {
+                    background-color: var(--sk-overlay-06) !important;
+                    color: var(--sk-ink) !important;
+                    border-color: var(--sk-overlay-20) !important;
+                }
+            }
+            .btn-group .btn.active,
+            .btn-group .btn-primary.active,
+            .btn-group .btn-check:checked + .btn,
+            .btn-group .btn-check:checked + label.btn {
+                background-color: var(--sk-ink) !important;
+                color: var(--sk-paper) !important;
+                border-color: var(--sk-ink) !important;
+                font-weight: 700;
+            }
+            // Round the group's outer corners on first/last button only,
+            // so the two-button group reads as a single pill.
+            .btn-group > .btn:first-of-type,
+            .btn-group > label.btn:first-of-type,
+            .btn-group > .btn-check + label.btn:first-of-type {
+                border-top-right-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                border-right-width: 0 !important;
+            }
+            .btn-group > .btn:last-of-type,
+            .btn-group > label.btn:last-of-type,
+            .btn-group > .btn-check + label.btn:last-of-type {
+                border-top-left-radius: 0 !important;
+                border-bottom-left-radius: 0 !important;
+            }
+            // Device ID label
+            .text-muted {
+                color: var(--sk-ink-2) !important;
+                font-size: 13px;
+                opacity: 1 !important;
+            }
+            // Fingerprint hex — neutral mono on a paper chip, NOT brand red.
+            code.fingerprint,
+            .fingerprint {
+                display: block;
+                background-color: var(--sk-paper) !important;
+                color: var(--sk-ink) !important;
+                border: 1px solid var(--sk-overlay-08) !important;
+                border-radius: 6px !important;
+                padding: 10px 12px !important;
+                margin-top: 10px !important;
+                font-family: Monaco, Menlo, Consolas, "Courier New", monospace !important;
+                font-size: 12px !important;
+                line-height: 18px !important;
+                letter-spacing: 0.5px;
+                word-break: break-all;
+                white-space: pre-wrap;
+            }
+            // Show-inactive checkbox label
+            .form-check-label { color: var(--sk-ink) !important; }
+        }
+
         // Slack-style underline tabs inside modals.
         .nav-tabs,
         .nav.nav-pills,
