@@ -980,9 +980,14 @@
         margin: 0;
         padding: 0;
     }
-    converse-chat-message converse-message-actions .chat-msg__actions .btn--standalone,
-    converse-chat-message converse-message-actions .chat-msg__actions .dropdown-toggle,
-    converse-chat-message converse-message-actions .chat-msg__actions button {
+    // Only the kebab trigger sits as a 28×28 chip — NOT the dropdown items
+    // inside the menu (which also live under .chat-msg__actions because
+    // converse-dropdown emits class="chat-msg__actions" on its wrapper).
+    // Scope strictly to `> .btn` / `> .dropdown-toggle` direct children so
+    // the menu items keep their text + icon layout.
+    converse-chat-message converse-message-actions .chat-msg__actions > .btn--standalone,
+    converse-chat-message converse-message-actions .chat-msg__actions > .dropdown-toggle,
+    converse-chat-message converse-message-actions .chat-msg__actions > button {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -2151,7 +2156,11 @@
         // OMEMO Fingerprints tab — Bootstrap list-group + btn-group +
         // <code> all default to high-saturation reds/aubergines that fail
         // contrast on dark paper. Re-style as a neutral card stack.
-        converse-omemo-fingerprints {
+        // Covers BOTH the contact-edit OMEMO tab (converse-omemo-fingerprints)
+        // AND the "Your Profile" OMEMO tab (converse-omemo-profile, which
+        // uses the same .list-group / .fingerprint markup).
+        converse-omemo-fingerprints,
+        converse-omemo-profile {
             .list-group {
                 --converse-list-group-bg: transparent !important;
                 background-color: transparent !important;
@@ -2257,32 +2266,57 @@
                 word-break: break-all;
                 white-space: pre-wrap;
             }
-            // Show-inactive checkbox row — Slack aligns the box with the
-            // label's cap-height (not baseline) and keeps a 8px gap.
-            .form-check {
+            // Checkbox rows — Slack aligns the box with the label's
+            // cap-height (not baseline) and keeps an 8px gap. Cover both
+            // the .form-check pattern (contact-edit OMEMO) AND the
+            // .form-label-wrapping pattern (Your Profile OMEMO) which
+            // wraps an <input> + text-content directly under a <label>.
+            .form-check,
+            .fingerprint-removal-item .form-label,
+            .list-group-item .form-label,
+            .list-group-item.active .form-label {
                 display: flex !important;
                 align-items: center !important;
                 gap: 8px;
                 padding-left: 0 !important;
                 margin: 0 !important;
                 min-height: 18px;
+                color: var(--sk-ink) !important;
+                font-weight: 700;
+                cursor: pointer;
             }
-            .form-check-input {
+            .form-check-input,
+            .form-label input[type="checkbox"],
+            .list-group-item input[type="checkbox"] {
                 margin: 0 !important;
                 width: 16px !important;
                 height: 16px !important;
                 flex: 0 0 16px;
+                appearance: none !important;
+                -webkit-appearance: none !important;
                 background-color: var(--sk-paper) !important;
                 border: 1px solid var(--sk-overlay-30) !important;
                 border-radius: 3px !important;
                 cursor: pointer;
+                position: relative;
                 &:checked {
                     background-color: var(--sk-aubergine-bright) !important;
                     border-color: var(--sk-aubergine-bright) !important;
+                    // Native checkmark replacement — small white tick.
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        top: 1px; left: 5px;
+                        width: 4px; height: 8px;
+                        border: solid #fff;
+                        border-width: 0 2px 2px 0;
+                        transform: rotate(45deg);
+                    }
                 }
                 &:focus {
                     box-shadow: 0 0 0 2px var(--sk-focus-halo) !important;
                     border-color: var(--sk-focus-border) !important;
+                    outline: 0 !important;
                 }
             }
             .form-check-label {
