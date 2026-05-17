@@ -1901,13 +1901,13 @@
         color: var(--sk-ink) !important;
         box-shadow: none !important;
         // Slack pill: 24px tall, ~8px horizontal padding around the glyph,
-        // emoji rendered at native 16px. The emoji glyph is a plain text
-        // node (not wrapped in .emoji) — size it via the button's
-        // font-size. 16px keeps the system emoji on a sharp pixel grid
-        // (native glyphs scale awkwardly at non-multiples-of-4).
+        // emoji clamped to a 16x16 visual box. Native emoji fonts render
+        // at ~125% of font-size so 13px gave a 16x17 bbox (1px tall over).
+        // Set font-size: 12px and pin the glyph's vertical box at 16px
+        // via line-height so the cell is exactly 16x16.
         height: 24px !important;
-        line-height: 1 !important;
-        font-size: 16px !important;
+        line-height: 16px !important;
+        font-size: 12px !important;
         padding: 0 8px !important;
         gap: 6px;
         border-radius: 12px !important;
