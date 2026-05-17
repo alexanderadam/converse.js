@@ -2336,6 +2336,123 @@
         }
     }
 
+    // Dropdown menus — channel menu, contact-row hamburger, etc. Slack
+    // gives these a paper-coloured card with rounded corners, soft drop
+    // shadow, ample row padding, no icons on the items themselves, and a
+    // dedicated "destructive" colour for items like "Leave channel".
+    .dropdown-menu,
+    converse-dropdown .dropdown-menu {
+        background-color: var(--sk-paper) !important;
+        border: 1px solid var(--sk-overlay-12) !important;
+        border-radius: 8px !important;
+        box-shadow: var(--sk-shadow-card-md) !important;
+        padding: 6px !important;
+        min-width: 220px;
+        --converse-dropdown-bg: var(--sk-paper);
+        --converse-dropdown-link-color: var(--sk-ink);
+        --converse-dropdown-link-hover-bg: var(--sk-overlay-06);
+        --converse-dropdown-link-hover-color: var(--sk-ink);
+        --converse-dropdown-link-active-bg: var(--sk-overlay-08);
+        --converse-dropdown-link-active-color: var(--sk-ink);
+    }
+    .dropdown-menu .dropdown-item,
+    converse-dropdown .dropdown-menu .dropdown-item,
+    .dropdown-menu li > a,
+    .dropdown-menu li > button {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        color: var(--sk-ink) !important;
+        background-color: transparent !important;
+        font-family: var(--normal-font);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        padding: 8px 12px !important;
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 6px !important;
+        text-decoration: none;
+        transition: background-color var(--sk-dur-snap) var(--sk-ease);
+        // Icons inside dropdown items — muted ink, sized to 16px.
+        converse-icon, .fa, svg {
+            color: var(--sk-ink-2) !important;
+            fill: var(--sk-ink-2) !important;
+            width: 16px;
+            height: 16px;
+            flex: 0 0 16px;
+        }
+        &:hover,
+        &:focus {
+            background-color: var(--sk-overlay-06) !important;
+            color: var(--sk-ink) !important;
+            outline: 0 !important;
+        }
+        // Destructive items — anything matching common destructive labels.
+        // The converse base templates don't tag these specially, so we key
+        // off the data-action attribute that some dropdown items carry,
+        // plus a fallback for items explicitly classed as danger.
+        &.text-danger,
+        &.btn-danger,
+        &[data-action="destroy"],
+        &[data-action="leave"],
+        &[data-action="remove"] {
+            color: var(--sk-red) !important;
+            converse-icon, .fa, svg {
+                color: var(--sk-red) !important;
+                fill: var(--sk-red) !important;
+            }
+            &:hover {
+                background-color: rgba(var(--sk-red-rgb), 0.08) !important;
+                color: var(--sk-red) !important;
+            }
+        }
+    }
+    // Section divider between groups of items (visual separator only;
+    // converse doesn't currently emit <hr>, but Slack-style menus put one
+    // before "Open in split view" / "Leave channel" — leave the rule here
+    // so any future divider element renders correctly).
+    .dropdown-menu .dropdown-divider {
+        height: 1px !important;
+        margin: 6px 4px !important;
+        background-color: var(--sk-overlay-08) !important;
+        border: 0 !important;
+    }
+
+    // Per-row / per-message kebab — swap fa-bars (≡) for a vertical
+    // 3-dot glyph (⋮) painted with CSS pseudo so we don't have to touch
+    // the JS that hard-codes the icon class. Hide the original SVG and
+    // draw three stacked dots inside the button.
+    #controlbox .list-item converse-dropdown .dropdown-toggle converse-icon.fa-bars,
+    #controlbox .list-item converse-dropdown .dropdown-toggle .fa-bars,
+    converse-chat-heading converse-dropdown .dropdown-toggle converse-icon.fa-bars,
+    converse-chat-heading converse-dropdown .dropdown-toggle .fa-bars,
+    converse-chat-message converse-message-actions .dropdown-toggle converse-icon.fa-bars,
+    converse-chat-message converse-message-actions .dropdown-toggle .fa-bars {
+        visibility: hidden !important;
+        position: relative;
+    }
+    #controlbox .list-item converse-dropdown .dropdown-toggle,
+    converse-chat-heading converse-dropdown .dropdown-toggle,
+    converse-chat-message converse-message-actions .dropdown-toggle {
+        position: relative;
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow:
+                0 -5px 0 currentColor,
+                0  5px 0 currentColor;
+            pointer-events: none;
+        }
+    }
+
     // Slack-style reaction-pill tooltip — light theme uses the same dark
     // chip Slack does (their tooltip stays dark in both color schemes).
     .chat-msg__reactions .chat-msg__reaction[data-tooltip]:hover::after,
