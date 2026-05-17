@@ -99,6 +99,12 @@
     --sk-shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.4);
     --sk-shadow-card-sm: 0 2px 4px rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.45);
     --sk-shadow-card-md: 0 2px 6px rgba(0, 0, 0, 0.32), 0 10px 36px rgba(0, 0, 0, 0.55);
+    // Floating action chip — lift off the chat bg so the chip doesn't blend
+    // into the unhovered row above when it overlaps the seam. Paper-2 is one
+    // step lighter than the chat pane. Border bumped to 20% so the outline
+    // still reads when the chip sits over a row hover wash.
+    --sk-action-chip-bg: var(--sk-paper-2);
+    --sk-action-chip-border: var(--sk-overlay-20);
     // Selected-pill foreground — Slack uses #f9edff (lavender-white) on the
     // aubergine pill, same as the light variant. Routing through --sk-paper
     // breaks here because the dark paper IS dark.

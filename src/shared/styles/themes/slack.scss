@@ -148,6 +148,13 @@
     // distance from the sidebar right edge. ~8px from chip to sidebar edge.
     --sk-sidebar-trailing-inset: 8px;
 
+    // Floating per-message action chip. In light the paper colour is fine.
+    // In dark we override to paper-2 so the chip lifts off the chat bg —
+    // otherwise it blends into the unhovered row above and the seam crossing
+    // makes the dots look low-contrast (see image #53).
+    --sk-action-chip-bg: var(--sk-paper);
+    --sk-action-chip-border: var(--sk-overlay-12);
+
     // === Base ===
     --foreground-color: var(--sk-ink);
     --background-color: var(--sk-paper);
@@ -969,8 +976,8 @@
         right: 16px;
         opacity: 0;
         pointer-events: none;
-        background: var(--sk-paper);
-        border: 1px solid var(--sk-overlay-12);
+        background: var(--sk-action-chip-bg);
+        border: 1px solid var(--sk-action-chip-border);
         border-radius: 8px;
         box-shadow: var(--sk-shadow-card-sm);
         padding: 2px;
@@ -1011,17 +1018,16 @@
         background: transparent;
         border-radius: 6px;
         transition: background-color 120ms var(--sk-ease), color 120ms var(--sk-ease);
+        // Default dots colour: full ink so the kebab reads clearly the moment
+        // the chip fades in. Ink-2 was too faint when the chip sat over the
+        // un-hovered row above (chip top: -16px overlaps the prior row).
         converse-icon, .fa, i, svg, svg * {
-            color: var(--sk-ink-2) !important;
-            fill: var(--sk-ink-2) !important;
+            color: var(--sk-ink) !important;
+            fill: var(--sk-ink) !important;
             transition: color 120ms var(--sk-ease), fill 120ms var(--sk-ease);
         }
         &:hover {
             background-color: var(--sk-hover-overlay);
-            converse-icon, .fa, i, svg, svg * {
-                color: var(--sk-ink) !important;
-                fill: var(--sk-ink) !important;
-            }
         }
     }
 
