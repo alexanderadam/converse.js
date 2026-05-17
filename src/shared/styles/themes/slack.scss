@@ -1127,12 +1127,12 @@
         border-radius: 8px 0 0 8px !important;
         overflow: hidden;
         position: relative;
-        // Inset shadow paints the LEFT edge (workspace-rail seam) — the
-        // userinfo header above the pane is transparent so this shows fine.
-        box-shadow: inset 1px 0 0 var(--sk-edge-divider);
-        // The right-edge seam can't be an inset shadow: the inner
-        // .controlbox-pane (aubergine-filled, full-height) would cover it.
-        // Paint it as a stacked pseudo on top instead.
+        // Top/left/bottom insets paint where nothing covers (userinfo header
+        // is transparent, bottom is the pane edge). The right edge is hidden
+        // by the .controlbox-pane child so we paint it as a stacked pseudo.
+        box-shadow: inset 1px 0 0 var(--sk-edge-divider),
+                    inset 0 1px 0 var(--sk-edge-divider),
+                    inset 0 -1px 0 var(--sk-edge-divider);
         &::after {
             content: "";
             position: absolute;
@@ -1149,9 +1149,12 @@
     converse-chats.converse-fullscreen converse-muc .box-flyout {
         border-radius: 0 8px 8px 0 !important;
         overflow: hidden;
-        // Hairline seam between sidebar (controlbox) and chat history,
-        // matching Slack. Inset shadow keeps layout intact (no 1px shift).
-        box-shadow: inset 1px 0 0 var(--sk-edge-divider);
+        position: relative;
+        // Left = sidebar/chat seam, plus top/right/bottom to frame the pane.
+        box-shadow: inset 1px 0 0 var(--sk-edge-divider),
+                    inset 0 1px 0 var(--sk-edge-divider),
+                    inset -1px 0 0 var(--sk-edge-divider),
+                    inset 0 -1px 0 var(--sk-edge-divider);
     }
 
     // Sidebar width — Slack's channel_sidebar defaults to ~260px. Apply
