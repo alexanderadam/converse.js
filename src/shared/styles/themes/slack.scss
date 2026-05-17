@@ -1123,24 +1123,22 @@
     // owns the left rounding; the chat pane (converse-chat / converse-muc)
     // owns the right rounding. The chat pane's left edge stays flush so
     // the chat heading "attaches" to the sidebar like in Slack.
+    // Frame both panes with a 1px hairline on all 4 edges (Slack look).
+    // Inset box-shadows would get covered by inner children with solid bgs
+    // (controlbox-pane, chat-head, chat-body), so we paint a stacked
+    // ::after pseudo on top instead — pinned to the flyout's inner box,
+    // matching its border-radius. pointer-events:none keeps it from
+    // blocking clicks.
     converse-chats.converse-fullscreen #controlbox .box-flyout {
         border-radius: 8px 0 0 8px !important;
         overflow: hidden;
         position: relative;
-        // Top/left/bottom insets paint where nothing covers (userinfo header
-        // is transparent, bottom is the pane edge). The right edge is hidden
-        // by the .controlbox-pane child so we paint it as a stacked pseudo.
-        box-shadow: inset 1px 0 0 var(--sk-edge-divider),
-                    inset 0 1px 0 var(--sk-edge-divider),
-                    inset 0 -1px 0 var(--sk-edge-divider);
         &::after {
             content: "";
             position: absolute;
-            top: 0;
-            bottom: 0;
-            right: 0;
-            width: 1px;
-            background: var(--sk-edge-divider);
+            inset: 0;
+            border: 1px solid var(--sk-edge-divider);
+            border-radius: 8px 0 0 8px;
             pointer-events: none;
             z-index: 1;
         }
@@ -1150,11 +1148,15 @@
         border-radius: 0 8px 8px 0 !important;
         overflow: hidden;
         position: relative;
-        // Left = sidebar/chat seam, plus top/right/bottom to frame the pane.
-        box-shadow: inset 1px 0 0 var(--sk-edge-divider),
-                    inset 0 1px 0 var(--sk-edge-divider),
-                    inset -1px 0 0 var(--sk-edge-divider),
-                    inset 0 -1px 0 var(--sk-edge-divider);
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1px solid var(--sk-edge-divider);
+            border-radius: 0 8px 8px 0;
+            pointer-events: none;
+            z-index: 1;
+        }
     }
 
     // Sidebar width — Slack's channel_sidebar defaults to ~260px. Apply
