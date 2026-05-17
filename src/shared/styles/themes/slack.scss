@@ -1882,8 +1882,10 @@
     --reaction-bg-hover: var(--sk-overlay-10);
     --reaction-border: transparent;
     --reaction-border-hover: var(--sk-overlay-30);
-    // Active = blue accent. Light: pale-blue wash + sk-blue border.
-    // Dark gets re-tuned in slack-dark.scss (deeper blue surface).
+    // Active = light: tinted blue surface + visible sk-blue border + blue
+    // count text (matches Slack light's .c-reaction--reacted, which DOES
+    // ring the pill). Dark overrides this to a fill-only style with no
+    // border per the actual Slack dark rule.
     --reaction-bg-active: rgba(var(--sk-blue-rgb), 0.10);
     --reaction-bg-active-hover: rgba(var(--sk-blue-rgb), 0.16);
     --reaction-border-active: var(--sk-blue);
@@ -1899,9 +1901,13 @@
         color: var(--sk-ink) !important;
         box-shadow: none !important;
         // Slack uses a slightly shorter pill (22px) with a smaller emoji
-        // glyph (16px) and tighter padding so the badge doesn't dominate
-        // the message row.
+        // glyph and tighter padding so the badge doesn't dominate the
+        // message row. The emoji glyph is a plain text node (not wrapped
+        // in .emoji), so we size it via the button's font-size; line-1
+        // keeps the glyph from blowing out the pill height.
         height: 22px !important;
+        line-height: 1 !important;
+        font-size: 13px !important;
         padding: 0 6px !important;
         gap: 3px;
         border-radius: 11px !important;
@@ -1947,7 +1953,6 @@
         &.reacted .count,
         &.reacted-by-user .count {
             color: var(--reaction-fg-active) !important;
-            font-weight: 700 !important;
         }
     }
 
