@@ -990,6 +990,17 @@
         opacity: 1;
         pointer-events: auto;
     }
+    // messages.scss only reveals the kebab button when .chat-msg__content
+    // is hovered — but converse-chat-message is taller than its inner
+    // content (block promotion + reactions row + reply context). When the
+    // cursor sits on the row-to-row seam, the chip wrapper fades in (host
+    // :hover fires) but the inner .btn--standalone stays at opacity 0,
+    // leaving an empty bordered chip — the bug from image #53. Bind the
+    // button reveal to the same :hover that drives the wrapper.
+    converse-chat-message:hover .chat-msg__actions .btn--standalone,
+    converse-chat-message:hover converse-message-actions .btn--standalone {
+        opacity: 1 !important;
+    }
     // The inner action group reads like a row of chip buttons. Each button
     // is its own square hover chip (28×28, 6px radius).
     converse-chat-message converse-message-actions .chat-msg__actions {
