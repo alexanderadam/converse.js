@@ -2104,25 +2104,36 @@
             }
         }
 
-        // Destructive action — Slack uses #e01e5a (already our --sk-red)
-        // but for buttons specifically it uses a more muted red on light
-        // and the same red on dark. Keep red bg, white text — same colour
-        // family but ensure white text isn't accidentally re-coloured.
+        // Destructive secondary action — Slack uses a muted outlined style
+        // for non-final destructive buttons ("Remove member", "Leave
+        // channel"): red text + red border on a transparent bg. The
+        // filled red variant is reserved for the final confirmation step.
         .btn-danger,
         .btn.btn-danger,
         button.btn-danger {
-            background-color: var(--sk-red) !important;
-            color: #fff !important;
+            background-color: transparent !important;
+            color: var(--sk-red) !important;
             border: 1px solid var(--sk-red) !important;
             border-radius: 6px !important;
             font-family: var(--normal-font);
             font-weight: 700;
             padding: 6px 14px !important;
-            transition: filter var(--sk-dur-snap) var(--sk-ease);
+            transition: background-color var(--sk-dur-snap) var(--sk-ease),
+                        color var(--sk-dur-snap) var(--sk-ease);
+            // Icon inside the danger button picks up currentColor.
+            converse-icon, .fa, svg {
+                color: var(--sk-red) !important;
+                fill: var(--sk-red) !important;
+                transition: color var(--sk-dur-snap) var(--sk-ease),
+                            fill var(--sk-dur-snap) var(--sk-ease);
+            }
             &:hover {
                 background-color: var(--sk-red) !important;
-                filter: brightness(0.92);
                 color: #fff !important;
+                converse-icon, .fa, svg {
+                    color: #fff !important;
+                    fill: #fff !important;
+                }
             }
         }
 
