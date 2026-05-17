@@ -1126,11 +1126,18 @@
     converse-chats.converse-fullscreen #controlbox .box-flyout {
         border-radius: 8px 0 0 8px !important;
         overflow: hidden;
+        // Faint hairline on the sidebar's left edge to match Slack's
+        // workspace-rail / channel-sidebar seam. Painted inside so the
+        // rounded corner stays clean.
+        box-shadow: inset 1px 0 0 var(--sk-edge-divider);
     }
     converse-chats.converse-fullscreen converse-chat .box-flyout,
     converse-chats.converse-fullscreen converse-muc .box-flyout {
         border-radius: 0 8px 8px 0 !important;
         overflow: hidden;
+        // Hairline seam between sidebar (controlbox) and chat history,
+        // matching Slack. Inset shadow keeps layout intact (no 1px shift).
+        box-shadow: inset 1px 0 0 var(--sk-edge-divider);
     }
 
     // Sidebar width — Slack's channel_sidebar defaults to ~260px. Apply
