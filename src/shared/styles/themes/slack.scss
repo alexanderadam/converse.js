@@ -2028,12 +2028,113 @@
             background-color: var(--sk-paper);
             padding: 8px 24px 24px !important;
             color: var(--sk-ink);
+            // Forms inside the body (Your Profile, contact-edit) push their
+            // submit button right up against the modal-footer divider. Add
+            // a bit of bottom breathing room so the button isn't sliced.
+            > form,
+            form {
+                margin-bottom: 8px;
+            }
         }
 
         .modal-footer {
             background-color: var(--sk-paper);
             border-top: 1px solid var(--sk-overlay-08);
             padding: 12px 24px !important;
+        }
+
+        // Buttons inside modals follow Slack's "neutral outlined" pattern:
+        // a 1px ink border on paper bg with ink text for the primary action,
+        // a fully transparent variant for tertiary actions, and a proper
+        // red (not bright magenta) for destructive ones. Bootstrap paints
+        // these via converse's --converse-btn-* CSS variables, so we just
+        // override the relevant tokens per variant.
+        //
+        // Primary action ("Update", "Save", "Get Started").
+        .btn-primary,
+        .btn.btn-primary,
+        button.btn-primary {
+            --converse-btn-primary-bg: var(--sk-paper) !important;
+            --converse-btn-primary-color: var(--sk-ink) !important;
+            --converse-btn-primary-border-color: rgba(var(--sk-ink-rgb), 0.3) !important;
+            --converse-btn-primary-hover-bg: var(--sk-overlay-06) !important;
+            --converse-btn-primary-hover-color: var(--sk-ink) !important;
+            --converse-btn-primary-hover-border-color: rgba(var(--sk-ink-rgb), 0.45) !important;
+            --converse-btn-primary-active-bg: var(--sk-overlay-12) !important;
+            --converse-btn-primary-active-color: var(--sk-ink) !important;
+            background-color: var(--sk-paper) !important;
+            color: var(--sk-ink) !important;
+            border: 1px solid rgba(var(--sk-ink-rgb), 0.3) !important;
+            border-radius: 6px !important;
+            font-family: var(--normal-font);
+            font-weight: 700;
+            padding: 6px 14px !important;
+            transition: background-color var(--sk-dur-snap) var(--sk-ease),
+                        border-color var(--sk-dur-snap) var(--sk-ease);
+            &:hover {
+                background-color: var(--sk-overlay-06) !important;
+                color: var(--sk-ink) !important;
+                border-color: rgba(var(--sk-ink-rgb), 0.45) !important;
+            }
+            &:active,
+            &.active {
+                background-color: var(--sk-overlay-12) !important;
+                color: var(--sk-ink) !important;
+            }
+        }
+
+        // Secondary action — same look as primary in Slack (both are
+        // neutral outlined). Cancel/Close uses .btn-secondary in converse.
+        .btn-secondary,
+        .btn.btn-secondary,
+        button.btn-secondary {
+            background-color: transparent !important;
+            color: var(--sk-ink) !important;
+            border: 1px solid rgba(var(--sk-ink-rgb), 0.3) !important;
+            border-radius: 6px !important;
+            font-family: var(--normal-font);
+            font-weight: 700;
+            padding: 6px 14px !important;
+            transition: background-color var(--sk-dur-snap) var(--sk-ease),
+                        border-color var(--sk-dur-snap) var(--sk-ease);
+            &:hover {
+                background-color: var(--sk-overlay-06) !important;
+                color: var(--sk-ink) !important;
+                border-color: rgba(var(--sk-ink-rgb), 0.45) !important;
+            }
+        }
+
+        // Destructive action — Slack uses #e01e5a (already our --sk-red)
+        // but for buttons specifically it uses a more muted red on light
+        // and the same red on dark. Keep red bg, white text — same colour
+        // family but ensure white text isn't accidentally re-coloured.
+        .btn-danger,
+        .btn.btn-danger,
+        button.btn-danger {
+            background-color: var(--sk-red) !important;
+            color: #fff !important;
+            border: 1px solid var(--sk-red) !important;
+            border-radius: 6px !important;
+            font-family: var(--normal-font);
+            font-weight: 700;
+            padding: 6px 14px !important;
+            transition: filter var(--sk-dur-snap) var(--sk-ease);
+            &:hover {
+                background-color: var(--sk-red) !important;
+                filter: brightness(0.92);
+                color: #fff !important;
+            }
+        }
+
+        // Common: all .btn inside modals lose the toolbar 28×28 sizing
+        // (that rule from .conversejs .chat-toolbar .btn doesn't apply
+        // here, but be explicit so future rules don't accidentally shrink
+        // text buttons to icon-size).
+        .modal-body .btn,
+        .modal-footer .btn {
+            width: auto;
+            min-width: 0;
+            height: auto;
         }
 
         // Slack-style underline tabs inside modals.
