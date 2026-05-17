@@ -1148,11 +1148,14 @@
         border-radius: 0 8px 8px 0 !important;
         overflow: hidden;
         position: relative;
+        // Skip border-left — the sidebar already paints the seam.
+        // Doubling them up at the same x produces a visible 2px line.
         &::after {
             content: "";
             position: absolute;
             inset: 0;
             border: 1px solid var(--sk-edge-divider);
+            border-left: 0;
             border-radius: 0 8px 8px 0;
             pointer-events: none;
             z-index: 1;
