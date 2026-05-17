@@ -2547,37 +2547,58 @@
         border: 0 !important;
     }
 
-    // Per-row / per-message kebab — swap fa-bars (≡) for a vertical
-    // 3-dot glyph (⋮) painted with CSS pseudo so we don't have to touch
-    // the JS that hard-codes the icon class. Hide the original SVG and
-    // draw three stacked dots inside the button.
+    // Per-row / per-message / section-heading kebab — swap fa-bars (≡)
+    // for a vertical 3-dot glyph (⋮) painted with CSS pseudo so we don't
+    // have to touch the JS that hard-codes the icon class. Hide the
+    // original SVG and draw three stacked dots inside the button. Covers:
+    //   * per-row hamburger (#controlbox .list-item converse-dropdown)
+    //   * chat-head kebab (converse-chat-heading converse-dropdown)
+    //   * per-message kebab (converse-message-actions .dropdown-toggle)
+    //   * section-heading hamburger ("Groupchats", "Contacts") which lives
+    //     in .controlbox-section .controlbox-heading / .controlbox-padded
+    //     under a converse-dropdown.chatbox-btn wrapper.
     #controlbox .list-item converse-dropdown .dropdown-toggle converse-icon.fa-bars,
     #controlbox .list-item converse-dropdown .dropdown-toggle .fa-bars,
     converse-chat-heading converse-dropdown .dropdown-toggle converse-icon.fa-bars,
     converse-chat-heading converse-dropdown .dropdown-toggle .fa-bars,
     converse-chat-message converse-message-actions .dropdown-toggle converse-icon.fa-bars,
-    converse-chat-message converse-message-actions .dropdown-toggle .fa-bars {
+    converse-chat-message converse-message-actions .dropdown-toggle .fa-bars,
+    #controlbox .controlbox-padded > converse-dropdown .dropdown-toggle converse-icon.fa-bars,
+    #controlbox .controlbox-padded > converse-dropdown .dropdown-toggle .fa-bars,
+    #controlbox .controlbox-section .group-toggle + converse-dropdown .dropdown-toggle converse-icon.fa-bars,
+    #controlbox .controlbox-section .group-toggle + converse-dropdown .dropdown-toggle .fa-bars {
         visibility: hidden !important;
         position: relative;
     }
     #controlbox .list-item converse-dropdown .dropdown-toggle,
     converse-chat-heading converse-dropdown .dropdown-toggle,
-    converse-chat-message converse-message-actions .dropdown-toggle {
+    converse-chat-message converse-message-actions .dropdown-toggle,
+    #controlbox .controlbox-padded > converse-dropdown .dropdown-toggle,
+    #controlbox .controlbox-section .group-toggle + converse-dropdown .dropdown-toggle {
         position: relative;
         &::after {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 3px;
-            height: 3px;
-            border-radius: 50%;
-            background: currentColor;
+            content: "" !important;
+            // Bootstrap's .dropstart .dropdown-toggle--no-caret::after
+            // forces display: none, so we MUST set it explicitly here.
+            display: block !important;
+            position: absolute !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            width: 3px !important;
+            height: 3px !important;
+            border-radius: 50% !important;
+            background: currentColor !important;
             box-shadow:
                 0 -5px 0 currentColor,
-                0  5px 0 currentColor;
+                0  5px 0 currentColor !important;
             pointer-events: none;
+            opacity: 1 !important;
+            // Bootstrap's `.dropdown-toggle::after` paints a caret triangle
+            // by default — override every property so our 3-dot wins.
+            border: 0 !important;
+            margin: 0 !important;
+            vertical-align: baseline !important;
         }
     }
 
