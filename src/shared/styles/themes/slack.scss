@@ -1126,11 +1126,24 @@
     converse-chats.converse-fullscreen #controlbox .box-flyout {
         border-radius: 8px 0 0 8px !important;
         overflow: hidden;
-        // Two hairlines: left edge = workspace-rail/channel-sidebar seam,
-        // right edge = sidebar/chat seam (painted from the sidebar side too
-        // so the line is visible even before any chat is open).
-        box-shadow: inset 1px 0 0 var(--sk-edge-divider),
-                    inset -1px 0 0 var(--sk-edge-divider);
+        position: relative;
+        // Inset shadow paints the LEFT edge (workspace-rail seam) — the
+        // userinfo header above the pane is transparent so this shows fine.
+        box-shadow: inset 1px 0 0 var(--sk-edge-divider);
+        // The right-edge seam can't be an inset shadow: the inner
+        // .controlbox-pane (aubergine-filled, full-height) would cover it.
+        // Paint it as a stacked pseudo on top instead.
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 1px;
+            background: var(--sk-edge-divider);
+            pointer-events: none;
+            z-index: 1;
+        }
     }
     converse-chats.converse-fullscreen converse-chat .box-flyout,
     converse-chats.converse-fullscreen converse-muc .box-flyout {
