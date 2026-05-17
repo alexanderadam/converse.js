@@ -72,8 +72,8 @@
     --sk-line: #eaeaea;
     --sk-line-rgb: 234, 234, 234;
     // Hairline divider between regions (sidebar/chat seam, workspace rail seam).
-    // Slack paints ink @ 13% on paper in light. Keep it 1px, no shadow.
-    --sk-edge-divider: rgba(var(--sk-ink-rgb), 0.13);
+    // Slack paints ink @ ~18% on paper in light. 13% disappeared against white.
+    --sk-edge-divider: rgba(var(--sk-ink-rgb), 0.18);
     // Slack's hover overlay token (`--dt_color-base-pry-hover`).
     --sk-hover-overlay: rgba(var(--sk-ink-rgb), 0.06);
     --sk-press-overlay: rgba(var(--sk-ink-rgb), 0.12);
