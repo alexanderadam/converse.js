@@ -93,6 +93,13 @@
     --sk-tooltip-border: var(--sk-overlay-06);
     --sk-workspace-name-color: #ffffff;
     --sk-workspace-name-hover: var(--sk-overlay-10);
+    // Sidebar text + headings — brighter than light's alpha'd values.
+    // The near-black #241229 sidebar needs lavender close to full opacity
+    // to clear WCAG AA for the 14-15px roster text. 0.7/0.8 (the light
+    // alphas) read as washed-out grey here. Channels get near-full lavender;
+    // section headings sit one notch dimmer, like Slack dark.
+    --sk-sidebar-text: rgba(var(--sk-aubergine-ink-rgb), 0.95);
+    --sk-sidebar-heading: rgba(var(--sk-aubergine-ink-rgb), 0.85);
     --sk-link-blue-hover: #4ec2f5;
     // Dark composer focus — bump the 1px hairline from 16% white (resting)
     // to ~32% white. No coloured halo: Slack's dark focus is a neutral

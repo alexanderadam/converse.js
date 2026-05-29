@@ -111,6 +111,13 @@
     // Workspace name (region 1) — Slack uses different ink on the workspace
     // rail per theme: dark = pure white, light = deep aubergine.
     --sk-workspace-name-color: var(--sk-aubergine-ink);
+    // Sidebar text + section headings. Light: deep aubergine ink alpha'd
+    // reads fine on the pale sidebar. Dark overrides these to brighter
+    // lavender (the 0.7/0.8 alpha that worked in light was washed out on
+    // the near-black #241229 dark sidebar — failed contrast). Baking the
+    // final colour into a token lets each theme tune it independently.
+    --sk-sidebar-text: rgba(var(--sk-aubergine-ink-rgb), 0.8);
+    --sk-sidebar-heading: rgba(var(--sk-aubergine-ink-rgb), 0.7);
     // Workspace switcher hover wash — Slack light uses a pale ink overlay,
     // dark uses translucent white at higher alpha (deeper background).
     --sk-workspace-name-hover: var(--sk-overlay-06);
@@ -293,17 +300,53 @@
         padding: 0;
         margin: 0;
         background: transparent !important;
+        // long JIDs (alexanderadam@chat...) must ellipsis, not hard-clip.
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+    }
+    // Profile avatar — converse renders it 40x40 but the inner svg/img
+    // stretches to a rectangle. Force a square 36x36 square-rounded tile,
+    // same trick as the message avatars (beat the inline width/height).
+    #controlbox .userinfo converse-avatar,
+    #controlbox .userinfo .avatar {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 36px !important;
+        height: 36px !important;
+        flex: 0 0 36px;
+        border-radius: clamp(4px, min(22.222%, 12px), 12px) !important;
+        overflow: hidden !important;
+    }
+    #controlbox .userinfo converse-avatar .avatar,
+    #controlbox .userinfo converse-avatar > svg,
+    #controlbox .userinfo converse-avatar svg,
+    #controlbox .userinfo converse-avatar > img,
+    #controlbox .userinfo converse-avatar image,
+    #controlbox .userinfo converse-avatar .avatar-initials,
+    #controlbox .userinfo converse-avatar > div {
+        width: 36px !important;
+        height: 36px !important;
+        line-height: 36px !important;
+        border-radius: clamp(4px, min(22.222%, 12px), 12px) !important;
+        object-fit: cover;
     }
     // Hover surface applies to the whole .show-profile anchor so the
     // avatar + username share the bg fade like Slack's workspace switcher.
     #controlbox .userinfo .show-profile {
-        display: inline-flex;
+        display: flex;
         align-items: center;
         gap: 8px;
         padding: 4px 8px;
         border-radius: 6px;
         text-decoration: none !important;
         cursor: pointer;
+        // let the anchor shrink so the username inside can ellipsis instead
+        // of pushing the cog icon off the edge.
+        min-width: 0;
+        overflow: hidden;
         transition: background-color var(--sk-dur-snap) var(--sk-ease);
         &:hover {
             background-color: var(--sk-workspace-name-hover);
@@ -329,7 +372,7 @@
 
     // Sidebar text colour (region 2) — without touching layout.
     #controlbox .box-flyout {
-        color: rgba(var(--sk-aubergine-ink-rgb), 0.8);
+        color: var(--sk-sidebar-text);
         font-size: 15px;
         line-height: 22px;
     }
@@ -373,7 +416,7 @@
     #controlbox #converse-roster .list-toggle.group-toggle,
     #controlbox .group-toggle,
     #controlbox .list-toggle.group-toggle {
-        color: rgba(var(--sk-aubergine-ink-rgb), 0.7) !important;
+        color: var(--sk-sidebar-heading) !important;
         font-family: var(--normal-font) !important;
         font-size: 15px !important;
         font-weight: 400 !important;
@@ -1195,6 +1238,71 @@
         }
     }
 
+    // MUC occupants panel — neutralise the accent leaks. converse paints
+    // the split-resize handle and the "N Participants" heading with
+    // --muc-color (which we route to aubergine-bright for badges / the
+    // new-msg pill). Slack AND Discord keep this seam neutral: a 1px
+    // hairline, not a coloured bar. So override these three spots only,
+    // leaving --muc-color aubergine everywhere else.
+    converse-split-resize {
+        background-color: var(--sk-edge-divider) !important;
+        width: 1px;
+    }
+    converse-muc-sidebar .sidebar-heading,
+    converse-muc-occupants .occupants-header--title {
+        // Discord-style group header: small, muted, not the accent.
+        color: var(--sk-ink-2) !important;
+        font-family: var(--normal-font);
+        font-size: 13px;
+        font-weight: 700;
+    }
+    // Give the occupants column its own left hairline so it reads as a
+    // panel without the chat pane's ::after border doubling up.
+    converse-muc-sidebar {
+        border-inline-start: 1px solid var(--sk-edge-divider);
+    }
+
+    // Occupant rows — Discord/Slack style: compact, single-line names,
+    // muted role badges. converse colours each nick per-author (inline
+    // style) and stamps loud aubergine/blue affiliation pills; both read
+    // as clutter in a narrow 158px column.
+    converse-muc-occupants .occupant {
+        a {
+            padding: 3px 6px;
+            border-radius: 6px;
+        }
+        // single-line name with ellipsis instead of wrapping to 2 lines.
+        .occupant-nick-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+        .occupant-nick {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            min-width: 0;
+            font-size: 14px;
+        }
+        // Mute the role/affiliation badges — neutral chip, not the loud
+        // aubergine/blue. Slack barely shows these; Discord puts them as a
+        // small muted tag. Keep them readable but quiet.
+        .occupant-badges .badge {
+            background-color: var(--sk-overlay-10) !important;
+            color: var(--sk-ink-2) !important;
+            border: 0 !important;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+        // Full-row hover wash, no border (Discord).
+        a:hover {
+            background-color: var(--sk-overlay-row-hover) !important;
+        }
+    }
+
     // Sidebar width — Slack's channel_sidebar defaults to ~260px. Apply
     // ONLY to #controlbox (the sidebar). Setting width on .chatbox .box-flyout
     // also affected the main chat pane and made it narrow.
@@ -1600,6 +1708,7 @@
     converse-message-form { position: relative; }
     .chatbox .send-button,
     .chatroom .send-button,
+    converse-muc converse-muc-bottom-panel .send-button,
     converse-chat-toolbar .send-button {
         position: absolute !important;
         bottom: 8px !important;
@@ -1622,7 +1731,8 @@
         }
     }
     // When the textarea is empty (placeholder showing), grey the send icon.
-    converse-message-form:has(.chat-textarea:placeholder-shown) {
+    converse-message-form:has(.chat-textarea:placeholder-shown),
+    converse-muc-bottom-panel:has(.chat-textarea:placeholder-shown) {
         .send-button {
             color: var(--sk-composer-icon-disabled) !important;
             converse-icon, .fa { color: var(--sk-composer-icon-disabled) !important; }
@@ -1635,6 +1745,57 @@
                 cursor: default;
             }
         }
+    }
+
+    // MUC composer card. The groupchat composer is a DIFFERENT element than
+    // the 1:1 one: converse-muc-bottom-panel (display:contents) wraps the
+    // .chat-message-form, so none of the converse-message-form card rules
+    // above reach it. Worse, display:contents removes the box entirely, so
+    // the form's children spill across the whole .chatroom-body row and end
+    // up painting UNDER the occupants sidebar (textarea bleeds past the
+    // resize seam, send button lands to the right of it).
+    //
+    // Fix: turn the bottom-panel back into a real block box that lives
+    // inside .chat-area (left of the resize handle), and give it the same
+    // card chrome as the 1:1 composer. overflow:hidden clips any bleed to
+    // the column so it can never underlap the occupants panel again.
+    converse-muc converse-muc-bottom-panel.bottom-panel {
+        display: block !important;
+        position: relative; // positioning context for the send button
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0 16px 16px !important;
+        padding: 8px 12px 4px !important;
+        border: 1px solid var(--sk-overlay-16) !important;
+        border-radius: 8px !important;
+        background-color: var(--sk-composer-bg) !important;
+        box-shadow: var(--sk-shadow-soft);
+        overflow: hidden;
+        transition: border-color 0.1s ease, box-shadow 0.1s ease;
+        &:focus-within {
+            border-color: var(--sk-focus-border) !important;
+            box-shadow: var(--sk-shadow-soft);
+        }
+        // Drop converse's thick --muc-color border-top on the inner form;
+        // the card border already frames it.
+        .chat-message-form {
+            border: 0 !important;
+            border-top: 0 !important;
+            background-color: transparent !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        // textarea keeps no inner outline ring — the card border is enough.
+        .chat-textarea, input {
+            outline: 0 !important;
+            &:active, &:focus { outline: 0 !important; }
+        }
+    }
+    // "muted" / "nickname" bottom-panel states also carry a --muc-color
+    // border-top — neutralise to the hairline so they match the card seam.
+    converse-muc .muc-bottom-panel--muted,
+    converse-muc converse-muc-bottom-panel.muc-bottom-panel--muted {
+        border-top: 1px solid var(--sk-edge-divider) !important;
     }
 
     // Date divider AND "New messages" marker — Slack: hairline + centred
