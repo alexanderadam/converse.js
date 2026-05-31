@@ -93,7 +93,7 @@
     --sk-tooltip-border: var(--sk-overlay-06);
     --sk-workspace-name-color: #ffffff;
     --sk-workspace-name-hover: var(--sk-overlay-10);
-    // Sidebar text + headings — brighter than light's alpha'd values.
+    // Sidebar text + headings. Brighter than light's alpha'd values.
     // The near-black #241229 sidebar needs lavender close to full opacity
     // to clear WCAG AA for the 14-15px roster text. 0.7/0.8 (the light
     // alphas) read as washed-out grey here. Channels get near-full lavender;

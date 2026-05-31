@@ -114,7 +114,7 @@
     // Sidebar text + section headings. Light: deep aubergine ink alpha'd
     // reads fine on the pale sidebar. Dark overrides these to brighter
     // lavender (the 0.7/0.8 alpha that worked in light was washed out on
-    // the near-black #241229 dark sidebar — failed contrast). Baking the
+    // the near-black #241229 dark sidebar (failed contrast). Baking the
     // final colour into a token lets each theme tune it independently.
     --sk-sidebar-text: rgba(var(--sk-aubergine-ink-rgb), 0.8);
     --sk-sidebar-heading: rgba(var(--sk-aubergine-ink-rgb), 0.7);
@@ -306,7 +306,7 @@
         white-space: nowrap;
         min-width: 0;
     }
-    // Profile avatar — converse renders it 40x40 but the inner svg/img
+    // Profile avatar. converse renders it 40x40 but the inner svg/img
     // stretches to a rectangle. Force a square 36x36 square-rounded tile,
     // same trick as the message avatars (beat the inline width/height).
     #controlbox .userinfo converse-avatar,
@@ -1238,7 +1238,7 @@
         }
     }
 
-    // MUC occupants panel — neutralise the accent leaks. converse paints
+    // MUC occupants panel. Neutralise the accent leaks. converse paints
     // the split-resize handle and the "N Participants" heading with
     // --muc-color (which we route to aubergine-bright for badges / the
     // new-msg pill). Slack AND Discord keep this seam neutral: a 1px
@@ -1262,7 +1262,7 @@
         border-inline-start: 1px solid var(--sk-edge-divider);
     }
 
-    // Occupant rows — Discord/Slack style: compact, single-line names,
+    // Occupant rows. Discord/Slack style: compact, single-line names,
     // muted role badges. converse colours each nick per-author (inline
     // style) and stamps loud aubergine/blue affiliation pills; both read
     // as clutter in a narrow 158px column.
@@ -1285,7 +1285,7 @@
             min-width: 0;
             font-size: 14px;
         }
-        // Mute the role/affiliation badges — neutral chip, not the loud
+        // Mute the role/affiliation badges. Neutral chip, not the loud
         // aubergine/blue. Slack barely shows these; Discord puts them as a
         // small muted tag. Keep them readable but quiet.
         .occupant-badges .badge {
@@ -1785,14 +1785,14 @@
             padding: 0 !important;
             margin: 0 !important;
         }
-        // textarea keeps no inner outline ring — the card border is enough.
+        // textarea keeps no inner outline ring. The card border is enough.
         .chat-textarea, input {
             outline: 0 !important;
             &:active, &:focus { outline: 0 !important; }
         }
     }
     // "muted" / "nickname" bottom-panel states also carry a --muc-color
-    // border-top — neutralise to the hairline so they match the card seam.
+    // border-top. Neutralise to the hairline so they match the card seam.
     converse-muc .muc-bottom-panel--muted,
     converse-muc converse-muc-bottom-panel.muc-bottom-panel--muted {
         border-top: 1px solid var(--sk-edge-divider) !important;
